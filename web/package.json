@@ -1,0 +1,1 @@
+{"name":"peavine-web","private":true,"type":"module","dependencies":{"next":"16","react":"19","react-dom":"19"},"scripts":{"build":"next build","start":"next start"}}

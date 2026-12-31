@@ -1,0 +1,2404 @@
+[
+  {
+    "name": "Frey Ranch Straight Bourbon Whiskey",
+    "category": "Whiskey",
+    "style": "Nevada Straight Bourbon",
+    "description": "Fallon farm-to-glass bourbon made from four estate-grown grains.",
+    "slug": "frey-ranch-straight-bourbon-whiskey"
+  },
+  {
+    "name": "Frey Ranch Bottled-in-Bond Straight Rye Whiskey",
+    "category": "Whiskey",
+    "style": "Nevada Straight Rye",
+    "description": "Fallon rye whiskey made with winter cereal rye.",
+    "slug": "frey-ranch-bottled-in-bond-straight-rye-whiskey"
+  },
+  {
+    "name": "Frey Ranch Farm Strength Uncut Bourbon",
+    "category": "Whiskey",
+    "style": "Nevada Cask-Strength Bourbon",
+    "description": "Uncut version of the Fallon distillery’s four-grain bourbon.",
+    "slug": "frey-ranch-farm-strength-uncut-bourbon"
+  },
+  {
+    "name": "Buffalo Trace Kentucky Straight Bourbon",
+    "category": "Whiskey",
+    "style": "Kentucky Straight Bourbon",
+    "description": "An all-purpose bourbon with caramel, vanilla and mellow oak.",
+    "slug": "buffalo-trace-kentucky-straight-bourbon"
+  },
+  {
+    "name": "Evan Williams Black Label",
+    "category": "Whiskey",
+    "style": "Kentucky Straight Bourbon",
+    "description": "A classic bourbon for mixing, with caramel and oak.",
+    "slug": "evan-williams-black-label"
+  },
+  {
+    "name": "Evan Williams Bottled-in-Bond",
+    "category": "Whiskey",
+    "style": "Bottled-in-Bond Bourbon",
+    "description": "An assertive, cocktail-friendly 100-proof Kentucky bourbon.",
+    "slug": "evan-williams-bottled-in-bond"
+  },
+  {
+    "name": "Jim Beam White Label",
+    "category": "Whiskey",
+    "style": "Kentucky Straight Bourbon",
+    "description": "Straightforward Kentucky bourbon for a highball or whiskey sour.",
+    "slug": "jim-beam-white-label"
+  },
+  {
+    "name": "Old Grand-Dad Bonded",
+    "category": "Whiskey",
+    "style": "Bottled-in-Bond Bourbon",
+    "description": "A high-rye Kentucky bourbon with a spicy edge.",
+    "slug": "old-grand-dad-bonded"
+  },
+  {
+    "name": "Wild Turkey 101 Bourbon",
+    "category": "Whiskey",
+    "style": "Kentucky Straight Bourbon",
+    "description": "Bold caramel and spice that hold up in an Old Fashioned.",
+    "slug": "wild-turkey-101-bourbon"
+  },
+  {
+    "name": "Four Roses Small Batch",
+    "category": "Whiskey",
+    "style": "Kentucky Straight Bourbon",
+    "description": "A balanced Kentucky bourbon with fruit and baking spice.",
+    "slug": "four-roses-small-batch"
+  },
+  {
+    "name": "Four Roses Single Barrel",
+    "category": "Whiskey",
+    "style": "Single-Barrel Bourbon",
+    "description": "A single-barrel Kentucky bourbon with lively fruit and spice.",
+    "slug": "four-roses-single-barrel"
+  },
+  {
+    "name": "Maker’s Mark Kentucky Straight Bourbon",
+    "category": "Whiskey",
+    "style": "Wheated Bourbon",
+    "description": "A soft, rounded wheated bourbon with vanilla and caramel.",
+    "slug": "makers-mark-kentucky-straight-bourbon"
+  },
+  {
+    "name": "Maker’s Mark 46",
+    "category": "Whiskey",
+    "style": "Wheated Bourbon",
+    "description": "Wheated bourbon with a pronounced oak-and-spice profile.",
+    "slug": "makers-mark-46"
+  },
+  {
+    "name": "Woodford Reserve Double Oaked",
+    "category": "Whiskey",
+    "style": "Double-Barreled Bourbon",
+    "description": "A second barrel brings out toasted oak and dessert-like richness.",
+    "slug": "woodford-reserve-double-oaked"
+  },
+  {
+    "name": "Woodford Reserve Kentucky Straight Bourbon",
+    "category": "Whiskey",
+    "style": "Kentucky Straight Bourbon",
+    "description": "A versatile Kentucky bourbon with fruit, cocoa and spice.",
+    "slug": "woodford-reserve-kentucky-straight-bourbon"
+  },
+  {
+    "name": "Elijah Craig Small Batch Bourbon",
+    "category": "Whiskey",
+    "style": "Kentucky Straight Bourbon",
+    "description": "A rounded bourbon with caramel and toasted oak.",
+    "slug": "elijah-craig-small-batch-bourbon"
+  },
+  {
+    "name": "Knob Creek 9 Year Bourbon",
+    "category": "Whiskey",
+    "style": "Kentucky Straight Bourbon",
+    "description": "A higher-proof Kentucky bourbon with deep oak and vanilla.",
+    "slug": "knob-creek-9-year-bourbon"
+  },
+  {
+    "name": "Bulleit Bourbon",
+    "category": "Whiskey",
+    "style": "High-Rye Bourbon",
+    "description": "A rye-accented bourbon for whiskey sours and Old Fashioneds.",
+    "slug": "bulleit-bourbon"
+  },
+  {
+    "name": "Basil Hayden Kentucky Straight Bourbon",
+    "category": "Whiskey",
+    "style": "High-Rye Bourbon",
+    "description": "A lighter-bodied Kentucky bourbon with a peppery finish.",
+    "slug": "basil-hayden-kentucky-straight-bourbon"
+  },
+  {
+    "name": "1792 Small Batch Bourbon",
+    "category": "Whiskey",
+    "style": "Kentucky Straight Bourbon",
+    "description": "A Kentucky bourbon with caramel, vanilla and rye spice.",
+    "slug": "1792-small-batch-bourbon"
+  },
+  {
+    "name": "Old Forester 100 Proof Bourbon",
+    "category": "Whiskey",
+    "style": "Kentucky Straight Bourbon",
+    "description": "An assertive bourbon for spirit-forward cocktails.",
+    "slug": "old-forester-100-proof-bourbon"
+  },
+  {
+    "name": "Old Forester 1920 Prohibition Style Bourbon",
+    "category": "Whiskey",
+    "style": "Kentucky Straight Bourbon",
+    "description": "A higher-proof bourbon with dark sweetness and oak.",
+    "slug": "old-forester-1920-prohibition-style-bourbon"
+  },
+  {
+    "name": "Russell’s Reserve 10 Year Bourbon",
+    "category": "Whiskey",
+    "style": "Kentucky Straight Bourbon",
+    "description": "A mature bourbon with vanilla, oak and baking spice.",
+    "slug": "russells-reserve-10-year-bourbon"
+  },
+  {
+    "name": "Angel’s Envy Kentucky Straight Bourbon",
+    "category": "Whiskey",
+    "style": "Port-Finished Bourbon",
+    "description": "Port barrel finishing adds a fruitier note to Kentucky bourbon.",
+    "slug": "angels-envy-kentucky-straight-bourbon"
+  },
+  {
+    "name": "Jack Daniel’s Old No. 7",
+    "category": "Whiskey",
+    "style": "Tennessee Whiskey",
+    "description": "Charcoal-mellowed Tennessee whiskey for a pour or a highball.",
+    "slug": "jack-daniels-old-no-7"
+  },
+  {
+    "name": "Gentleman Jack",
+    "category": "Whiskey",
+    "style": "Tennessee Whiskey",
+    "description": "A softer, twice-charcoal-mellowed Tennessee whiskey.",
+    "slug": "gentleman-jack"
+  },
+  {
+    "name": "George Dickel No. 12",
+    "category": "Whiskey",
+    "style": "Tennessee Whisky",
+    "description": "An oak- and vanilla-accented Tennessee whisky.",
+    "slug": "george-dickel-no-12"
+  },
+  {
+    "name": "Rittenhouse Rye Bottled-in-Bond",
+    "category": "Whiskey",
+    "style": "Bottled-in-Bond Rye",
+    "description": "A firm, spicy rye for a Manhattan or Old Fashioned.",
+    "slug": "rittenhouse-rye-bottled-in-bond"
+  },
+  {
+    "name": "Bulleit Rye",
+    "category": "Whiskey",
+    "style": "Straight Rye",
+    "description": "A rye whiskey with dry spice and an herbal edge.",
+    "slug": "bulleit-rye"
+  },
+  {
+    "name": "Sazerac Rye",
+    "category": "Whiskey",
+    "style": "Straight Rye",
+    "description": "An approachable rye for a Manhattan or its namesake cocktail.",
+    "slug": "sazerac-rye"
+  },
+  {
+    "name": "Old Overholt Straight Rye",
+    "category": "Whiskey",
+    "style": "Straight Rye",
+    "description": "A straightforward rye for classic whiskey cocktails.",
+    "slug": "old-overholt-straight-rye"
+  },
+  {
+    "name": "High West Double Rye!",
+    "category": "Whiskey",
+    "style": "American Rye",
+    "description": "A blend of rye whiskeys with a lively spice profile.",
+    "slug": "high-west-double-rye"
+  },
+  {
+    "name": "WhistlePig PiggyBack 6 Year Rye",
+    "category": "Whiskey",
+    "style": "Straight Rye",
+    "description": "A six-year rye with a punchy spice profile.",
+    "slug": "whistlepig-piggyback-6-year-rye"
+  },
+  {
+    "name": "Johnnie Walker Black Label 12 Year",
+    "category": "Whiskey",
+    "style": "Blended Scotch",
+    "description": "A Scotch blend with malt sweetness and a touch of smoke.",
+    "slug": "johnnie-walker-black-label-12-year"
+  },
+  {
+    "name": "Johnnie Walker Blue Label",
+    "category": "Whiskey",
+    "style": "Premium Blended Scotch",
+    "description": "A premium Scotch blend suited to a splurge or gift.",
+    "slug": "johnnie-walker-blue-label"
+  },
+  {
+    "name": "Dewar’s White Label",
+    "category": "Whiskey",
+    "style": "Blended Scotch",
+    "description": "An easygoing Scotch blend for a highball.",
+    "slug": "dewars-white-label"
+  },
+  {
+    "name": "Monkey Shoulder",
+    "category": "Whiskey",
+    "style": "Blended Malt Scotch",
+    "description": "A blended malt Scotch with a round malt and vanilla profile.",
+    "slug": "monkey-shoulder"
+  },
+  {
+    "name": "Glenfiddich 12 Year",
+    "category": "Whiskey",
+    "style": "Speyside Single Malt",
+    "description": "An approachable single malt with orchard fruit and gentle oak.",
+    "slug": "glenfiddich-12-year"
+  },
+  {
+    "name": "The Glenlivet 12 Year",
+    "category": "Whiskey",
+    "style": "Speyside Single Malt",
+    "description": "A fruit-forward Speyside Scotch with a smooth malt finish.",
+    "slug": "the-glenlivet-12-year"
+  },
+  {
+    "name": "The Macallan 12 Year Double Cask",
+    "category": "Whiskey",
+    "style": "Speyside Single Malt",
+    "description": "A sherry-seasoned oak Scotch with rich sweetness and spice.",
+    "slug": "the-macallan-12-year-double-cask"
+  },
+  {
+    "name": "Balvenie DoubleWood 12 Year",
+    "category": "Whiskey",
+    "style": "Speyside Single Malt",
+    "description": "A single malt with layered fruit, vanilla and oak.",
+    "slug": "balvenie-doublewood-12-year"
+  },
+  {
+    "name": "Glenmorangie The Original 12 Years Old",
+    "category": "Whiskey",
+    "style": "Highland Single Malt",
+    "description": "A lighter Highland Scotch with citrus and vanilla notes.",
+    "slug": "glenmorangie-the-original-12-years-old"
+  },
+  {
+    "name": "Oban 14 Year",
+    "category": "Whiskey",
+    "style": "Highland Single Malt",
+    "description": "A coastal Highland malt with citrus, malt and restrained smoke.",
+    "slug": "oban-14-year"
+  },
+  {
+    "name": "Talisker 10 Year",
+    "category": "Whiskey",
+    "style": "Island Single Malt",
+    "description": "A coastal single malt with a peaty, peppery edge.",
+    "slug": "talisker-10-year"
+  },
+  {
+    "name": "Ardbeg Ten Years Old",
+    "category": "Whiskey",
+    "style": "Islay Single Malt",
+    "description": "An emphatically peated Islay Scotch with citrus and smoke.",
+    "slug": "ardbeg-ten-years-old"
+  },
+  {
+    "name": "Laphroaig 10 Year",
+    "category": "Whiskey",
+    "style": "Islay Single Malt",
+    "description": "An Islay malt known for bold peat and medicinal notes.",
+    "slug": "laphroaig-10-year"
+  },
+  {
+    "name": "Lagavulin 16 Year",
+    "category": "Whiskey",
+    "style": "Islay Single Malt",
+    "description": "A mature, smoky Islay single malt.",
+    "slug": "lagavulin-16-year"
+  },
+  {
+    "name": "Jameson Irish Whiskey",
+    "category": "Whiskey",
+    "style": "Blended Irish Whiskey",
+    "description": "An easygoing Irish blend with mild fruit and grain sweetness.",
+    "slug": "jameson-irish-whiskey"
+  },
+  {
+    "name": "Bushmills Original",
+    "category": "Whiskey",
+    "style": "Blended Irish Whiskey",
+    "description": "A light Irish whiskey for sipping or Irish coffee.",
+    "slug": "bushmills-original"
+  },
+  {
+    "name": "Tullamore D.E.W. Original",
+    "category": "Whiskey",
+    "style": "Blended Irish Whiskey",
+    "description": "A mellow Irish blend with soft fruit and spice.",
+    "slug": "tullamore-d-e-w-original"
+  },
+  {
+    "name": "Redbreast 12 Year",
+    "category": "Whiskey",
+    "style": "Single Pot Still Irish Whiskey",
+    "description": "A rich Irish whiskey with dried fruit and spice.",
+    "slug": "redbreast-12-year"
+  },
+  {
+    "name": "Green Spot",
+    "category": "Whiskey",
+    "style": "Single Pot Still Irish Whiskey",
+    "description": "An Irish whiskey with orchard fruit and gentle spice.",
+    "slug": "green-spot"
+  },
+  {
+    "name": "Crown Royal Fine De Luxe",
+    "category": "Whiskey",
+    "style": "Canadian Blended Whisky",
+    "description": "A mellow Canadian blend with a soft vanilla finish.",
+    "slug": "crown-royal-fine-de-luxe"
+  },
+  {
+    "name": "Crown Royal Regal Apple",
+    "category": "Whiskey",
+    "style": "Flavored Canadian Whisky",
+    "description": "Apple-flavored Canadian whisky with a sweet, crisp profile.",
+    "slug": "crown-royal-regal-apple"
+  },
+  {
+    "name": "Canadian Club 1858 Original",
+    "category": "Whiskey",
+    "style": "Canadian Blended Whisky",
+    "description": "A light Canadian blend for a classic whisky highball.",
+    "slug": "canadian-club-1858-original"
+  },
+  {
+    "name": "Suntory Toki",
+    "category": "Whiskey",
+    "style": "Japanese Blended Whisky",
+    "description": "A light Japanese blend that works especially well in a highball.",
+    "slug": "suntory-toki"
+  },
+  {
+    "name": "Nikka From the Barrel",
+    "category": "Whiskey",
+    "style": "Japanese Blended Whisky",
+    "description": "A concentrated, higher-strength blended whisky.",
+    "slug": "nikka-from-the-barrel"
+  },
+  {
+    "name": "Hibiki Japanese Harmony",
+    "category": "Whiskey",
+    "style": "Japanese Blended Whisky",
+    "description": "A rounded Japanese blend with floral and soft oak character.",
+    "slug": "hibiki-japanese-harmony"
+  },
+  {
+    "name": "The Yamazaki 12 Year",
+    "category": "Whiskey",
+    "style": "Japanese Single Malt",
+    "description": "A premium single malt for an expanded whisky shelf.",
+    "slug": "the-yamazaki-12-year"
+  },
+  {
+    "name": "Decoy California Cabernet Sauvignon",
+    "category": "Wine",
+    "style": "California Cabernet Sauvignon",
+    "description": "A dark-fruited California red for steak and grilled dishes.",
+    "slug": "decoy-california-cabernet-sauvignon"
+  },
+  {
+    "name": "Josh Cellars Cabernet Sauvignon",
+    "category": "Wine",
+    "style": "California Cabernet Sauvignon",
+    "description": "A fruit-forward, approachable California Cabernet.",
+    "slug": "josh-cellars-cabernet-sauvignon"
+  },
+  {
+    "name": "Louis M. Martini Sonoma County Cabernet Sauvignon",
+    "category": "Wine",
+    "style": "Sonoma Cabernet Sauvignon",
+    "description": "A Sonoma Cabernet with dark fruit and structure.",
+    "slug": "louis-m-martini-sonoma-county-cabernet-sauvignon"
+  },
+  {
+    "name": "Beringer Knights Valley Cabernet Sauvignon",
+    "category": "Wine",
+    "style": "Sonoma Cabernet Sauvignon",
+    "description": "A fuller-bodied Knights Valley red for rich food.",
+    "slug": "beringer-knights-valley-cabernet-sauvignon"
+  },
+  {
+    "name": "Stag’s Leap Wine Cellars Artemis Cabernet Sauvignon",
+    "category": "Wine",
+    "style": "Napa Valley Cabernet Sauvignon",
+    "description": "A Napa Cabernet for a premium domestic red shelf.",
+    "slug": "stags-leap-wine-cellars-artemis-cabernet-sauvignon"
+  },
+  {
+    "name": "Caymus Napa Valley Cabernet Sauvignon",
+    "category": "Wine",
+    "style": "Napa Valley Cabernet Sauvignon",
+    "description": "A plush, ripe Napa Valley Cabernet.",
+    "slug": "caymus-napa-valley-cabernet-sauvignon"
+  },
+  {
+    "name": "Chateau Ste. Michelle Columbia Valley Cabernet Sauvignon",
+    "category": "Wine",
+    "style": "Washington Cabernet Sauvignon",
+    "description": "A Columbia Valley Cabernet for grilled meat or burgers.",
+    "slug": "chateau-ste-michelle-columbia-valley-cabernet-sauvignon"
+  },
+  {
+    "name": "Columbia Crest Grand Estates Merlot",
+    "category": "Wine",
+    "style": "Washington Merlot",
+    "description": "A soft-textured Columbia Valley red with plum character.",
+    "slug": "columbia-crest-grand-estates-merlot"
+  },
+  {
+    "name": "Duckhorn Napa Valley Merlot",
+    "category": "Wine",
+    "style": "Napa Valley Merlot",
+    "description": "A polished Napa Merlot for an upscale California red shelf.",
+    "slug": "duckhorn-napa-valley-merlot"
+  },
+  {
+    "name": "Apothic Red",
+    "category": "Wine",
+    "style": "California Red Blend",
+    "description": "A soft, ripe-fruited California blend.",
+    "slug": "apothic-red"
+  },
+  {
+    "name": "The Prisoner Red Blend",
+    "category": "Wine",
+    "style": "California Red Blend",
+    "description": "A rich California red blend with a bold fruit profile.",
+    "slug": "the-prisoner-red-blend"
+  },
+  {
+    "name": "DAOU Pessimist Red Blend",
+    "category": "Wine",
+    "style": "Paso Robles Red Blend",
+    "description": "A dark, full-bodied red blend from Paso Robles.",
+    "slug": "daou-pessimist-red-blend"
+  },
+  {
+    "name": "Meiomi Pinot Noir",
+    "category": "Wine",
+    "style": "California Pinot Noir",
+    "description": "A ripe California Pinot Noir with a plush texture.",
+    "slug": "meiomi-pinot-noir"
+  },
+  {
+    "name": "La Crema Sonoma Coast Pinot Noir",
+    "category": "Wine",
+    "style": "Sonoma Pinot Noir",
+    "description": "A red-fruited Sonoma Coast Pinot for roast chicken or mushrooms.",
+    "slug": "la-crema-sonoma-coast-pinot-noir"
+  },
+  {
+    "name": "Belle Glos Clark & Telephone Pinot Noir",
+    "category": "Wine",
+    "style": "Santa Maria Valley Pinot Noir",
+    "description": "A richer single-vineyard California Pinot Noir.",
+    "slug": "belle-glos-clark-telephone-pinot-noir"
+  },
+  {
+    "name": "A to Z Wineworks Oregon Pinot Noir",
+    "category": "Wine",
+    "style": "Oregon Pinot Noir",
+    "description": "An Oregon Pinot Noir for a lighter-bodied red option.",
+    "slug": "a-to-z-wineworks-oregon-pinot-noir"
+  },
+  {
+    "name": "Elk Cove Willamette Valley Pinot Noir",
+    "category": "Wine",
+    "style": "Willamette Valley Pinot Noir",
+    "description": "A Willamette Valley Pinot with bright red fruit.",
+    "slug": "elk-cove-willamette-valley-pinot-noir"
+  },
+  {
+    "name": "Rombauer Carneros Chardonnay",
+    "category": "Wine",
+    "style": "Carneros Chardonnay",
+    "description": "A full-textured Carneros Chardonnay with rich oak influence.",
+    "slug": "rombauer-carneros-chardonnay"
+  },
+  {
+    "name": "Kendall-Jackson Vintner’s Reserve Chardonnay",
+    "category": "Wine",
+    "style": "California Chardonnay",
+    "description": "A ripe California Chardonnay with a creamy profile.",
+    "slug": "kendall-jackson-vintners-reserve-chardonnay"
+  },
+  {
+    "name": "Sonoma-Cutrer Russian River Ranches Chardonnay",
+    "category": "Wine",
+    "style": "California Chardonnay",
+    "description": "A Sonoma Chardonnay with crispness and a rounded texture.",
+    "slug": "sonoma-cutrer-russian-river-ranches-chardonnay"
+  },
+  {
+    "name": "La Crema Sonoma Coast Chardonnay",
+    "category": "Wine",
+    "style": "Sonoma Chardonnay",
+    "description": "A balanced Chardonnay for poultry or creamy pasta.",
+    "slug": "la-crema-sonoma-coast-chardonnay"
+  },
+  {
+    "name": "Louis Jadot Mâcon-Villages",
+    "category": "Wine",
+    "style": "White Burgundy",
+    "description": "An approachable French Chardonnay for seafood and lighter meals.",
+    "slug": "louis-jadot-macon-villages"
+  },
+  {
+    "name": "Cloudy Bay Sauvignon Blanc",
+    "category": "Wine",
+    "style": "Marlborough Sauvignon Blanc",
+    "description": "A bright New Zealand white with vivid citrus and herbal notes.",
+    "slug": "cloudy-bay-sauvignon-blanc"
+  },
+  {
+    "name": "Kim Crawford Sauvignon Blanc",
+    "category": "Wine",
+    "style": "Marlborough Sauvignon Blanc",
+    "description": "A crisp New Zealand Sauvignon Blanc with punchy fruit.",
+    "slug": "kim-crawford-sauvignon-blanc"
+  },
+  {
+    "name": "Oyster Bay Sauvignon Blanc",
+    "category": "Wine",
+    "style": "Marlborough Sauvignon Blanc",
+    "description": "A bright, easy-drinking Sauvignon Blanc.",
+    "slug": "oyster-bay-sauvignon-blanc"
+  },
+  {
+    "name": "Domaine Vacheron Sancerre Blanc",
+    "category": "Wine",
+    "style": "Loire Sauvignon Blanc",
+    "description": "A dry, citrusy Loire white for the French fine-wine shelf.",
+    "slug": "domaine-vacheron-sancerre-blanc"
+  },
+  {
+    "name": "Santa Margherita Pinot Grigio Valdadige",
+    "category": "Wine",
+    "style": "Italian Pinot Grigio",
+    "description": "A dry, crisp northern Italian white.",
+    "slug": "santa-margherita-pinot-grigio-valdadige"
+  },
+  {
+    "name": "Cavit Pinot Grigio",
+    "category": "Wine",
+    "style": "Italian Pinot Grigio",
+    "description": "An easygoing, light Pinot Grigio for casual meals.",
+    "slug": "cavit-pinot-grigio"
+  },
+  {
+    "name": "Chateau Ste. Michelle Columbia Valley Riesling",
+    "category": "Wine",
+    "style": "Washington Riesling",
+    "description": "A fruit-forward Riesling from Washington’s Columbia Valley.",
+    "slug": "chateau-ste-michelle-columbia-valley-riesling"
+  },
+  {
+    "name": "Dr. Loosen Dr. L Riesling",
+    "category": "Wine",
+    "style": "Mosel Riesling",
+    "description": "A lively German Riesling with orchard fruit.",
+    "slug": "dr-loosen-dr-l-riesling"
+  },
+  {
+    "name": "Michele Chiarlo Nivole Moscato d’Asti",
+    "category": "Wine",
+    "style": "Moscato d’Asti",
+    "description": "A lightly sparkling, sweet Italian Moscato.",
+    "slug": "michele-chiarlo-nivole-moscato-dasti"
+  },
+  {
+    "name": "Whispering Angel Côtes de Provence Rosé",
+    "category": "Wine",
+    "style": "Provence Rosé",
+    "description": "A dry, pale rosé for seafood and lighter bites.",
+    "slug": "whispering-angel-cotes-de-provence-rose"
+  },
+  {
+    "name": "Miraval Côtes de Provence Rosé",
+    "category": "Wine",
+    "style": "Provence Rosé",
+    "description": "A bright, dry French rosé with a lighter body.",
+    "slug": "miraval-cotes-de-provence-rose"
+  },
+  {
+    "name": "Muga Rosado",
+    "category": "Wine",
+    "style": "Rioja Rosé",
+    "description": "A dry Spanish rosé from Rioja.",
+    "slug": "muga-rosado"
+  },
+  {
+    "name": "Catena Malbec",
+    "category": "Wine",
+    "style": "Mendoza Malbec",
+    "description": "A structured Argentine Malbec for grilled meats.",
+    "slug": "catena-malbec"
+  },
+  {
+    "name": "Alamos Malbec",
+    "category": "Wine",
+    "style": "Mendoza Malbec",
+    "description": "An approachable Argentine Malbec with dark berry fruit.",
+    "slug": "alamos-malbec"
+  },
+  {
+    "name": "Marqués de Riscal Rioja Reserva",
+    "category": "Wine",
+    "style": "Rioja Tempranillo",
+    "description": "A classic aged Rioja with red fruit and oak spice.",
+    "slug": "marques-de-riscal-rioja-reserva"
+  },
+  {
+    "name": "La Rioja Alta Viña Alberdi Reserva",
+    "category": "Wine",
+    "style": "Rioja Tempranillo",
+    "description": "A traditional Rioja with red fruit and savory oak notes.",
+    "slug": "la-rioja-alta-vina-alberdi-reserva"
+  },
+  {
+    "name": "Ruffino Riserva Ducale Chianti Classico Riserva",
+    "category": "Wine",
+    "style": "Chianti Classico Riserva",
+    "description": "A savory Italian red for tomato sauces and roast meats.",
+    "slug": "ruffino-riserva-ducale-chianti-classico-riserva"
+  },
+  {
+    "name": "Antinori Pèppoli Chianti Classico",
+    "category": "Wine",
+    "style": "Chianti Classico",
+    "description": "A bright Sangiovese-led red for pizza or pasta.",
+    "slug": "antinori-peppoli-chianti-classico"
+  },
+  {
+    "name": "Vietti Barolo Castiglione",
+    "category": "Wine",
+    "style": "Barolo Nebbiolo",
+    "description": "A structured Piedmont red for the fine-wine shelf.",
+    "slug": "vietti-barolo-castiglione"
+  },
+  {
+    "name": "E. Guigal Côtes du Rhône Rouge",
+    "category": "Wine",
+    "style": "Rhône Red Blend",
+    "description": "A savory Rhône red for grilled meat or roasted vegetables.",
+    "slug": "e-guigal-cotes-du-rhone-rouge"
+  },
+  {
+    "name": "Château de Beaucastel Châteauneuf-du-Pape Rouge",
+    "category": "Wine",
+    "style": "Châteauneuf-du-Pape",
+    "description": "A premium southern Rhône blend for collectors and gifts.",
+    "slug": "chateau-de-beaucastel-chateauneuf-du-pape-rouge"
+  },
+  {
+    "name": "Michael David Earthquake Zinfandel",
+    "category": "Wine",
+    "style": "California Zinfandel",
+    "description": "A full-bodied Lodi Zinfandel with ripe berry character.",
+    "slug": "michael-david-earthquake-zinfandel"
+  },
+  {
+    "name": "Seghesio Sonoma Zinfandel",
+    "category": "Wine",
+    "style": "Sonoma Zinfandel",
+    "description": "A dark-fruited Sonoma red for barbecue.",
+    "slug": "seghesio-sonoma-zinfandel"
+  },
+  {
+    "name": "La Marca Prosecco",
+    "category": "Wine",
+    "style": "Prosecco",
+    "description": "A bright Italian sparkling wine for aperitifs or spritzes.",
+    "slug": "la-marca-prosecco"
+  },
+  {
+    "name": "Mionetto Prosecco DOC Treviso Brut",
+    "category": "Wine",
+    "style": "Prosecco Brut",
+    "description": "A dry-style Italian sparkler with orchard-fruit character.",
+    "slug": "mionetto-prosecco-doc-treviso-brut"
+  },
+  {
+    "name": "Freixenet Cordon Negro Brut",
+    "category": "Wine",
+    "style": "Cava Brut",
+    "description": "A dry Spanish sparkling wine for an approachable bubbly shelf.",
+    "slug": "freixenet-cordon-negro-brut"
+  },
+  {
+    "name": "Gloria Ferrer Sonoma Brut",
+    "category": "Wine",
+    "style": "California Sparkling Brut",
+    "description": "A California sparkling wine for celebrations or food pairing.",
+    "slug": "gloria-ferrer-sonoma-brut"
+  },
+  {
+    "name": "Domaine Carneros Brut",
+    "category": "Wine",
+    "style": "California Sparkling Brut",
+    "description": "A traditional-method Carneros sparkling wine.",
+    "slug": "domaine-carneros-brut"
+  },
+  {
+    "name": "Veuve Clicquot Yellow Label Brut",
+    "category": "Wine",
+    "style": "Champagne Brut",
+    "description": "A classic non-vintage Champagne with bright fruit and toast.",
+    "slug": "veuve-clicquot-yellow-label-brut"
+  },
+  {
+    "name": "Moët & Chandon Brut Impérial",
+    "category": "Wine",
+    "style": "Champagne Brut",
+    "description": "A classic Champagne for gifting and celebrations.",
+    "slug": "moet-chandon-brut-imperial"
+  },
+  {
+    "name": "Bollinger Special Cuvée",
+    "category": "Wine",
+    "style": "Champagne Brut",
+    "description": "A fuller-bodied non-vintage Champagne with toasty depth.",
+    "slug": "bollinger-special-cuvee"
+  },
+  {
+    "name": "Taylor Fladgate 10 Year Old Tawny Port",
+    "category": "Wine",
+    "style": "Tawny Port",
+    "description": "An aged fortified wine with nutty and dried-fruit character.",
+    "slug": "taylor-fladgate-10-year-old-tawny-port"
+  },
+  {
+    "name": "Lustau Los Arcos Amontillado",
+    "category": "Wine",
+    "style": "Amontillado Sherry",
+    "description": "A dry, nutty fortified wine for tapas and cheese.",
+    "slug": "lustau-los-arcos-amontillado"
+  },
+  {
+    "name": "Bud Light",
+    "category": "Beer",
+    "style": "American Light Lager",
+    "description": "A light-bodied American lager with a clean finish.",
+    "slug": "bud-light"
+  },
+  {
+    "name": "Coors Light",
+    "category": "Beer",
+    "style": "American Light Lager",
+    "description": "A crisp, easygoing American light lager.",
+    "slug": "coors-light"
+  },
+  {
+    "name": "Miller Lite",
+    "category": "Beer",
+    "style": "American Light Lager",
+    "description": "A light American lager with a mild hop finish.",
+    "slug": "miller-lite"
+  },
+  {
+    "name": "Michelob Ultra",
+    "category": "Beer",
+    "style": "American Light Lager",
+    "description": "A very light-bodied lager with a clean finish.",
+    "slug": "michelob-ultra"
+  },
+  {
+    "name": "Budweiser",
+    "category": "Beer",
+    "style": "American Lager",
+    "description": "A classic American lager with light malt character.",
+    "slug": "budweiser"
+  },
+  {
+    "name": "Coors Banquet",
+    "category": "Beer",
+    "style": "American Lager",
+    "description": "A classic American lager with a fuller malt profile than a light lager.",
+    "slug": "coors-banquet"
+  },
+  {
+    "name": "Miller High Life",
+    "category": "Beer",
+    "style": "American Lager",
+    "description": "A crisp American lager with a lively carbonation profile.",
+    "slug": "miller-high-life"
+  },
+  {
+    "name": "Pabst Blue Ribbon",
+    "category": "Beer",
+    "style": "American Lager",
+    "description": "A straightforward American lager in the value segment.",
+    "slug": "pabst-blue-ribbon"
+  },
+  {
+    "name": "Modelo Especial",
+    "category": "Beer",
+    "style": "Mexican Lager",
+    "description": "A golden Mexican lager with a lightly malty character.",
+    "slug": "modelo-especial"
+  },
+  {
+    "name": "Modelo Negra",
+    "category": "Beer",
+    "style": "Mexican Dark Lager",
+    "description": "A darker Mexican lager with toasted malt.",
+    "slug": "modelo-negra"
+  },
+  {
+    "name": "Corona Extra",
+    "category": "Beer",
+    "style": "Mexican Lager",
+    "description": "A light, crisp Mexican lager.",
+    "slug": "corona-extra"
+  },
+  {
+    "name": "Pacifico Clara",
+    "category": "Beer",
+    "style": "Mexican Lager",
+    "description": "A crisp Mexican lager with a dry finish.",
+    "slug": "pacifico-clara"
+  },
+  {
+    "name": "Dos Equis Ambar Especial",
+    "category": "Beer",
+    "style": "Mexican Amber Lager",
+    "description": "An amber Mexican lager with toasted malt character.",
+    "slug": "dos-equis-ambar-especial"
+  },
+  {
+    "name": "Heineken Original",
+    "category": "Beer",
+    "style": "Dutch Lager",
+    "description": "A crisp Dutch lager with an herbal hop edge.",
+    "slug": "heineken-original"
+  },
+  {
+    "name": "Stella Artois",
+    "category": "Beer",
+    "style": "Belgian Pilsner",
+    "description": "A pale Belgian lager with a dry finish.",
+    "slug": "stella-artois"
+  },
+  {
+    "name": "Pilsner Urquell",
+    "category": "Beer",
+    "style": "Czech Pilsner",
+    "description": "A Czech pilsner with a firm hop bitterness.",
+    "slug": "pilsner-urquell"
+  },
+  {
+    "name": "Sapporo Premium Beer",
+    "category": "Beer",
+    "style": "Japanese Lager",
+    "description": "A clean, crisp lager for sushi and lighter fare.",
+    "slug": "sapporo-premium-beer"
+  },
+  {
+    "name": "Asahi Super Dry",
+    "category": "Beer",
+    "style": "Japanese Dry Lager",
+    "description": "A light, dry lager with a crisp finish.",
+    "slug": "asahi-super-dry"
+  },
+  {
+    "name": "Guinness Draught",
+    "category": "Beer",
+    "style": "Irish Dry Stout",
+    "description": "A dark, creamy Irish stout with roasted grain character.",
+    "slug": "guinness-draught"
+  },
+  {
+    "name": "Hofbräu Original",
+    "category": "Beer",
+    "style": "German Helles Lager",
+    "description": "A balanced Munich lager with soft malt.",
+    "slug": "hofbrau-original"
+  },
+  {
+    "name": "Paulaner Hefe-Weizen",
+    "category": "Beer",
+    "style": "German Hefeweizen",
+    "description": "A classic cloudy German wheat beer with banana and clove notes.",
+    "slug": "paulaner-hefe-weizen"
+  },
+  {
+    "name": "Alibi Ale Works Kölsch",
+    "category": "Craft Beer",
+    "style": "Nevada Kölsch-Style Ale",
+    "description": "A clean, light Kölsch-style beer brewed in Incline Village.",
+    "slug": "alibi-ale-works-kolsch"
+  },
+  {
+    "name": "Alibi Ale Works IPA",
+    "category": "Craft Beer",
+    "style": "Nevada IPA",
+    "description": "An Incline Village IPA for a Tahoe-area craft shelf.",
+    "slug": "alibi-ale-works-ipa"
+  },
+  {
+    "name": "Alibi Ale Works Pale Ale",
+    "category": "Craft Beer",
+    "style": "Nevada Pale Ale",
+    "description": "A Tahoe-area pale ale with a lighter hop profile than a typical IPA.",
+    "slug": "alibi-ale-works-pale-ale"
+  },
+  {
+    "name": "Alibi Ale Works Porter",
+    "category": "Craft Beer",
+    "style": "Nevada Porter",
+    "description": "A darker Incline Village beer with roasted malt character.",
+    "slug": "alibi-ale-works-porter"
+  },
+  {
+    "name": "Revision IPA",
+    "category": "Craft Beer",
+    "style": "Nevada West Coast IPA",
+    "description": "A hop-forward IPA from Revision in Sparks.",
+    "slug": "revision-ipa"
+  },
+  {
+    "name": "Revision Blonde NV",
+    "category": "Craft Beer",
+    "style": "Nevada Blonde Ale",
+    "description": "A crisp golden ale brewed in Sparks.",
+    "slug": "revision-blonde-nv"
+  },
+  {
+    "name": "Great Basin Ichthyosaur Icky IPA",
+    "category": "Craft Beer",
+    "style": "Nevada American IPA",
+    "description": "A classic Nevada IPA with citrus, pine and a malt backbone.",
+    "slug": "great-basin-ichthyosaur-icky-ipa"
+  },
+  {
+    "name": "Great Basin Outlaw Milk Stout",
+    "category": "Craft Beer",
+    "style": "Nevada Milk Stout",
+    "description": "A dark Nevada stout with a rounded, roast-forward profile.",
+    "slug": "great-basin-outlaw-milk-stout"
+  },
+  {
+    "name": "Sierra Nevada Pale Ale",
+    "category": "Craft Beer",
+    "style": "American Pale Ale",
+    "description": "A California classic with citrus and pine from Cascade hops.",
+    "slug": "sierra-nevada-pale-ale"
+  },
+  {
+    "name": "Sierra Nevada Hazy Little Thing",
+    "category": "Craft Beer",
+    "style": "Hazy IPA",
+    "description": "A fruit-forward hazy IPA with a softer bitterness.",
+    "slug": "sierra-nevada-hazy-little-thing"
+  },
+  {
+    "name": "Sierra Nevada Torpedo Extra IPA",
+    "category": "Craft Beer",
+    "style": "American IPA",
+    "description": "A hop-forward California IPA with a firm finish.",
+    "slug": "sierra-nevada-torpedo-extra-ipa"
+  },
+  {
+    "name": "Lagunitas IPA",
+    "category": "Craft Beer",
+    "style": "American IPA",
+    "description": "A California IPA with citrusy hops and malt balance.",
+    "slug": "lagunitas-ipa"
+  },
+  {
+    "name": "Firestone Walker Union Jack",
+    "category": "Craft Beer",
+    "style": "West Coast IPA",
+    "description": "A California IPA with a dry, hop-forward profile.",
+    "slug": "firestone-walker-union-jack"
+  },
+  {
+    "name": "Firestone Walker 805",
+    "category": "Craft Beer",
+    "style": "Blonde Ale",
+    "description": "A soft, lightly malty California blonde ale.",
+    "slug": "firestone-walker-805"
+  },
+  {
+    "name": "Stone IPA",
+    "category": "Craft Beer",
+    "style": "West Coast IPA",
+    "description": "A dry, firmly bitter California IPA.",
+    "slug": "stone-ipa"
+  },
+  {
+    "name": "Russian River Pliny the Elder",
+    "category": "Craft Beer",
+    "style": "West Coast Double IPA",
+    "description": "A sought-after California double IPA; best treated as a rotating selection.",
+    "slug": "russian-river-pliny-the-elder"
+  },
+  {
+    "name": "Deschutes Fresh Squeezed IPA",
+    "category": "Craft Beer",
+    "style": "American IPA",
+    "description": "A fruit-forward Oregon IPA with prominent citrus character.",
+    "slug": "deschutes-fresh-squeezed-ipa"
+  },
+  {
+    "name": "Deschutes Black Butte Porter",
+    "category": "Craft Beer",
+    "style": "American Porter",
+    "description": "An Oregon porter with dark malt and chocolate notes.",
+    "slug": "deschutes-black-butte-porter"
+  },
+  {
+    "name": "New Belgium Fat Tire Ale",
+    "category": "Craft Beer",
+    "style": "American Ale",
+    "description": "A balanced, easygoing ale with a light malt profile.",
+    "slug": "new-belgium-fat-tire-ale"
+  },
+  {
+    "name": "New Belgium Voodoo Ranger Juicy Haze IPA",
+    "category": "Craft Beer",
+    "style": "Hazy IPA",
+    "description": "A hazy IPA with a ripe, fruit-forward hop profile.",
+    "slug": "new-belgium-voodoo-ranger-juicy-haze-ipa"
+  },
+  {
+    "name": "Allagash White",
+    "category": "Craft Beer",
+    "style": "Belgian-Style Witbier",
+    "description": "A spiced wheat beer with citrus and coriander.",
+    "slug": "allagash-white"
+  },
+  {
+    "name": "North Coast Old Rasputin",
+    "category": "Craft Beer",
+    "style": "Russian Imperial Stout",
+    "description": "A bold California imperial stout with roasted malt depth.",
+    "slug": "north-coast-old-rasputin"
+  },
+  {
+    "name": "Founders All Day IPA",
+    "category": "Craft Beer",
+    "style": "Session IPA",
+    "description": "A lower-strength IPA with a hop-forward profile.",
+    "slug": "founders-all-day-ipa"
+  },
+  {
+    "name": "Samuel Adams Boston Lager",
+    "category": "Craft Beer",
+    "style": "Amber Lager",
+    "description": "An American lager with a flavorful malt-and-hop balance.",
+    "slug": "samuel-adams-boston-lager"
+  },
+  {
+    "name": "Bell’s Two Hearted IPA",
+    "category": "Craft Beer",
+    "style": "American IPA",
+    "description": "A Centennial-hop IPA with citrus and pine.",
+    "slug": "bells-two-hearted-ipa"
+  },
+  {
+    "name": "Kona Big Wave Golden Ale",
+    "category": "Craft Beer",
+    "style": "Golden Ale",
+    "description": "A light golden ale with a tropical hop profile.",
+    "slug": "kona-big-wave-golden-ale"
+  },
+  {
+    "name": "Golden Road Mango Cart",
+    "category": "Craft Beer",
+    "style": "Fruit Wheat Ale",
+    "description": "A California wheat beer with a prominent mango profile.",
+    "slug": "golden-road-mango-cart"
+  },
+  {
+    "name": "High Noon Peach Vodka Seltzer",
+    "category": "Ready-to-Drink",
+    "style": "Vodka Seltzer",
+    "description": "Peach juice and vodka in a sparkling canned drink.",
+    "slug": "high-noon-peach-vodka-seltzer"
+  },
+  {
+    "name": "High Noon Pineapple Vodka Seltzer",
+    "category": "Ready-to-Drink",
+    "style": "Vodka Seltzer",
+    "description": "Pineapple and vodka in a crisp, carbonated format.",
+    "slug": "high-noon-pineapple-vodka-seltzer"
+  },
+  {
+    "name": "High Noon Lime Tequila Seltzer",
+    "category": "Ready-to-Drink",
+    "style": "Tequila Seltzer",
+    "description": "Blanco tequila, lime and sparkling water in a can.",
+    "slug": "high-noon-lime-tequila-seltzer"
+  },
+  {
+    "name": "White Claw Black Cherry",
+    "category": "Ready-to-Drink",
+    "style": "Hard Seltzer",
+    "description": "A light, sparkling hard seltzer with black cherry flavor.",
+    "slug": "white-claw-black-cherry"
+  },
+  {
+    "name": "Truly Wild Berry",
+    "category": "Ready-to-Drink",
+    "style": "Hard Seltzer",
+    "description": "A sparkling hard seltzer with a mixed berry profile.",
+    "slug": "truly-wild-berry"
+  },
+  {
+    "name": "Twisted Tea Original",
+    "category": "Ready-to-Drink",
+    "style": "Hard Iced Tea",
+    "description": "A sweet, lightly lemony hard iced tea for the RTD shelf.",
+    "slug": "twisted-tea-original"
+  },
+  {
+    "name": "Surfside Iced Tea + Vodka",
+    "category": "Ready-to-Drink",
+    "style": "Vodka Iced Tea",
+    "description": "A non-carbonated vodka iced tea.",
+    "slug": "surfside-iced-tea-vodka"
+  },
+  {
+    "name": "Stateside Black Cherry Vodka Soda",
+    "category": "Ready-to-Drink",
+    "style": "Vodka Soda",
+    "description": "A canned vodka soda with black cherry flavor.",
+    "slug": "stateside-black-cherry-vodka-soda"
+  },
+  {
+    "name": "Cutwater Lime Margarita",
+    "category": "Ready-to-Drink",
+    "style": "Canned Margarita",
+    "description": "A ready-to-drink lime margarita made with tequila.",
+    "slug": "cutwater-lime-margarita"
+  },
+  {
+    "name": "Cutwater Vodka Mule",
+    "category": "Ready-to-Drink",
+    "style": "Canned Mule",
+    "description": "A canned vodka cocktail with ginger beer and lime.",
+    "slug": "cutwater-vodka-mule"
+  },
+  {
+    "name": "Cutwater Espresso Martini",
+    "category": "Ready-to-Drink",
+    "style": "Canned Espresso Martini",
+    "description": "A canned vodka espresso martini with a coffee-forward profile.",
+    "slug": "cutwater-espresso-martini"
+  },
+  {
+    "name": "10 Torr Lavender Lemonade",
+    "category": "Ready-to-Drink",
+    "style": "Nevada Canned Vodka Cocktail",
+    "description": "A Reno canned vodka cocktail with lavender, lemon and carbonation.",
+    "slug": "10-torr-lavender-lemonade"
+  },
+  {
+    "name": "10 Torr Spill the Tea",
+    "category": "Ready-to-Drink",
+    "style": "Nevada Canned Vodka Cocktail",
+    "description": "A Reno canned cocktail with Earl Grey vodka, marionberry and lemon.",
+    "slug": "10-torr-spill-the-tea"
+  },
+  {
+    "name": "On The Rocks The Old Fashioned",
+    "category": "Premixed Cocktails",
+    "style": "Bottled Old Fashioned",
+    "description": "A spirit-forward premixed whiskey cocktail for serving over ice.",
+    "slug": "on-the-rocks-the-old-fashioned"
+  },
+  {
+    "name": "On The Rocks The Margarita",
+    "category": "Premixed Cocktails",
+    "style": "Bottled Margarita",
+    "description": "A ready-to-pour tequila margarita for a simple serve.",
+    "slug": "on-the-rocks-the-margarita"
+  },
+  {
+    "name": "On The Rocks The Aviation",
+    "category": "Premixed Cocktails",
+    "style": "Bottled Aviation",
+    "description": "A premixed gin cocktail with a floral, citrusy profile.",
+    "slug": "on-the-rocks-the-aviation"
+  },
+  {
+    "name": "On The Rocks The Jalapeño Pineapple Margarita",
+    "category": "Premixed Cocktails",
+    "style": "Bottled Spicy Margarita",
+    "description": "A bottled margarita with tropical pineapple and mild heat.",
+    "slug": "on-the-rocks-the-jalapeno-pineapple-margarita"
+  },
+  {
+    "name": "On The Rocks The Manhattan",
+    "category": "Premixed Cocktails",
+    "style": "Bottled Manhattan",
+    "description": "A premixed whiskey cocktail with sweet vermouth character.",
+    "slug": "on-the-rocks-the-manhattan"
+  },
+  {
+    "name": "On The Rocks The Cosmopolitan",
+    "category": "Premixed Cocktails",
+    "style": "Bottled Cosmopolitan",
+    "description": "A bottled vodka cocktail with a bright cranberry profile.",
+    "slug": "on-the-rocks-the-cosmopolitan"
+  },
+  {
+    "name": "Jose Cuervo Authentic Margarita Classic Lime",
+    "category": "Premixed Cocktails",
+    "style": "Bottled Margarita",
+    "description": "A ready-to-serve classic lime margarita.",
+    "slug": "jose-cuervo-authentic-margarita-classic-lime"
+  },
+  {
+    "name": "Bacardí Ready-to-Serve Mojito",
+    "category": "Premixed Cocktails",
+    "style": "Bottled Mojito",
+    "description": "A bottled rum cocktail with mint and lime.",
+    "slug": "bacardi-ready-to-serve-mojito"
+  },
+  {
+    "name": "Espolòn Tequila Blanco",
+    "category": "Tequila & Mezcal",
+    "style": "Blanco Tequila",
+    "description": "A versatile unaged agave spirit for margaritas and palomas.",
+    "slug": "espolon-tequila-blanco"
+  },
+  {
+    "name": "Espolòn Tequila Reposado",
+    "category": "Tequila & Mezcal",
+    "style": "Reposado Tequila",
+    "description": "A lightly oak-aged tequila for sipping or cocktails.",
+    "slug": "espolon-tequila-reposado"
+  },
+  {
+    "name": "Olmeca Altos Plata",
+    "category": "Tequila & Mezcal",
+    "style": "Blanco Tequila",
+    "description": "An agave-forward blanco for a classic margarita.",
+    "slug": "olmeca-altos-plata"
+  },
+  {
+    "name": "Cimarrón Blanco",
+    "category": "Tequila & Mezcal",
+    "style": "Blanco Tequila",
+    "description": "A cocktail-friendly blanco with an earthy agave profile.",
+    "slug": "cimarron-blanco"
+  },
+  {
+    "name": "Tres Agaves Blanco Tequila",
+    "category": "Tequila & Mezcal",
+    "style": "Blanco Tequila",
+    "description": "A bright agave tequila for citrus-based cocktails.",
+    "slug": "tres-agaves-blanco-tequila"
+  },
+  {
+    "name": "El Tesoro Blanco",
+    "category": "Tequila & Mezcal",
+    "style": "Blanco Tequila",
+    "description": "An agave-forward blanco for the premium tequila shelf.",
+    "slug": "el-tesoro-blanco"
+  },
+  {
+    "name": "Tapatío Blanco",
+    "category": "Tequila & Mezcal",
+    "style": "Blanco Tequila",
+    "description": "A peppery, agave-forward blanco tequila.",
+    "slug": "tapatio-blanco"
+  },
+  {
+    "name": "Tequila Ocho Plata",
+    "category": "Tequila & Mezcal",
+    "style": "Blanco Tequila",
+    "description": "A single-estate blanco whose character varies by release.",
+    "slug": "tequila-ocho-plata"
+  },
+  {
+    "name": "Siete Leguas Blanco",
+    "category": "Tequila & Mezcal",
+    "style": "Blanco Tequila",
+    "description": "A classic, agave-forward tequila with herbal character.",
+    "slug": "siete-leguas-blanco"
+  },
+  {
+    "name": "Don Julio Blanco",
+    "category": "Tequila & Mezcal",
+    "style": "Blanco Tequila",
+    "description": "A crisp, premium blanco with a citrus-accented profile.",
+    "slug": "don-julio-blanco"
+  },
+  {
+    "name": "Don Julio Reposado",
+    "category": "Tequila & Mezcal",
+    "style": "Reposado Tequila",
+    "description": "An oak-rested tequila with rounded spice and vanilla.",
+    "slug": "don-julio-reposado"
+  },
+  {
+    "name": "Don Julio 1942",
+    "category": "Tequila & Mezcal",
+    "style": "Añejo Tequila",
+    "description": "A premium aged tequila for the special-occasion shelf.",
+    "slug": "don-julio-1942"
+  },
+  {
+    "name": "Patrón Silver",
+    "category": "Tequila & Mezcal",
+    "style": "Blanco Tequila",
+    "description": "A clean blanco tequila for sipping or mixing.",
+    "slug": "patron-silver"
+  },
+  {
+    "name": "Casamigos Blanco",
+    "category": "Tequila & Mezcal",
+    "style": "Blanco Tequila",
+    "description": "A soft, approachable blanco tequila.",
+    "slug": "casamigos-blanco"
+  },
+  {
+    "name": "Herradura Reposado",
+    "category": "Tequila & Mezcal",
+    "style": "Reposado Tequila",
+    "description": "An oak-aged tequila with rounded agave character.",
+    "slug": "herradura-reposado"
+  },
+  {
+    "name": "Corralejo Reposado",
+    "category": "Tequila & Mezcal",
+    "style": "Reposado Tequila",
+    "description": "An oak-rested tequila with agave and gentle spice.",
+    "slug": "corralejo-reposado"
+  },
+  {
+    "name": "1800 Cristalino",
+    "category": "Tequila & Mezcal",
+    "style": "Cristalino Tequila",
+    "description": "An aged tequila filtered to a clear appearance.",
+    "slug": "1800-cristalino"
+  },
+  {
+    "name": "Del Maguey Vida Clásico",
+    "category": "Tequila & Mezcal",
+    "style": "Espadín Mezcal",
+    "description": "A smoky espadín mezcal for cocktails or sipping.",
+    "slug": "del-maguey-vida-clasico"
+  },
+  {
+    "name": "Montelobos Espadín",
+    "category": "Tequila & Mezcal",
+    "style": "Espadín Mezcal",
+    "description": "An espadín mezcal with a balance of agave, earth and smoke.",
+    "slug": "montelobos-espadin"
+  },
+  {
+    "name": "Ilegal Mezcal Joven",
+    "category": "Tequila & Mezcal",
+    "style": "Joven Mezcal",
+    "description": "An unaged agave spirit with herbal and smoky character.",
+    "slug": "ilegal-mezcal-joven"
+  },
+  {
+    "name": "Banhez Ensamble",
+    "category": "Tequila & Mezcal",
+    "style": "Espadín and Barril Mezcal",
+    "description": "A balanced two-agave mezcal with fruit and gentle smoke.",
+    "slug": "banhez-ensamble"
+  },
+  {
+    "name": "Tito’s Handmade Vodka",
+    "category": "Vodka",
+    "style": "American Corn Vodka",
+    "description": "A clean, neutral vodka for classic mixed drinks.",
+    "slug": "titos-handmade-vodka"
+  },
+  {
+    "name": "Smirnoff No. 21",
+    "category": "Vodka",
+    "style": "Vodka",
+    "description": "A straightforward, versatile bar staple.",
+    "slug": "smirnoff-no-21"
+  },
+  {
+    "name": "Absolut Original",
+    "category": "Vodka",
+    "style": "Swedish Vodka",
+    "description": "A Swedish wheat vodka for martinis and mixed drinks.",
+    "slug": "absolut-original"
+  },
+  {
+    "name": "Ketel One Vodka",
+    "category": "Vodka",
+    "style": "Dutch Wheat Vodka",
+    "description": "A clean Dutch vodka often used in martinis.",
+    "slug": "ketel-one-vodka"
+  },
+  {
+    "name": "Grey Goose Vodka",
+    "category": "Vodka",
+    "style": "French Wheat Vodka",
+    "description": "A soft-textured premium French vodka.",
+    "slug": "grey-goose-vodka"
+  },
+  {
+    "name": "Belvedere Vodka",
+    "category": "Vodka",
+    "style": "Polish Rye Vodka",
+    "description": "A rye-based Polish vodka with a lightly spicy finish.",
+    "slug": "belvedere-vodka"
+  },
+  {
+    "name": "Chopin Potato Vodka",
+    "category": "Vodka",
+    "style": "Polish Potato Vodka",
+    "description": "A fuller-bodied potato vodka for sipping or martinis.",
+    "slug": "chopin-potato-vodka"
+  },
+  {
+    "name": "Stoli Premium Vodka",
+    "category": "Vodka",
+    "style": "Vodka",
+    "description": "A versatile grain vodka for classic cocktails.",
+    "slug": "stoli-premium-vodka"
+  },
+  {
+    "name": "New Amsterdam Vodka",
+    "category": "Vodka",
+    "style": "American Vodka",
+    "description": "An approachable everyday vodka for mixed drinks.",
+    "slug": "new-amsterdam-vodka"
+  },
+  {
+    "name": "10 Torr Vacuum Distilled Vodka",
+    "category": "Vodka",
+    "style": "Nevada Vodka",
+    "description": "A Reno vacuum-distilled vodka for a local spirits section.",
+    "slug": "10-torr-vacuum-distilled-vodka"
+  },
+  {
+    "name": "Beefeater London Dry Gin",
+    "category": "Gin",
+    "style": "London Dry Gin",
+    "description": "A classic juniper-led gin for a martini or gin and tonic.",
+    "slug": "beefeater-london-dry-gin"
+  },
+  {
+    "name": "Tanqueray London Dry Gin",
+    "category": "Gin",
+    "style": "London Dry Gin",
+    "description": "A bold juniper-forward gin for classic cocktails.",
+    "slug": "tanqueray-london-dry-gin"
+  },
+  {
+    "name": "Bombay Sapphire",
+    "category": "Gin",
+    "style": "London Dry Gin",
+    "description": "An aromatic London dry gin with citrus and spice.",
+    "slug": "bombay-sapphire"
+  },
+  {
+    "name": "Hendrick’s Gin",
+    "category": "Gin",
+    "style": "Contemporary Gin",
+    "description": "A botanical gin with cucumber and rose character.",
+    "slug": "hendricks-gin"
+  },
+  {
+    "name": "The Botanist Islay Dry Gin",
+    "category": "Gin",
+    "style": "Islay Dry Gin",
+    "description": "An aromatic gin built around a broad range of botanicals.",
+    "slug": "the-botanist-islay-dry-gin"
+  },
+  {
+    "name": "Plymouth Gin",
+    "category": "Gin",
+    "style": "English Gin",
+    "description": "A rounded English gin with an earthy botanical profile.",
+    "slug": "plymouth-gin"
+  },
+  {
+    "name": "Roku Japanese Craft Gin",
+    "category": "Gin",
+    "style": "Japanese Gin",
+    "description": "A Japanese gin with citrus and floral botanical notes.",
+    "slug": "roku-japanese-craft-gin"
+  },
+  {
+    "name": "Aviation American Gin",
+    "category": "Gin",
+    "style": "American Gin",
+    "description": "An American gin with a softer juniper profile.",
+    "slug": "aviation-american-gin"
+  },
+  {
+    "name": "St. George Terroir Gin",
+    "category": "Gin",
+    "style": "California Gin",
+    "description": "A California gin with an herbal, forest-inspired profile.",
+    "slug": "st-george-terroir-gin"
+  },
+  {
+    "name": "Bacardí Superior",
+    "category": "Rum",
+    "style": "White Rum",
+    "description": "A crisp white rum for daiquiris and mojitos.",
+    "slug": "bacardi-superior"
+  },
+  {
+    "name": "Don Q Cristal",
+    "category": "Rum",
+    "style": "White Rum",
+    "description": "A light Puerto Rican rum for classic cocktails.",
+    "slug": "don-q-cristal"
+  },
+  {
+    "name": "Havana Club Añejo Clásico Puerto Rican Rum",
+    "category": "Rum",
+    "style": "Aged Puerto Rican Rum",
+    "description": "A Puerto Rican aged rum with oak and vanilla character.",
+    "slug": "havana-club-anejo-clasico-puerto-rican-rum"
+  },
+  {
+    "name": "Planteray 3 Stars White Rum",
+    "category": "Rum",
+    "style": "White Rum Blend",
+    "description": "A white rum blending spirits from Barbados, Jamaica and Trinidad.",
+    "slug": "planteray-3-stars-white-rum"
+  },
+  {
+    "name": "Appleton Estate Signature",
+    "category": "Rum",
+    "style": "Jamaican Rum",
+    "description": "A Jamaican rum with fruit and light oak notes.",
+    "slug": "appleton-estate-signature"
+  },
+  {
+    "name": "Appleton Estate 12 Year Rare Casks",
+    "category": "Rum",
+    "style": "Aged Jamaican Rum",
+    "description": "A mature Jamaican rum with a richer oak profile.",
+    "slug": "appleton-estate-12-year-rare-casks"
+  },
+  {
+    "name": "Mount Gay Eclipse",
+    "category": "Rum",
+    "style": "Barbados Rum",
+    "description": "A Barbados rum with gentle fruit, vanilla and oak.",
+    "slug": "mount-gay-eclipse"
+  },
+  {
+    "name": "El Dorado 12 Year Old",
+    "category": "Rum",
+    "style": "Guyana Demerara Rum",
+    "description": "A richer Demerara rum with dark caramel character.",
+    "slug": "el-dorado-12-year-old"
+  },
+  {
+    "name": "Goslings Black Seal Rum",
+    "category": "Rum",
+    "style": "Dark Rum",
+    "description": "A dark Bermuda rum often used with ginger beer.",
+    "slug": "goslings-black-seal-rum"
+  },
+  {
+    "name": "The Kraken Black Spiced Rum",
+    "category": "Rum",
+    "style": "Black Spiced Rum",
+    "description": "A dark spiced rum with a pronounced sweet-spice profile.",
+    "slug": "the-kraken-black-spiced-rum"
+  },
+  {
+    "name": "Captain Morgan Original Spiced Rum",
+    "category": "Rum",
+    "style": "Spiced Rum",
+    "description": "A familiar vanilla-forward spiced rum for mixed drinks.",
+    "slug": "captain-morgan-original-spiced-rum"
+  },
+  {
+    "name": "Diplomático Reserva Exclusiva",
+    "category": "Rum",
+    "style": "Aged Venezuelan Rum",
+    "description": "A rounder, richer Venezuelan rum for sipping.",
+    "slug": "diplomatico-reserva-exclusiva"
+  },
+  {
+    "name": "Hennessy V.S",
+    "category": "Brandy & Cognac",
+    "style": "Cognac",
+    "description": "A youthful Cognac with fruit and oak for mixing or sipping.",
+    "slug": "hennessy-v-s"
+  },
+  {
+    "name": "Rémy Martin V.S.O.P",
+    "category": "Brandy & Cognac",
+    "style": "Cognac",
+    "description": "A fuller Cognac with rounded fruit and oak notes.",
+    "slug": "remy-martin-v-s-o-p"
+  },
+  {
+    "name": "Courvoisier V.S.O.P",
+    "category": "Brandy & Cognac",
+    "style": "Cognac",
+    "description": "A classic Cognac with mature fruit and gentle spice.",
+    "slug": "courvoisier-v-s-o-p"
+  },
+  {
+    "name": "Martell Blue Swift",
+    "category": "Brandy & Cognac",
+    "style": "Bourbon-Cask-Finished Spirit Drink",
+    "description": "A grape-based spirit finished in bourbon casks.",
+    "slug": "martell-blue-swift"
+  },
+  {
+    "name": "E&J VS Brandy",
+    "category": "Brandy & Cognac",
+    "style": "American Brandy",
+    "description": "A familiar California brandy for mixed drinks.",
+    "slug": "e-j-vs-brandy"
+  },
+  {
+    "name": "Christian Brothers VS Brandy",
+    "category": "Brandy & Cognac",
+    "style": "American Brandy",
+    "description": "A versatile American brandy for basic cocktails or cooking.",
+    "slug": "christian-brothers-vs-brandy"
+  },
+  {
+    "name": "Laird’s 100 Proof Straight Apple Brandy",
+    "category": "Brandy & Cognac",
+    "style": "American Apple Brandy",
+    "description": "An apple brandy for classic American cocktails.",
+    "slug": "lairds-100-proof-straight-apple-brandy"
+  },
+  {
+    "name": "Aperol",
+    "category": "Liqueurs & Aperitifs",
+    "style": "Italian Bitter Aperitif",
+    "description": "A bittersweet orange aperitif for a spritz.",
+    "slug": "aperol"
+  },
+  {
+    "name": "Campari",
+    "category": "Liqueurs & Aperitifs",
+    "style": "Italian Bitter Aperitif",
+    "description": "A distinctly bitter red aperitif for a Negroni.",
+    "slug": "campari"
+  },
+  {
+    "name": "Fernet-Branca",
+    "category": "Liqueurs & Aperitifs",
+    "style": "Italian Amaro",
+    "description": "An assertive herbal amaro with a bitter finish.",
+    "slug": "fernet-branca"
+  },
+  {
+    "name": "Amaro Montenegro",
+    "category": "Liqueurs & Aperitifs",
+    "style": "Italian Amaro",
+    "description": "An aromatic amaro with orange and herbal notes.",
+    "slug": "amaro-montenegro"
+  },
+  {
+    "name": "Cointreau",
+    "category": "Liqueurs & Aperitifs",
+    "style": "Orange Liqueur",
+    "description": "A clear orange liqueur for margaritas and sidecars.",
+    "slug": "cointreau"
+  },
+  {
+    "name": "Grand Marnier Cordon Rouge",
+    "category": "Liqueurs & Aperitifs",
+    "style": "Cognac-Based Orange Liqueur",
+    "description": "A richer orange liqueur made with Cognac.",
+    "slug": "grand-marnier-cordon-rouge"
+  },
+  {
+    "name": "Disaronno Originale",
+    "category": "Liqueurs & Aperitifs",
+    "style": "Amaretto",
+    "description": "A sweet amaretto with a characteristic almond-like flavor.",
+    "slug": "disaronno-originale"
+  },
+  {
+    "name": "Baileys Original Irish Cream",
+    "category": "Liqueurs & Aperitifs",
+    "style": "Irish Cream Liqueur",
+    "description": "A creamy liqueur for coffee or dessert cocktails.",
+    "slug": "baileys-original-irish-cream"
+  },
+  {
+    "name": "Kahlúa Original",
+    "category": "Liqueurs & Aperitifs",
+    "style": "Coffee Liqueur",
+    "description": "A sweet coffee liqueur for classic after-dinner cocktails.",
+    "slug": "kahlua-original"
+  },
+  {
+    "name": "10 Torr Coffee Liqueur",
+    "category": "Liqueurs & Aperitifs",
+    "style": "Nevada Coffee Liqueur",
+    "description": "A Reno liqueur with coffee and vanilla.",
+    "slug": "10-torr-coffee-liqueur"
+  },
+  {
+    "name": "St-Germain",
+    "category": "Liqueurs & Aperitifs",
+    "style": "Elderflower Liqueur",
+    "description": "A floral elderflower liqueur for spritzes and cocktails.",
+    "slug": "st-germain"
+  },
+  {
+    "name": "Luxardo Maraschino Originale",
+    "category": "Liqueurs & Aperitifs",
+    "style": "Maraschino Liqueur",
+    "description": "A cherry-based liqueur for classic cocktails such as the Aviation.",
+    "slug": "luxardo-maraschino-originale"
+  },
+  {
+    "name": "Chambord Black Raspberry Liqueur",
+    "category": "Liqueurs & Aperitifs",
+    "style": "Raspberry Liqueur",
+    "description": "A dark berry liqueur for drinks and dessert pairings.",
+    "slug": "chambord-black-raspberry-liqueur"
+  },
+  {
+    "name": "Carpano Antica Formula",
+    "category": "Liqueurs & Aperitifs",
+    "style": "Sweet Vermouth",
+    "description": "A rich sweet vermouth for a Manhattan or Negroni.",
+    "slug": "carpano-antica-formula"
+  },
+  {
+    "name": "Dolin Vermouth de Chambéry Dry",
+    "category": "Liqueurs & Aperitifs",
+    "style": "Dry Vermouth",
+    "description": "A light, herbal dry vermouth for martinis.",
+    "slug": "dolin-vermouth-de-chambery-dry"
+  },
+  {
+    "name": "Fever-Tree Premium Indian Tonic Water",
+    "category": "Mixers & Bar",
+    "style": "Tonic Water",
+    "description": "A classic quinine tonic for gin and tonic.",
+    "slug": "fever-tree-premium-indian-tonic-water"
+  },
+  {
+    "name": "Fever-Tree Premium Ginger Beer",
+    "category": "Mixers & Bar",
+    "style": "Ginger Beer",
+    "description": "A spicy nonalcoholic ginger beer for mules and highballs.",
+    "slug": "fever-tree-premium-ginger-beer"
+  },
+  {
+    "name": "Q Mixers Club Soda",
+    "category": "Mixers & Bar",
+    "style": "Club Soda",
+    "description": "A lively sparkling mixer for highballs and spritzes.",
+    "slug": "q-mixers-club-soda"
+  },
+  {
+    "name": "Topo Chico Mineral Water",
+    "category": "Mixers & Bar",
+    "style": "Sparkling Mineral Water",
+    "description": "Crisply carbonated mineral water for sipping or mixing.",
+    "slug": "topo-chico-mineral-water"
+  },
+  {
+    "name": "Angostura Aromatic Bitters",
+    "category": "Mixers & Bar",
+    "style": "Cocktail Bitters",
+    "description": "Concentrated aromatic bitters for an Old Fashioned or Manhattan.",
+    "slug": "angostura-aromatic-bitters"
+  },
+  {
+    "name": "Regans’ Orange Bitters No. 6",
+    "category": "Mixers & Bar",
+    "style": "Orange Bitters",
+    "description": "Citrus-forward cocktail bitters for martinis and whiskey drinks.",
+    "slug": "regans-orange-bitters-no-6"
+  },
+  {
+    "name": "Luxardo Original Maraschino Cherries",
+    "category": "Mixers & Bar",
+    "style": "Cocktail Garnish",
+    "description": "A preserved cherry garnish for spirit-forward cocktails.",
+    "slug": "luxardo-original-maraschino-cherries"
+  },
+  {
+    "name": "Liber & Co. Real Grenadine",
+    "category": "Mixers & Bar",
+    "style": "Cocktail Syrup",
+    "description": "A pomegranate syrup for cocktails and alcohol-free mixed drinks.",
+    "slug": "liber-co-real-grenadine"
+  },
+  {
+    "name": "Master of Mixes Margarita Mixer",
+    "category": "Mixers & Bar",
+    "style": "Nonalcoholic Margarita Mix",
+    "description": "A ready-to-mix citrus base for margaritas.",
+    "slug": "master-of-mixes-margarita-mixer"
+  },
+  {
+    "name": "Angry Orchard Crisp Apple",
+    "category": "Hard Cider & Sake",
+    "style": "Hard Cider",
+    "description": "An approachable sparkling apple cider.",
+    "slug": "angry-orchard-crisp-apple"
+  },
+  {
+    "name": "ACE Pineapple Cider",
+    "category": "Hard Cider & Sake",
+    "style": "Hard Cider",
+    "description": "An apple-based cider with tropical pineapple character.",
+    "slug": "ace-pineapple-cider"
+  },
+  {
+    "name": "Strongbow Gold Apple",
+    "category": "Hard Cider & Sake",
+    "style": "Hard Cider",
+    "description": "A sparkling apple cider with a brisk apple profile.",
+    "slug": "strongbow-gold-apple"
+  },
+  {
+    "name": "Hakutsuru Junmai Ginjo",
+    "category": "Hard Cider & Sake",
+    "style": "Junmai Ginjo Sake",
+    "description": "A lighter and fruit-accented Japanese sake.",
+    "slug": "hakutsuru-junmai-ginjo"
+  },
+  {
+    "name": "Sho Chiku Bai Classic Junmai",
+    "category": "Hard Cider & Sake",
+    "style": "Junmai Sake",
+    "description": "A straightforward sake for casual meals.",
+    "slug": "sho-chiku-bai-classic-junmai"
+  },
+  {
+    "name": "Athletic Brewing Run Wild IPA",
+    "category": "Nonalcoholic",
+    "style": "Nonalcoholic IPA",
+    "description": "A hop-forward IPA-style brew containing less than 0.5% alcohol by volume.",
+    "slug": "athletic-brewing-run-wild-ipa"
+  },
+  {
+    "name": "Athletic Brewing Upside Dawn Golden",
+    "category": "Nonalcoholic",
+    "style": "Nonalcoholic Golden Ale",
+    "description": "A crisp golden ale-style brew containing less than 0.5% alcohol by volume.",
+    "slug": "athletic-brewing-upside-dawn-golden"
+  },
+  {
+    "name": "Heineken 0.0",
+    "category": "Nonalcoholic",
+    "style": "Nonalcoholic Lager",
+    "description": "A crisp lager-style option for the nonalcoholic shelf.",
+    "slug": "heineken-0-0"
+  },
+  {
+    "name": "Guinness 0.0",
+    "category": "Nonalcoholic",
+    "style": "Nonalcoholic Stout",
+    "description": "A dark, creamy stout-style option with roasted malt character.",
+    "slug": "guinness-0-0"
+  },
+  {
+    "name": "Ghia Original Apéritif",
+    "category": "Nonalcoholic",
+    "style": "Nonalcoholic Aperitif",
+    "description": "A zero-proof bitter aperitif with yuzu, gentian and other botanicals.",
+    "slug": "ghia-original-aperitif"
+  },
+  {
+    "name": "George T. Stagg Bourbon",
+    "style": "BTAC · Barrel-Proof Bourbon",
+    "description": "Annual Buffalo Trace Antique Collection bourbon, bottled uncut and unfiltered. Distinct from Stagg (formerly Stagg Jr.).",
+    "category": "Whiskey",
+    "slug": "george-t-stagg-bourbon"
+  },
+  {
+    "name": "William Larue Weller Bourbon",
+    "style": "BTAC · Barrel-Proof Wheated Bourbon",
+    "description": "Annual Buffalo Trace Antique Collection wheated bourbon bottled at barrel proof.",
+    "category": "Whiskey",
+    "slug": "william-larue-weller-bourbon"
+  },
+  {
+    "name": "Thomas H. Handy Sazerac Rye",
+    "style": "BTAC · Barrel-Proof Rye",
+    "description": "Annual uncut and unfiltered Buffalo Trace Antique Collection Kentucky straight rye. Age and proof vary by release.",
+    "category": "Whiskey",
+    "slug": "thomas-h-handy-sazerac-rye"
+  },
+  {
+    "name": "Eagle Rare 17-Year-Old Bourbon",
+    "style": "BTAC · Aged Bourbon",
+    "description": "The 17-year Eagle Rare expression in the annual Buffalo Trace Antique Collection.",
+    "category": "Whiskey",
+    "slug": "eagle-rare-17-year-old-bourbon"
+  },
+  {
+    "name": "Sazerac Rye 18-Year-Old",
+    "style": "BTAC · Aged Rye",
+    "description": "The 18-year Kentucky straight rye in the annual Buffalo Trace Antique Collection, separate from the standard Sazerac Rye.",
+    "category": "Whiskey",
+    "slug": "sazerac-rye-18-year-old"
+  },
+  {
+    "name": "Colonel E.H. Taylor Jr. Bottled-in-Bond Bourbon",
+    "style": "BTAC · Bottled-in-Bond Bourbon",
+    "description": "The Antique Collection edition that debuted in 2025. Distinct from E.H. Taylor Small Batch.",
+    "category": "Whiskey",
+    "slug": "colonel-e-h-taylor-jr-bottled-in-bond-bourbon"
+  },
+  {
+    "name": "Stagg Kentucky Straight Bourbon",
+    "style": "Barrel-Proof Bourbon",
+    "description": "Formerly known as Stagg Jr.; an uncut and unfiltered bourbon released in batches. Not George T. Stagg.",
+    "category": "Whiskey",
+    "slug": "stagg-kentucky-straight-bourbon"
+  },
+  {
+    "name": "Elmer T. Lee Single Barrel Bourbon",
+    "style": "Single-Barrel Bourbon",
+    "description": "Kentucky straight bourbon selected one barrel at a time and named for Buffalo Trace’s former master distiller.",
+    "category": "Whiskey",
+    "slug": "elmer-t-lee-single-barrel-bourbon"
+  },
+  {
+    "name": "W.L. Weller Special Reserve",
+    "style": "Wheated Bourbon",
+    "description": "The approachable 90-proof expression of Weller’s wheated bourbon recipe.",
+    "category": "Whiskey",
+    "slug": "w-l-weller-special-reserve"
+  },
+  {
+    "name": "W.L. Weller 12 Year",
+    "style": "Aged Wheated Bourbon",
+    "description": "A 12-year Kentucky straight bourbon with wheat as the secondary grain.",
+    "category": "Whiskey",
+    "slug": "w-l-weller-12-year"
+  },
+  {
+    "name": "W.L. Weller Antique 107",
+    "style": "Wheated Bourbon",
+    "description": "A 107-proof Kentucky straight wheated bourbon.",
+    "category": "Whiskey",
+    "slug": "w-l-weller-antique-107"
+  },
+  {
+    "name": "W.L. Weller Single Barrel",
+    "style": "Single-Barrel Wheated Bourbon",
+    "description": "Weller’s wheated bourbon bottled from individual barrels, with variation from barrel to barrel.",
+    "category": "Whiskey",
+    "slug": "w-l-weller-single-barrel"
+  },
+  {
+    "name": "W.L. Weller C.Y.P.B.",
+    "style": "Wheated Bourbon",
+    "description": "Craft Your Perfect Bourbon, an expression inspired by drinkers’ preferences for a wheated recipe.",
+    "category": "Whiskey",
+    "slug": "w-l-weller-c-y-p-b"
+  },
+  {
+    "name": "W.L. Weller Full Proof",
+    "style": "Wheated Bourbon",
+    "description": "Wheated bourbon presented at its 114-proof barrel-entry strength.",
+    "category": "Whiskey",
+    "slug": "w-l-weller-full-proof"
+  },
+  {
+    "name": "Daniel Weller",
+    "style": "Limited Wheated Bourbon Series",
+    "description": "An experimental series exploring wheat varieties in bourbon; the individual expression varies by release.",
+    "category": "Whiskey",
+    "slug": "daniel-weller"
+  },
+  {
+    "name": "Weller Millennium",
+    "style": "Limited Whiskey Blend",
+    "description": "A limited blend of vintage straight bourbons and wheat whiskeys dating to the early 2000s.",
+    "category": "Whiskey",
+    "slug": "weller-millennium"
+  },
+  {
+    "name": "Old Rip Van Winkle 10 Year",
+    "style": "Limited Wheated Bourbon",
+    "description": "The 10-year wheated Kentucky straight bourbon in the Van Winkle family lineup.",
+    "category": "Whiskey",
+    "slug": "old-rip-van-winkle-10-year"
+  },
+  {
+    "name": "Van Winkle Special Reserve 12 Year",
+    "style": "Limited Wheated Bourbon",
+    "description": "The 12-year wheated bourbon also known as Lot B.",
+    "category": "Whiskey",
+    "slug": "van-winkle-special-reserve-12-year"
+  },
+  {
+    "name": "Van Winkle Family Reserve Rye 13 Year",
+    "style": "Limited Aged Rye",
+    "description": "The 13-year rye whiskey in the Van Winkle family lineup, not a bourbon.",
+    "category": "Whiskey",
+    "slug": "van-winkle-family-reserve-rye-13-year"
+  },
+  {
+    "name": "Pappy Van Winkle’s Family Reserve 15 Year",
+    "style": "Limited Wheated Bourbon",
+    "description": "The 15-year Kentucky straight wheated bourbon in the Pappy Family Reserve series.",
+    "category": "Whiskey",
+    "slug": "pappy-van-winkles-family-reserve-15-year"
+  },
+  {
+    "name": "Pappy Van Winkle’s Family Reserve 20 Year",
+    "style": "Limited Wheated Bourbon",
+    "description": "The 20-year Kentucky straight wheated bourbon in the Pappy Family Reserve series.",
+    "category": "Whiskey",
+    "slug": "pappy-van-winkles-family-reserve-20-year"
+  },
+  {
+    "name": "Pappy Van Winkle’s Family Reserve 23 Year",
+    "style": "Limited Wheated Bourbon",
+    "description": "The 23-year Kentucky straight wheated bourbon in the Pappy Family Reserve series.",
+    "category": "Whiskey",
+    "slug": "pappy-van-winkles-family-reserve-23-year"
+  },
+  {
+    "name": "Fortaleza Blanco",
+    "style": "Blanco Tequila",
+    "description": "Unaged tequila from the producer’s traditional cooked-agave and copper-pot process.",
+    "category": "Tequila & Mezcal",
+    "slug": "fortaleza-blanco"
+  },
+  {
+    "name": "Fortaleza Blanco Still Strength",
+    "style": "Still-Strength Blanco Tequila",
+    "description": "A higher-proof unaged Fortaleza expression bottled at still strength.",
+    "category": "Tequila & Mezcal",
+    "slug": "fortaleza-blanco-still-strength"
+  },
+  {
+    "name": "Fortaleza Reposado",
+    "style": "Reposado Tequila",
+    "description": "The standard rested Fortaleza expression, matured in oak.",
+    "category": "Tequila & Mezcal",
+    "slug": "fortaleza-reposado"
+  },
+  {
+    "name": "Fortaleza Añejo",
+    "style": "Añejo Tequila",
+    "description": "Fortaleza’s standard añejo is aged for two years before bottling.",
+    "category": "Tequila & Mezcal",
+    "slug": "fortaleza-anejo"
+  },
+  {
+    "name": "Fortaleza Reposado Winter Blend",
+    "style": "Limited Reposado Tequila",
+    "description": "A limited Winter Blend bottling, distinct from the regular reposado. Check the year and lot.",
+    "category": "Tequila & Mezcal",
+    "slug": "fortaleza-reposado-winter-blend"
+  },
+  {
+    "name": "Clase Azul Tequila Plata",
+    "style": "Blanco Tequila",
+    "description": "The unaged Plata expression in the Clase Azul range.",
+    "category": "Tequila & Mezcal",
+    "slug": "clase-azul-tequila-plata"
+  },
+  {
+    "name": "Clase Azul Tequila Reposado",
+    "style": "Reposado Tequila",
+    "description": "An oak-rested tequila in the signature white-and-blue ceramic decanter.",
+    "category": "Tequila & Mezcal",
+    "slug": "clase-azul-tequila-reposado"
+  },
+  {
+    "name": "Clase Azul Tequila Blanco Ahumado",
+    "style": "Smoked Blanco Tequila",
+    "description": "A smoky blanco expression, distinct from the standard Plata.",
+    "category": "Tequila & Mezcal",
+    "slug": "clase-azul-tequila-blanco-ahumado"
+  },
+  {
+    "name": "Clase Azul Tequila Gold",
+    "style": "Joven Tequila",
+    "description": "A blend of Plata, reposado and extra añejo tequilas.",
+    "category": "Tequila & Mezcal",
+    "slug": "clase-azul-tequila-gold"
+  },
+  {
+    "name": "Clase Azul Tequila Añejo",
+    "style": "Añejo Tequila",
+    "description": "An aged tequila from the producer’s core lineup, distinct from Ultra.",
+    "category": "Tequila & Mezcal",
+    "slug": "clase-azul-tequila-anejo"
+  },
+  {
+    "name": "Clase Azul Tequila Ultra",
+    "style": "Extra Añejo Tequila",
+    "description": "An extra añejo aged for more than five years.",
+    "category": "Tequila & Mezcal",
+    "slug": "clase-azul-tequila-ultra"
+  },
+  {
+    "name": "Clase Azul Mezcal Durango",
+    "style": "Cenizo Mezcal",
+    "description": "A mezcal crafted from cenizo agave in Durango.",
+    "category": "Tequila & Mezcal",
+    "slug": "clase-azul-mezcal-durango"
+  },
+  {
+    "name": "Clase Azul Mezcal Guerrero",
+    "style": "Papalote Mezcal",
+    "description": "A mezcal made with Guerrero’s papalote agave.",
+    "category": "Tequila & Mezcal",
+    "slug": "clase-azul-mezcal-guerrero"
+  },
+  {
+    "name": "Clase Azul Mezcal San Luis Potosí",
+    "style": "Green Agave Mezcal",
+    "description": "A mezcal made with green agave from San Luis Potosí.",
+    "category": "Tequila & Mezcal",
+    "slug": "clase-azul-mezcal-san-luis-potosi"
+  },
+  {
+    "name": "Clase Azul Día de Muertos Trascender 2026",
+    "style": "Limited Añejo Tequila",
+    "description": "A 2026 Día de Muertos collector’s release, separate from the regular añejo.",
+    "category": "Tequila & Mezcal",
+    "slug": "clase-azul-dia-de-muertos-trascender-2026"
+  },
+  {
+    "name": "Bénédictine D.O.M.",
+    "style": "Herbal Liqueur",
+    "description": "A French herbal liqueur used in classics such as the Vieux Carré.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "benedictine-d-o-m"
+  },
+  {
+    "name": "Drambuie",
+    "style": "Scotch & Honey Liqueur",
+    "description": "A Scotch whisky, honey and herb liqueur for a Rusty Nail.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "drambuie"
+  },
+  {
+    "name": "Frangelico",
+    "style": "Hazelnut Liqueur",
+    "description": "An Italian hazelnut liqueur for coffee and dessert cocktails.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "frangelico"
+  },
+  {
+    "name": "Romana Sambuca",
+    "style": "Anise Liqueur",
+    "description": "A clear Italian anise-flavored liqueur.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "romana-sambuca"
+  },
+  {
+    "name": "Pallini Limoncello",
+    "style": "Lemon Liqueur",
+    "description": "An Italian lemon cordial often served chilled after dinner.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "pallini-limoncello"
+  },
+  {
+    "name": "Jägermeister",
+    "style": "Herbal Liqueur",
+    "description": "A German herbal liqueur with a bittersweet profile.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "jagermeister"
+  },
+  {
+    "name": "Licor 43 Original",
+    "style": "Spanish Liqueur",
+    "description": "A Spanish liqueur with a vanilla-forward profile, often paired with coffee.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "licor-43-original"
+  },
+  {
+    "name": "Midori Melon Liqueur",
+    "style": "Melon Liqueur",
+    "description": "A green melon liqueur for citrus-forward cocktails.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "midori-melon-liqueur"
+  },
+  {
+    "name": "RumChata Original",
+    "style": "Rum Cream Liqueur",
+    "description": "A rum cream liqueur with a cinnamon and vanilla profile.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "rumchata-original"
+  },
+  {
+    "name": "Buffalo Trace Bourbon Cream",
+    "style": "Bourbon Cream Liqueur",
+    "description": "A cream liqueur made with Buffalo Trace Kentucky Straight Bourbon.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "buffalo-trace-bourbon-cream"
+  },
+  {
+    "name": "Green Chartreuse",
+    "style": "Herbal Liqueur",
+    "description": "A French herbal liqueur often used in a Last Word.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "green-chartreuse"
+  },
+  {
+    "name": "Yellow Chartreuse",
+    "style": "Herbal Liqueur",
+    "description": "A distinct yellow French herbal liqueur, softer and sweeter than Green Chartreuse.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "yellow-chartreuse"
+  },
+  {
+    "name": "Suze",
+    "style": "Gentian Aperitif",
+    "description": "A bitter gentian-root aperitif often used in a White Negroni.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "suze"
+  },
+  {
+    "name": "Italicus Rosolio di Bergamotto",
+    "style": "Bergamot Aperitif",
+    "description": "An Italian bergamot liqueur for spritzes and citrus-forward drinks.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "italicus-rosolio-di-bergamotto"
+  },
+  {
+    "name": "Galliano L’Autentico",
+    "style": "Herbal & Vanilla Liqueur",
+    "description": "An Italian herbal and vanilla liqueur used in a Harvey Wallbanger.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "galliano-lautentico"
+  },
+  {
+    "name": "Heering Cherry Liqueur",
+    "style": "Cherry Liqueur",
+    "description": "A dark cherry liqueur used in drinks such as the Blood and Sand.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "heering-cherry-liqueur"
+  },
+  {
+    "name": "Rothman & Winter Crème de Violette",
+    "style": "Violet Liqueur",
+    "description": "A floral violet liqueur used in the Aviation.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "rothman-winter-creme-de-violette"
+  },
+  {
+    "name": "Rothman & Winter Orchard Apricot",
+    "style": "Apricot Liqueur",
+    "description": "An Austrian liqueur combining apricot juice and apricot eau-de-vie.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "rothman-winter-orchard-apricot"
+  },
+  {
+    "name": "Giffard Banane du Brésil",
+    "style": "Banana Liqueur",
+    "description": "A banana cordial for classic tropical drinks.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "giffard-banane-du-bresil"
+  },
+  {
+    "name": "John D. Taylor’s Velvet Falernum",
+    "style": "Falernum Liqueur",
+    "description": "A rum-based spiced liqueur for tropical drinks and punches.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "john-d-taylors-velvet-falernum"
+  },
+  {
+    "name": "Elizabeth Allspice Dram",
+    "style": "Allspice Liqueur",
+    "description": "A spiced liqueur used as an accent in rum punches.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "elizabeth-allspice-dram"
+  },
+  {
+    "name": "Nixta Licor de Elote",
+    "style": "Corn Liqueur",
+    "description": "A Mexican corn liqueur for sipping or adding a roasted corn note to cocktails.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "nixta-licor-de-elote"
+  },
+  {
+    "name": "DeKuyper Peachtree",
+    "style": "Peach Schnapps",
+    "description": "A peach-flavored schnapps for easy fruit-forward mixed drinks.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "dekuyper-peachtree"
+  },
+  {
+    "name": "DeKuyper Blue Curaçao",
+    "style": "Orange Liqueur",
+    "description": "A blue orange-flavored cordial for tropical cocktails.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "dekuyper-blue-curacao"
+  },
+  {
+    "name": "Mr Black Cold Brew Coffee Liqueur",
+    "style": "Coffee Liqueur",
+    "description": "A coffee-forward cold brew liqueur for espresso martinis.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "mr-black-cold-brew-coffee-liqueur"
+  },
+  {
+    "name": "Domaine de Canton",
+    "style": "Ginger Liqueur",
+    "description": "A ginger liqueur for citrus drinks and cocktails that need a spicy note.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "domaine-de-canton"
+  },
+  {
+    "name": "Amaro Nonino Quintessentia",
+    "style": "Amaro",
+    "description": "An Italian bittersweet herbal liqueur used in the Paper Plane.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "amaro-nonino-quintessentia"
+  },
+  {
+    "name": "Cynar",
+    "style": "Amaro",
+    "description": "An Italian bittersweet artichoke and botanical aperitif.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "cynar"
+  },
+  {
+    "name": "Dolin Vermouth de Chambéry Rouge",
+    "style": "Sweet Vermouth",
+    "description": "A red French vermouth for stirred cocktails such as a Manhattan.",
+    "category": "Liqueurs & Aperitifs",
+    "slug": "dolin-vermouth-de-chambery-rouge"
+  },
+  {
+    "name": "Hoegaarden Belgian White",
+    "category": "Beer",
+    "style": "Belgian Witbier",
+    "description": "A Belgian wheat beer with orange peel and coriander. Look for a cloudy pour and a light citrus finish.",
+    "aliases": "Hoegarden Hoegaarden Blanche",
+    "slug": "hoegaarden-belgian-white"
+  }
+]

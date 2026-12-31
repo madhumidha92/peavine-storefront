@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081f2d"><meta name="description" content="Search Peavine’s recommended assortment by name, department, or style.">
+<title>Explore the Catalog | Peavine Fine Wine &amp; Spirits</title>
+<link rel="icon" type="image/jpeg" href="/logo.jpg">
+<link rel="stylesheet" href="/site.css?v=6"><link rel="stylesheet" href="/catalog.css?v=5"><link rel="stylesheet" href="/pickup.css?v=5">
+<script type="module" src="/catalog.js?v=7"></script>
+<script type="module" src="/pickup-badge.mjs?v=6"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="siteHeader"><div class="wrap head">
+<a class="brand" href="/" aria-label="Peavine home"><img src="/logo.jpg" width="64" height="60" alt=""><span>PEAVINE<small>FINE WINE &amp; SPIRITS</small></span></a>
+<nav aria-label="Main navigation"><a href="/catalog.html?v=6" aria-current="page">Catalog</a><a href="/#visit">Hours &amp; Visit</a><a class="navContact" href="/#contact">Contact</a></nav>
+<a class="topCart" data-header-cart href="/pickup.html" aria-label="Pickup cart, 0 items">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.7 10h10.8l2-7.5H6"/><circle cx="9" cy="19" r="1.35"/><circle cx="17" cy="19" r="1.35"/></svg>
+<span class="cartWord" aria-hidden="true">Pickup</span><span class="cartCount" data-cart-count aria-hidden="true">0</span>
+</a>
+</div></header>
+<main id="main">
+<section class="catalogHero"><div class="wrap"><p class="eyebrow"><span></span> FIND YOUR NEXT FAVORITE</p>
+<h1>Explore the catalog.</h1>
+<p>Browse by department, or search for a brand or style.</p>
+<aside class="availability"><strong>Recommended assortment.</strong> Not a live inventory list. Call <a href="tel:+17753579631">(775) 357-9631</a> to confirm availability and price.</aside></div></section>
+<section class="wrap catalogSection" aria-label="Search and browse products">
+<form id="filters" role="search">
+<label class="catalogQuery">Search products<input id="search" type="search" name="q" placeholder="Try rye, Rioja, hazy IPA, or margarita" maxlength="100" autocomplete="off"></label>
+<label>Department<select id="category" name="category"><option value="">All departments</option></select></label>
+<label>Sort by<select id="sort" name="sort"><option value="category">By department</option><option value="az">Name: A–Z</option><option value="za">Name: Z–A</option></select></label>
+<button class="button outline" type="button" id="clearFilters">Clear filters</button>
+</form>
+<div class="collectorFilters" aria-label="Explore collector spirits and cordials"><span>Explore:</span>
+<button type="button" data-catalog-query="BTAC">Buffalo Trace Antique Collection</button>
+<button type="button" data-catalog-query="Weller">Weller</button>
+<button type="button" data-catalog-query="Van Winkle">Van Winkle &amp; Pappy</button>
+<button type="button" data-catalog-query="Fortaleza">Fortaleza</button>
+<button type="button" data-catalog-query="Clase Azul">Clase Azul</button>
+<button type="button" data-catalog-department="Liqueurs &amp; Aperitifs">Liqueurs &amp; cordials</button>
+</div>
+<p class="note">Limited releases are listed for reference. An entry does not mean a bottle is currently allocated or in stock.</p>
+<div class="cartBar"><a class="button navy" id="cartLink" href="/pickup.html">View pickup list</a><p id="catalogCartStatus" class="status" role="status"></p></div>
+<div class="catalogMeta"><h2>Products</h2><p role="status" id="count">Browse all departments</p></div>
+<!--departments--><div id="results" class="productGrid"></div>
+<div class="catalogMore"><button id="showMore" type="button" class="button navy" hidden>Show more</button></div>
+<p class="photosNote">Where a verified product photo isn’t available, you’ll see a generic illustration marked “No photo.”</p>
+<noscript><p>Turn on JavaScript to search the catalog, or call <a href="tel:+17753579631">(775) 357-9631</a>.</p></noscript>
+</section>
+</main>
+<footer><div class="wrap footer"><a class="brand" href="/"><img src="/logo.jpg" width="64" height="60" alt=""><span>PEAVINE<small>FINE WINE &amp; SPIRITS</small></span></a><div>4794 N Virginia St · Reno, NV 89506<br><a href="tel:+17753579631">(775) 357-9631</a><br>Sun–Thu 8 AM–10 PM · Fri–Sat 8 AM–11 PM</div><p><a href="/#tobacco">Tobacco &amp; nicotine</a><br>For adults 21+. Please enjoy responsibly.</p></div></footer>
+</body>
+</html>

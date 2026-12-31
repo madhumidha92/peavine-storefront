@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#081f2d">
+<title>Request Pickup | Peavine Fine Wine &amp; Spirits</title>
+<link rel="icon" type="image/jpeg" href="/logo.jpg"><link rel="stylesheet" href="/site.css?v=6">
+<link rel="stylesheet" href="/catalog.css?v=5"><link rel="stylesheet" href="/pickup.css?v=5"><script type="module" src="/pickup.js?v=6"></script>
+<script type="module" src="/pickup-badge.mjs?v=6"></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="siteHeader"><div class="wrap head"><a class="brand" href="/" aria-label="Peavine home"><img src="/logo.jpg" width="64" height="60" alt=""><span>PEAVINE<small>FINE WINE &amp; SPIRITS</small></span></a>
+<nav aria-label="Main navigation"><a href="/catalog.html?v=6">Catalog</a><a href="/#visit">Visit</a></nav><a class="topCart" data-header-cart aria-current="page" href="/pickup.html" aria-label="Pickup cart, 0 items">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.7 10h10.8l2-7.5H6"/><circle cx="9" cy="19" r="1.35"/><circle cx="17" cy="19" r="1.35"/></svg>
+<span class="cartWord" aria-hidden="true">Pickup</span><span class="cartCount" data-cart-count aria-hidden="true">0</span>
+</a></div></header>
+<main id="main">
+<section class="catalogHero"><div class="wrap"><p class="eyebrow"><span></span> PEAVINE · NORTH RENO</p><h1>Request pickup.</h1><p>We’ll check availability and pricing. Wait for the store to confirm before heading over. Pay in-store.</p></div></section>
+<section class="wrap section pickupGrid" aria-label="Pickup items and contact details">
+<section class="pickupCard" aria-labelledby="itemsTitle"><p class="eyebrow dark">YOUR SELECTION</p><h2 id="itemsTitle">Pickup list</h2>
+<div id="cartItems"></div><p id="cartStatus" role="status"></p>
+<a class="button outline" href="/catalog.html?v=6">Browse products</a></section>
+<section class="pickupCard" aria-labelledby="pickupContact"><p class="eyebrow dark">IN-STORE PICKUP</p><h2 id="pickupContact">Contact details</h2>
+<p>Pick up at <strong>4794 N Virginia St, Reno</strong>. Bring a valid government-issued photo ID showing you’re 21 or older.</p>
+<form id="pickupForm">
+<label>Full name<input name="name" type="text" autocomplete="name" maxlength="80" required></label>
+<label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="30" required></label>
+<label>Email<input name="email" type="email" autocomplete="email" maxlength="180" required></label>
+<label class="ageCheck"><input type="checkbox" name="adult" required> <span>I’m 21 or older and will show a valid photo ID at pickup.</span></label>
+<p class="note">Peavine uses these details only to handle your request and contact you about availability and pickup. Do not enter payment information.</p>
+<div id="pickupCheck"></div><button class="button navy" type="submit" disabled>Request pickup</button>
+<p id="pickupStatus" class="status" role="status"></p>
+</form>
+<noscript><p>Turn on JavaScript to build a pickup request, or call <a href="tel:+17753579631">(775) 357-9631</a>.</p></noscript>
+</section></section>
+</main>
+<footer><div class="wrap footer"><a class="brand" href="/"><img src="/logo.jpg" width="64" height="60" alt=""><span>PEAVINE<small>FINE WINE &amp; SPIRITS</small></span></a><div>4794 N Virginia St · Reno, NV 89506<br><a href="tel:+17753579631">(775) 357-9631</a></div><p>Sun–Thu 8 AM–10 PM · Fri–Sat 8 AM–11 PM</p></div></footer>
+</body></html>
