@@ -94,6 +94,9 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
       - name: Validate and boot all three containers
         run: |
           docker compose config -q
@@ -103,10 +106,19 @@ jobs:
           test "$(docker compose exec -T db psql -U peavine -Atc 'select count(*) from products')" = 343
       - name: Check age, privacy, responsive layouts and pickup cart
         run: |
+          node web/live-check.mjs
           python -m pip install playwright==1.62.0 Pillow==13.0.0
           python -m playwright install --with-deps chromium
           python docs/baseline/check.py --portable
           python docs/baseline/flows.py
+      - name: Verify database readiness and recovery
+        run: |
+          docker compose stop db
+          curl -fsS http://localhost:3000/api/health/live
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/api/health/ready)" = 503
+          curl -fsS http://localhost:3000/ > /dev/null
+          docker compose up -d --wait db
+          curl -fsS --retry 5 --retry-delay 3 http://localhost:3000/api/health/ready
       - name: Test degraded service after catalog cache expiry
         run: |
           docker compose stop api

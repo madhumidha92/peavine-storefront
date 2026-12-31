@@ -1,3 +1,11 @@
+export function homepage(template, origin) {
+    return template.replace('</head>', () => '<link rel="canonical" href="' + origin + '/"></head>');
+}
+
+export function robots(origin) {
+    return 'User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ' + origin + '/sitemap.xml\n';
+}
+
 export function renderer(assets){
 const products=JSON.parse(assets['/catalog.json']), pictures=JSON.parse(assets['/catalog-photos.json']);
 if(!Array.isArray(products)||products.some(p=>!p.name||!p.category||!/^[a-z0-9-]+$/.test(p.slug)))throw Error('Invalid catalog');
@@ -11,10 +19,8 @@ const directory=list=>'<div class="directory">'+list.map(p=>`<a href="${productP
 function discover(url){
  const path=url.pathname,origin=url.origin;
  const send=(body,mime='text/html')=>({body,mime});
- if(path==='/robots.txt')return send('User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: '+origin+'/sitemap.xml\n','text/plain');
  if(path==='/sitemap.xml')return send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/','/catalog.html',...groups.map(shelf),...byPath.keys()].map(x=>'<url><loc>'+esc(origin+x)+'</loc></url>').join('')+'</urlset>','application/xml');
  const head=data=>`<link rel="canonical" href="${esc(origin+path)}"><script type="application/ld+json">${JSON.stringify(data).replaceAll('<','\\u003c')}</script></head>`;
- if(path==='/')return send(assets['/'].replace('</head>',()=>'<link rel="canonical" href="'+esc(origin)+'/"></head>'));
  const template=assets['/catalog.html'];
  if(path==='/catalog.html')return send(template.replace('<!--departments-->',shelves).replace('</head>',()=>head({'@context':'https://schema.org','@type':'CollectionPage',name:'North Reno drinks catalog'})));
  const p=byPath.get(path),c=p?.category||groups.find(x=>shelf(x)===path);

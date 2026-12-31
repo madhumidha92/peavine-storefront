@@ -1,6 +1,6 @@
 import {readFile} from 'node:fs/promises';
 import {resolve, basename} from 'node:path';
-import {renderer} from '../../render.mjs';
+import {homepage, renderer, robots} from '../../render.mjs';
 import {age, issue, blocked, gate} from '../../age.mjs';
 import {allow, call, readBody} from '../../upstream.mjs';
 
@@ -52,7 +52,7 @@ async function serve(req) {
     const url = new URL(process.env.PUBLIC_ORIGIN || 'http://localhost:3000');
     url.pathname = path;
     const send = (body, type='text/plain; charset=utf-8', status=200, extra={}) => {
-        if (status >= 400) console.warn(JSON.stringify({event:'request_failed', request_id:id, status}));
+        if (status >= 400 && path !== '/api/tobacco-reference') console.warn(JSON.stringify({event:'request_failed', request_id:id, status}));
         return new Response(req.method === 'HEAD' ? null : body, {
             status, headers:{...headers,'Content-Type':type,'X-Request-ID':id,...extra}
         });
@@ -70,12 +70,13 @@ async function serve(req) {
             return file ? send(file, types[path.split('.').pop()]) : send('Not found', undefined, 404);
         }
         if (!post && path === '/robots.txt') {
-            return send(renderer({'/catalog.json':'[]','/catalog-photos.json':'{}'})(url).body);
+            return send(robots(url.origin));
         }
         const visitor = age(req);
         if (post && req.headers.get('origin') !== url.origin) return error(403,'Please use the Peavine website.');
         if (post && document) {
             if (visitor.state === 'no') return send(blocked(), html, 403);
+            if (visitor.state === 'yes') return send(null,html,303,{Location:path + input.search});
             if (!visitor.state) return send(blocked(true), html, 403);
             if (!req.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded')) return error(415);
             const raw = await readBody(req, 256);
@@ -116,7 +117,7 @@ async function serve(req) {
         let content;
         if (path === '/') {
             const home = String(await read('index.html'));
-            content = renderer({'/':home,'/catalog.json':'[]','/catalog-photos.json':'{}'})(url).body;
+            content = homepage(home, url.origin);
         } else if (path === '/pickup.html') {
             content = String(await read('pickup.html'));
         } else {

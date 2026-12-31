@@ -6,8 +6,8 @@ import {issue, age} from './age.mjs';
 const origin = process.env.PUBLIC_ORIGIN = 'https://store.example';
 const cookie = issue('yes').split(';')[0];
 const get = (path, token=cookie) => GET(new Request(origin + path, {headers:{cookie:token}}));
-const post = (body, source=origin) => POST(new Request(origin + '/api/contact', {
-    method:'POST', headers:{origin:source,cookie,'content-type':'application/json'},body
+const post = (body, source=origin, session=cookie) => POST(new Request(origin + '/api/contact', {
+    method:'POST', headers:{origin:source,cookie:session,'content-type':'application/json'},body
 }));
 
 test('signed cookie expiration and tampering', () => {
@@ -48,14 +48,15 @@ test('backend failure leaves homepage, robots and assets available and retries r
 });
 
 test('proxy rejects cross-origin, oversized and excessive requests before forwarding',async t=>{
+    const fresh = issue('yes').split(';')[0];
     let calls=0;
     t.mock.method(globalThis,'fetch',async () => {calls++; return Response.json({ok:true});});
     assert.equal((await post('{}','https://other.example')).status,403);
     assert.equal((await post('x'.repeat(12001))).status,413);
     assert.equal(calls,0);
-    for(let i=0;i<10;i++) await post('{}');
-    const res = await post('{}');
+    for(let i=0;i<10;i++) assert.equal((await post('{}',origin,fresh)).status,200);
+    const res = await post('{}',origin,fresh);
     assert.equal(res.status,429);
     assert.match(res.headers.get('x-request-id'),/^[a-f0-9]{32}$/);
-    assert.ok(calls<=9);
+    assert.equal(calls,10);
 });
