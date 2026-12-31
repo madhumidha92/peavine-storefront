@@ -51,3 +51,10 @@ Use Spring Data JPA for ordinary persistence, targeted SQL for PostgreSQL search
 Use Next App Router TypeScript server components for product, brand, category and store pages. Client components handle interactive filters, suggestions and cart controls. Keep the homepage visually identical. Resolve store_code against active stores on the server. Preserve selection through search, cart and pickup. Default to a stable product canonical for equivalent query variants. Use distinct indexable store pages only for meaningful unique local content.
 
 For Hoegaarden, link to the permanent product from the beer department and brand. Show the selected store address and verified package. Emit Product, BreadcrumbList, one consistent LiquorStore identity, page-specific Open Graph and canonical metadata. Add Offer only when the page shows matching current, verified store price and availability. Otherwise show the call-to-confirm fallback. Re-evaluate eligibility at request and feed time, including expiration during cache lifetime. Exclude restricted products and stale offers. Check channel and jurisdiction rules before Merchant Center submission. Verify crawlability, sitemap coverage and structured data in Search Console.
+
+## Approved architecture decisions
+
+- Support multiple stores. Primary store PEAVINE-001 uses America/Los_Angeles. Persist database timestamps in UTC. Use USD and NUMERIC(12,2) money, UUID primary business IDs and string UPC and GTIN values.
+- Java 21, Maven and a Spring Boot modular monolith with PostgreSQL 17. Adopt Spring Data JPA and Flyway in the data phase. Target Next.js App Router with TypeScript incrementally.
+- Use MinIO locally and Cloudflare R2 in production for future images. Start POS integration with NRS CSV import and configurable inventory synchronization.
+- Administrative roles will be OWNER, MANAGER and EMPLOYEE. Pickup is pay at store only. No online payment processing. Age self-attestation never replaces physical government-issued ID verification at pickup.

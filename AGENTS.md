@@ -2,7 +2,7 @@
 
 ## Scope and workflow
 
-- Read README.md and docs/ROADMAP.md before planning a change. Distinguish current behavior from proposals in docs/ARCHITECTURE.md and docs/DATABASE.md. Complete only the authorized phase. Stop after Phase 0 for review before Phase 1.
+- Read README.md and docs/ROADMAP.md before planning a change. Distinguish current behavior from proposals in docs/ARCHITECTURE.md and docs/DATABASE.md. Complete only the authorized phase. Phase 0 approved. Stop after Phase 1 for review before Phase 2.
 - Work on a focused branch. Never push directly to main, deploy to production, or delete existing functionality without approval. Avoid unrelated changes. Keep each phase independently testable and update affected docs and configuration examples.
 - Preserve the homepage design, logo, hero image, typography, palette, layout, copy, responsive behavior, accessibility, guide and cart. Require approval before a redesign or intentional baseline change. Compare both screenshots in docs/baseline. Investigate differences before accepting new images.
 - Run the checks in docs/DEVELOPMENT.md relevant to the change. Report exact results, omissions and migration impact. Use synthetic fixtures and local fakes. Never call real paid providers in tests.
@@ -18,3 +18,10 @@
 - Target a Java 21 Spring Boot modular monolith and Next.js App Router with strict TypeScript and server rendering. Reuse existing CSS. Use domain-oriented packages, small cohesive functions, explicit names, constructor injection and typed API contracts. Keep controllers thin, transactions in application services and persistence or external clients behind focused interfaces. Avoid speculative frameworks and services.
 - Use Maven, Spring Data JPA, Spring Security, PostgreSQL, Flyway and versioned, forward-only migrations. Test upgrades and empty installs. Use exact decimal money, explicit currency and UTC instants. Use PostgreSQL search before adding infrastructure. Keep image metadata in PostgreSQL and binary objects behind AWS SDK v2 storage adapters for MinIO and R2.
 - Enforce authorization, validation and rate limits server-side. Deny privileged operations by default. Keep credentials external and customer information out of logs, URLs and test artifacts. Document environment variable names with empty examples. Use least privilege, explicit timeouts, idempotent retries and audited writes.
+
+## Approved architecture decisions
+
+- Support multiple stores. Primary store PEAVINE-001 uses America/Los_Angeles. Persist database timestamps in UTC. Use USD and NUMERIC(12,2) money, UUID primary business IDs and string UPC and GTIN values.
+- Java 21, Maven and a Spring Boot modular monolith with PostgreSQL 17. Adopt Spring Data JPA and Flyway in the data phase. Target Next.js App Router with TypeScript incrementally.
+- Use MinIO locally and Cloudflare R2 in production for future images. Start POS integration with NRS CSV import and configurable inventory synchronization.
+- Administrative roles will be OWNER, MANAGER and EMPLOYEE. Pickup is pay at store only. No online payment processing. Age self-attestation never replaces physical government-issued ID verification at pickup.

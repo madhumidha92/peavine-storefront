@@ -23,8 +23,8 @@ The first business milestone is a searchable permanent page with verifiable Nort
 
 ## Decisions before implementation
 
-1. Confirm the first store code, future location model, timezone and holiday hours owner.
+1. Confirm the holiday hours owner for PEAVINE-001 and future stores.
 2. Obtain a redacted NRS export and data dictionary. Confirm package units, UPC exceptions, inventory semantics, promotions, update frequency, verification owner and expiration thresholds.
-3. Decide how anonymous reference inquiries map to verified variants and how long to retain pickup details. Confirm staff roles, identity provider, notification escalation and audit retention.
+3. Decide how anonymous reference inquiries map to verified variants and how long to retain pickup details. Confirm role permissions, identity provider, notification escalation and audit retention.
 4. Approve image rights, private storage and CDN domains, production host, backup targets and monitoring responsibility.
 5. Confirm the canonical domain, Search Console ownership, permitted alcohol listings, feed destinations and store-specific landing page strategy. Keep restricted listings out until reviewed.
