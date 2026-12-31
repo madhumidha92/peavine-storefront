@@ -1,5 +1,6 @@
 export function renderer(assets){
 const products=JSON.parse(assets['/catalog.json']), pictures=JSON.parse(assets['/catalog-photos.json']);
+if(!Array.isArray(products)||products.some(p=>!p.name||!p.category||!/^[a-z0-9-]+$/.test(p.slug)))throw Error('Invalid catalog');
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const shelf=c=>'/departments/'+c.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const groups=[...new Set(products.map(p=>p.category))].sort();
@@ -7,14 +8,13 @@ const productPath=p=>'/products/'+p.slug;
 const byPath=new Map(products.map(p=>[productPath(p),p]));
 const shelves='<nav class="shelves" aria-label="Browse departments">'+groups.map(c=>`<a href="${shelf(c)}">${esc(c)}</a>`).join('')+'</nav>';
 const directory=list=>'<div class="directory">'+list.map(p=>`<a href="${productPath(p)}">${esc(p.name)}<small>${esc(p.style)}</small></a>`).join('')+'</div>';
-const storeInfo={'@context':'https://schema.org','@type':'LiquorStore',name:'Peavine Fine Wine & Spirits',telephone:'+17753579631',address:{'@type':'PostalAddress',streetAddress:'4794 N Virginia St',addressLocality:'Reno',addressRegion:'NV',postalCode:'89506',addressCountry:'US'}};
 function discover(url){
  const path=url.pathname,origin=url.origin;
  const send=(body,mime='text/html')=>({body,mime});
  if(path==='/robots.txt')return send('User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: '+origin+'/sitemap.xml\n','text/plain');
  if(path==='/sitemap.xml')return send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/','/catalog.html',...groups.map(shelf),...byPath.keys()].map(x=>'<url><loc>'+esc(origin+x)+'</loc></url>').join('')+'</urlset>','application/xml');
  const head=data=>`<link rel="canonical" href="${esc(origin+path)}"><script type="application/ld+json">${JSON.stringify(data).replaceAll('<','\\u003c')}</script></head>`;
- if(path==='/')return send(assets['/'].replace('</head>',()=>head({...storeInfo,url:origin+'/'})));
+ if(path==='/')return send(assets['/'].replace('</head>',()=>'<link rel="canonical" href="'+esc(origin)+'/"></head>'));
  const template=assets['/catalog.html'];
  if(path==='/catalog.html')return send(template.replace('<!--departments-->',shelves).replace('</head>',()=>head({'@context':'https://schema.org','@type':'CollectionPage',name:'North Reno drinks catalog'})));
  const p=byPath.get(path),c=p?.category||groups.find(x=>shelf(x)===path);

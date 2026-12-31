@@ -24,6 +24,7 @@ const checks=async()=>{
 };
 fetch('/api/settings').then(r=>{if(!r.ok)throw Error();return r.json()}).then(async cfg=>{
  settings=cfg;
+ if(settings.contact)$("#messageStatus").textContent="";
  if(settings.chat){$('#chatMode').textContent='AI shopping guide · no live inventory';$('#chatPrivacy').firstChild.textContent='Questions are processed by OpenAI. Please don’t share personal information. ';}
  if(!settings.contact){$('#messageStatus').textContent='Online messages aren’t enabled yet. Please call (775) 357-9631.';}
  await checks();
