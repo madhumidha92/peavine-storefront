@@ -1,8 +1,24 @@
-# Phase 0 architecture review
+# Storefront architecture
+
+## Phase 1 request path
+
+The sole public service is Next.js App Router on Node 24. [The handler](../web/app/%5B%5B...path%5D%5D/route.js) reads the original HTML and assets directly from the shared static directory. The web image includes them at build time, excluding the product seed. A Spring, PostgreSQL, image or provider outage cannot prevent serving the homepage, age form, logo, hero, styles or local guide. Product content still comes from Spring. Catalog refresh is shared by simultaneous requests, cached for 30 seconds, and fails with 503 after expiration. A valid catalog with an unknown slug returns 404. Neither failure is a stock signal. Both tiers may briefly serve cached reference data.
+
+Only explicitly allowed endpoints reach the private Java 21 service. The proxy generates a new correlation ID and passes no raw cookies, customer IP headers or query strings upstream. Reads have two attempts with 3.5-second deadlines and a 150 ms delay. Submissions have one 26-second attempt. JSON inputs have a 12,000-byte cap at both layers. The public submission budget per Next process is 10 requests per signed session and 120 total per fixed minute. Add distributed ingress controls before scaling. Do not expose Spring or assume forwarded headers are trustworthy.
+
+Spring returns safe errors and ECS JSON logs with request IDs and status. The catalog initializes on first read or readiness probe, with bounded JDBC timeouts and a three-second recovery delay after failures. The production profile requires database configuration. Direct JDBC and the legacy JSONB model remain until Phase 2.
+
+## Age attestation and discovery
+
+[Age handling](../web/age.mjs) signs an origin-bound first-party HttpOnly SameSite=Lax cookie. A probe detects blocked cookies. A same-origin form POST returns 303 to the original path and query. Confirmation defaults to a browser session with a 24-hour signed upper bound. Remembered confirmation lasts up to 30 days. Denial persists in a session cookie and returns 403 on storefront routes without catalog HTML. Without cookies entry stays blocked. Without JavaScript the form works and inert content remains inaccessible until confirmation. No birth date or identification data is collected. Clearing site data can reset self-attestation. Require valid government-issued photo ID at pickup.
+
+The same HTML, canonical URLs, descriptions and Product JSON-LD are served to all anonymous visitors, with controls inert and product content concealed behind the dialog. There is no user-agent exception. Robots and sitemap remain on their original URLs. The homepage has one LiquorStore object. See [Google policy and deployment limits](DEPLOYMENT.md). No Offer, pricing or stock data is invented.
+
+## Historical Phase 0 review
 
 Reviewed the 100 tracked files at [effd296](https://github.com/madhumidha92/peavine-storefront/tree/effd296). The storefront is useful for finding products and calling the store. It cannot establish that a particular package is available today at a particular price. That distinction governs what Google and customers should see.
 
-## Current request path
+### Phase 0 request path
 
 1. Compose publishes Next.js on loopback port 3000. PostgreSQL and Spring are internal. The database has a health check and a named volume. The web service waits for the API container to start, without checking readiness.
 2. [The catch-all handler](../web/app/%5B%5B...path%5D%5D/route.js) runs dynamically under Node 24, Next 16 and React 19. [The renderer](../web/render.mjs) uses HTML string replacements against Spring templates. It adds canonical tags, JSON-LD, department links, product detail pages, related products, robots and a sitemap. Other assets and API requests pass through to Spring. The UI is plain HTML, CSS and browser modules. There is no TypeScript component application yet.
@@ -11,7 +27,7 @@ Reviewed the 100 tracked files at [effd296](https://github.com/madhumidha92/peav
 5. [SiteApi](../src/main/java/com/peavine/site/SiteApi.java) serves health, settings, contact and chat. [UpstreamClient](../src/main/java/com/peavine/site/UpstreamClient.java) calls Turnstile, Resend, OpenAI Responses and Twilio with Java HttpClient. HTTPS origin checks, action and hostname verification, bounded request bodies, provider timeouts, CSP and redacted settings are useful existing controls. Local defaults disable live submissions and retain the preset guide.
 6. [PickupApi](../src/main/java/com/peavine/site/PickupApi.java) validates adult acknowledgment, contact information, UUID, catalog names and quantities. The per-tab sessionStorage list allows 12 distinct items, 12 per line and 24 total. Resend accepts an idempotency key. Staff get a best-effort reference-only SMS. The inbox is the sole operational record. There is no stock reservation or online payment.
 
-## Verification
+### Phase 0 verification
 
 | Check | Observed result |
 | --- | --- |
@@ -25,7 +41,7 @@ Reviewed the 100 tracked files at [effd296](https://github.com/madhumidha92/peav
 
 A disposable pg_dump and pg_restore recovered 343 distinct slugs. No paid service, public indexing, POS connection, load test or production disaster recovery exercise was attempted. Local success cannot verify Google ranking or merchant eligibility.
 
-## Risks in priority order
+### Risks observed before Phase 1
 
 1. **Homepage availability.** Simulating a failed catalog response after cache expiry returned 503 for the homepage, robots, sitemap and catalog routes. The Java health endpoint always returns OK. Serve the homepage independently, validate catalog snapshots, expose dependency readiness and separate liveness. Bound proxy timeouts. Only use stale data for descriptive content. Suppress unverified offers.
 2. **Privacy and access.** With JavaScript disabled, a local Chromium submission sent synthetic name, email and message fields in the URL via GET. These can enter history and logs. Use a safe POST fallback or keep submission disabled until ready. The tobacco draft has a feature flag without authentication. Keep it off. Add authorization, centralized errors, rate limits, request-size controls at ingress, log redaction and retention rules before enabling live workflows.
