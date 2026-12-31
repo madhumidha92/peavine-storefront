@@ -19,3 +19,6 @@ html{scroll-padding-top:92px}.siteHeader{position:sticky;top:0;z-index:4;backgro
 @media(max-width:560px){html{scroll-padding-top:76px}.siteHeader .head{gap:6px}.siteHeader .head nav{gap:8px}.topCart{gap:3px;padding-inline:5px}.cartWord{display:none}}
 @media(max-width:430px){.siteHeader .head nav .navContact{border:0;padding:4px 0}.siteHeader .head .brand small{letter-spacing:.065em}}
 @media(max-width:380px){.siteHeader .head .brand img{display:none}.siteHeader .head .brand{font-size:.93rem;letter-spacing:.09em}.siteHeader .head nav{gap:8px}.topCart{min-width:44px}}
+.siteHeader .head.compact .brand img{display:none}
+.siteHeader .head.compact nav{flex-wrap:wrap;gap:4px 8px}
+@media(scripting:none) and (max-width:430px){.siteHeader .head .brand img{display:none}.siteHeader .head nav{flex-wrap:wrap}}

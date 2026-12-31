@@ -76,6 +76,16 @@ with sync_playwright() as pw:
         page.evaluate("document.fonts.ready.then(() => true)")
         page.evaluate("async () => {const img = new Image(); img.src='/hero.webp'; await img.decode()}")
         capture(page, f"home-{width}x{height}.png", args.record)
+        if width == 390:
+            page.evaluate("""() => {
+                document.body.style.fontFamily = '"DejaVu Sans", monospace';
+                dispatchEvent(new Event("resize"));
+            }""")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.evaluate("""() => {
+                document.body.style.fontFamily = "";
+                dispatchEvent(new Event("resize"));
+            }""")
         page.get_by_role("link", name="Browse the catalog").click()
         page.locator("#search").fill("Hoegarden beer near me")
         page.locator('#results a[href="/products/hoegaarden-belgian-white"]').click()
