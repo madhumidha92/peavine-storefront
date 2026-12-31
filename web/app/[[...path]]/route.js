@@ -1,7 +1,7 @@
 import {readFile} from 'node:fs/promises';
 import {resolve, basename} from 'node:path';
 import {homepage, renderer, robots} from '../../render.mjs';
-import {age, issue, blocked, gate} from '../../age.mjs';
+import {age, issue, blocked, gate, checkConfig} from '../../age.mjs';
 import {allow, call, readBody} from '../../upstream.mjs';
 
 export const dynamic = 'force-dynamic';
@@ -63,7 +63,10 @@ async function serve(req) {
     const document = ['/', '/catalog.html', '/pickup.html'].includes(path) ||
         /^\/(products|departments|brands)\/[a-z0-9-]+$/.test(path);
     try {
-        if (!post && path === '/health/live') return send('ok');
+        if (!post && path === '/health/live') {
+            checkConfig();
+            return send('ok');
+        }
         if (!post && path === '/index.html') return send(null, html, 308, {Location:'/'});
         if (!post && /^\/(?:[a-z0-9-]+\.(?:css|m?js)|hero\.webp|logo\.jpg|age\.css)$/.test(path)) {
             const file = await read(path.slice(1)).catch(() => null);
@@ -76,7 +79,6 @@ async function serve(req) {
         if (post && req.headers.get('origin') !== url.origin) return error(403,'Please use the Peavine website.');
         if (post && document) {
             if (visitor.state === 'no') return send(blocked(), html, 403);
-            if (visitor.state === 'yes') return send(null,html,303,{Location:path + input.search});
             if (!visitor.state) return send(blocked(true), html, 403);
             if (!req.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded')) return error(415);
             const raw = await readBody(req, 256);
@@ -84,6 +86,11 @@ async function serve(req) {
             const form = new URLSearchParams(raw);
             const choice = form.get('age');
             if (!['yes','no'].includes(choice)) return error(400);
+            // A stale gate in another tab may still deny access. Repeated approval
+            // must not mint fresh rate-limit identities for an admitted session.
+            if (visitor.state === 'yes' && choice === 'yes') {
+                return send(null,html,303,{Location:path + input.search});
+            }
             return send(null, html, 303, {
                 'Set-Cookie':issue(choice, form.has('remember')), Location:path + input.search
             });

@@ -8,11 +8,17 @@ function config() {
     const secure = origin.protocol === 'https:';
     const secret = process.env.AGE_COOKIE_SECRET;
     const days = Number(process.env.AGE_REMEMBER_DAYS || 30);
-    if ((process.env.APP_ENV === 'production' && (!secure || !secret)) ||
+    if (!['local','test','production'].includes(process.env.APP_ENV || 'local') ||
+        (process.env.PUBLIC_ORIGIN && process.env.PUBLIC_ORIGIN !== origin.origin) ||
+        (process.env.APP_ENV === 'production' && (!secure || !secret)) ||
         (secret && secret.length < 32) || !Number.isInteger(days) || days < 1 || days > 30) {
         throw Error('Invalid age gate configuration');
     }
     return {origin, secure, days, secret: secret || temporaryKey};
+}
+
+export function checkConfig() {
+    config();
 }
 
 function sign(data) {

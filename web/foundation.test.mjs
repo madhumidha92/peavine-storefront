@@ -60,3 +60,33 @@ test('proxy rejects cross-origin, oversized and excessive requests before forwar
     assert.match(res.headers.get('x-request-id'),/^[a-f0-9]{32}$/);
     assert.equal(calls,10);
 });
+
+test('production health fails closed without HTTPS and a signing secret', async () => {
+    const old = {...process.env};
+    try {
+        process.env.APP_ENV = 'production';
+        delete process.env.AGE_COOKIE_SECRET;
+        assert.equal((await get('/health/live')).status,503);
+        process.env.AGE_COOKIE_SECRET = crypto.randomUUID();
+        process.env.PUBLIC_ORIGIN = 'http://store.example';
+        assert.equal((await get('/health/live')).status,503);
+        process.env.PUBLIC_ORIGIN = origin;
+        assert.equal((await get('/health/live')).status,200);
+    } finally {
+        for (const name of ['APP_ENV','PUBLIC_ORIGIN','AGE_COOKIE_SECRET']) {
+            if (old[name] === undefined) delete process.env[name];
+            else process.env[name] = old[name];
+        }
+    }
+});
+
+test('denial from another open tab supersedes previous admission', async () => {
+    const result = await POST(new Request(origin + '/', {
+        method:'POST', headers:{origin,cookie}, body:new URLSearchParams({age:'no'})
+    }));
+    assert.equal(result.status,303);
+    const denial = result.headers.get('set-cookie').split(';')[0];
+    const page = await get('/products/hoegaarden-belgian-white', denial);
+    assert.equal(page.status,403);
+    assert.doesNotMatch(await page.text(),/Hoegaarden/);
+});
