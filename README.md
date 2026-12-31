@@ -17,3 +17,15 @@ Spring seeds missing slugs from src/main/resources/static/catalog.json on startu
 
 ## Public launch
 Review catalog, images, licenses and age restrictions. Pin and review dependencies before deployment. Configure HTTPS and reverse proxy to the web service only, request limits and backups. Set PEAVINE_PUBLIC_ORIGIN to the actual HTTPS origin and recreate containers. Verify canonical links and public access without sign-in. Submit /sitemap.xml in Search Console. Indexing is controlled by Google.
+
+## Phase 0 review
+
+The current release is a reference catalog with optional pickup inquiries. The planned normalized schema and integrations are proposals. No application migration has run.
+
+- [Current architecture, verification results and target design](docs/ARCHITECTURE.md)
+- [Database proposal, ER diagram and migration safeguards](docs/DATABASE.md)
+- [Local setup, configuration and checks](docs/DEVELOPMENT.md)
+- [Deployment and recovery checklist](docs/DEPLOYMENT.md)
+- [Phases and decisions awaiting review](docs/ROADMAP.md)
+- [Homepage visual baseline](docs/baseline/README.md)
+- [Project conventions](AGENTS.md)
