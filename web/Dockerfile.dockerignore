@@ -1,0 +1,9 @@
+**
+!web/app/**
+!web/package.json
+!web/package-lock.json
+!web/age.mjs
+!web/render.mjs
+!web/upstream.mjs
+!src/main/resources/static/**
+src/main/resources/static/catalog.json
