@@ -1,4 +1,5 @@
 package com.peavine.site;
+import com.peavine.site.catalog.service.ProductCatalog;
 
 import java.util.Map;
 import org.springframework.http.ResponseEntity;

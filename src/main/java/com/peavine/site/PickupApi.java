@@ -1,4 +1,5 @@
 package com.peavine.site;
+import com.peavine.site.catalog.service.ProductCatalog;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;

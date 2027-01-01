@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 class ApiErrors {
     @ExceptionHandler(Exception.class)
     ResponseEntity<Map<String,String>> handle(Exception cause) {
-        int status = cause instanceof ProductCatalog.Unavailable ? 503 :
+        int status = (cause instanceof org.springframework.dao.DataAccessException || cause instanceof org.springframework.transaction.TransactionException) ? 503 :
             cause instanceof ErrorResponse error ? error.getStatusCode().value() : 500;
         return ResponseEntity.status(status).body(Map.of("error", status < 500 ?
             "Request not accepted." : "Service unavailable. Please call (775) 357-9631."));
