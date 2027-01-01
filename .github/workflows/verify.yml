@@ -83,6 +83,11 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24'
+      - name: Generate disposable authenticator encryption key
+        run: |
+          key=$(openssl rand -base64 32)
+          echo "::add-mask::$key"
+          echo "ADMIN_MFA_KEY=$key" >> "$GITHUB_ENV"
       - name: Validate and boot all three containers
         run: |
           docker compose config -q
@@ -97,10 +102,12 @@ jobs:
       - name: Check age, privacy, responsive layouts and pickup cart
         run: |
           node web/live-check.mjs
-          python -m pip install playwright==1.62.0 Pillow==13.0.0
+          python -m pip install playwright==1.62.0 Pillow==13.0.0 pyotp==2.9.0
           python -m playwright install --with-deps chromium
           python docs/baseline/check.py --portable
           python docs/baseline/flows.py
+      - name: Check one-time owner initialization and staff browser workflows
+        run: python docs/baseline/admin.py --bootstrap-compose-fixture
       - name: Verify database readiness and recovery
         run: |
           docker compose stop db

@@ -49,6 +49,20 @@ class MigrationTest {
         db.execute(sql.getContentAsString(java.nio.charset.StandardCharsets.UTF_8));
     }
 
+    @Test void upgradePhaseTwoWithoutChangingCatalogOrCreatingAccounts() throws Exception {
+        var db=create("phase_two");
+        var phaseTwo=Flyway.configure().dataSource(url("phase_two"),PG.getUsername(),PG.getPassword())
+            .schemas("storefront").defaultSchema("storefront").baselineOnMigrate(false).group(true)
+            .placeholders(Map.of("legacyUpgrade","false")).target("4").load();
+        assertEquals(4,phaseTwo.migrate().migrationsExecuted);
+        String fingerprint="select md5(string_agg(to_jsonb(e)::text,',' order by slug)) from storefront.catalog_entries e";
+        var before=db.queryForObject(fingerprint,String.class);
+        assertEquals(1,migrate("phase_two",false));
+        assertEquals(0,migrate("phase_two",false));
+        assertEquals(before,db.queryForObject(fingerprint,String.class));
+        assertEquals(0,db.queryForObject("select count(*) from storefront.admin_users",Integer.class));
+    }
+
     @Test void freshMigrationAndDeletionSurviveRerun() throws Exception {
         var db=create("fresh");
         assertEquals(5,migrate("fresh",false));
