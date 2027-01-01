@@ -21,6 +21,8 @@ const paths = new Set([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => {
 assert.equal(paths.size,360);
 assert.equal([...paths].filter(path => path.startsWith('/departments/')).length,15);
 for (const product of read('catalog.json')) assert(paths.has('/products/' + product.slug));
+const manifest = read('catalog-photos.json');
+const photoByPath = new Map(read('catalog.json').map(p=>['/products/'+p.slug,manifest[p.name]]));
 for (const path of paths) {
     const page = await (await get(path)).text();
     assert(page.includes('rel="canonical" href="' + origin + path + '"'),path);
@@ -30,6 +32,12 @@ for (const path of paths) {
         assert.equal(data.url,origin + path);
         assert.equal(data['@type'],'Product');
         assert(!data.offers);
+        const photo = photoByPath.get(path);
+        assert.equal(data.image,photo ? origin+'/photos/'+photo.file : undefined,path);
+        if (photo) {
+            assert(page.includes(photo.source.replaceAll('&','&amp;')),path);
+            assert(page.includes(photo.license),path);
+        }
     }
 }
 const photos = Object.values(read('catalog-photos.json'));

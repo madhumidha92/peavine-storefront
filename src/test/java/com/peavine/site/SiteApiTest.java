@@ -1,6 +1,14 @@
 package com.peavine.site;
 
 import java.io.IOException;
+import com.peavine.site.catalog.model.Product;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.OptimisticLockException;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.junit.jupiter.Container;
+import org.testcontainers.junit.jupiter.Testcontainers;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.json.JsonCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,14 +38,57 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
     "peavine.twilio-api-key-secret=test-only",
     "peavine.twilio-messaging-service-sid=MG11111111111111111111111111111111"
 })
+@Testcontainers
 @AutoConfigureMockMvc
 class SiteApiTest {
     private static final String ORIGIN = "https://peavine.example";
     private static final String MESSAGE = """
             {"name":"Visitor","email":"visitor@example.org","message":"Do you carry this?","token":"contact-test"}
             """;
+    @Container
+    static final PostgreSQLContainer<?> PG = new PostgreSQLContainer<>("postgres:17-alpine")
+        .withTmpFs(java.util.Map.of("/var/lib/postgresql/data","rw,size=256m"));
+
+    @DynamicPropertySource
+    static void database(DynamicPropertyRegistry properties) {
+        properties.add("spring.datasource.url", PG::getJdbcUrl);
+        properties.add("spring.datasource.username", PG::getUsername);
+        properties.add("spring.datasource.password", PG::getPassword);
+        properties.add("spring.flyway.placeholders.legacyUpgrade", () -> "false");
+    }
+
+    @Autowired EntityManagerFactory entities;
     @Autowired MockMvc mvc;
     @Autowired TestUpstream upstream;
+
+    @Test void staleWriterCannotOverwriteAnotherCommitAndRollbackDiscardsEdits() {
+        try (var first = entities.createEntityManager(); var second = entities.createEntityManager()) {
+            first.getTransaction().begin();
+            var original = first.createQuery("from Product where slug='bud-light'",Product.class).getSingleResult();
+            second.getTransaction().begin();
+            var current = second.find(Product.class,original.id());
+            current.rename("Transient");
+            second.flush();
+            second.getTransaction().rollback();
+            second.clear();
+            second.getTransaction().begin();
+            current = second.find(Product.class,original.id());
+            assertEquals(original.name(),current.name());
+            current.rename("Committed");
+            second.getTransaction().commit();
+            try {
+                original.rename("Stale");
+                assertThrows(OptimisticLockException.class,first::flush);
+                first.getTransaction().rollback();
+                first.clear();
+                assertEquals("Committed",first.find(Product.class,current.id()).name());
+            } finally {
+                second.getTransaction().begin();
+                current.rename("Bud Light");
+                second.getTransaction().commit();
+            }
+        }
+    }
 
     @TestConfiguration
     static class TestProviders {

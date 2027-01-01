@@ -19,18 +19,6 @@ jobs:
   backend:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    services:
-      postgres:
-        image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
-        env:
-          POSTGRES_USER: peavine
-          POSTGRES_DB: peavine
-          POSTGRES_PASSWORD: ${{ github.run_id }}
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U peavine"
-          --health-interval 5s --health-timeout 4s --health-retries 15
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -40,11 +28,9 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - name: Compile and run Spring integration tests
+      - name: Verify Spring, Flyway, backup and store rules on PostgreSQL Testcontainers
         env:
           SPRING_PROFILES_ACTIVE: test
-          JDBC_URL: jdbc:postgresql://127.0.0.1:5432/peavine
-          DB_PASSWORD: ${{ github.run_id }}
         run: ./mvnw -B -ntp verify
 
   frontend:
@@ -103,7 +89,11 @@ jobs:
           docker compose build
           docker compose up -d --wait --wait-timeout 150
           curl -fsS http://localhost:3000/api/health/ready
-          test "$(docker compose exec -T db psql -U peavine -Atc 'select count(*) from products')" = 343
+          test "$(docker compose exec -T db psql -U peavine -Atc 'select count(*) from storefront.products')" = 343
+          test "$(docker compose exec -T db psql -U peavine -Atc 'select count(*) from storefront.product_images')" = 53
+          docker compose restart api
+          curl -fsS --retry 12 --retry-all-errors --retry-delay 3 http://localhost:3000/api/health/ready
+          test "$(docker compose exec -T db psql -U peavine -Atc 'select count(*) from storefront.products')" = 343
       - name: Check age, privacy, responsive layouts and pickup cart
         run: |
           node web/live-check.mjs
@@ -124,5 +114,7 @@ jobs:
           docker compose stop api
           sleep 31
           python docs/baseline/flows.py --offline
+      - name: Evaluate indexed lookups in isolated fixture and roll back
+        run: docker compose exec -T db psql -U peavine -v ON_ERROR_STOP=1 < src/test/resources/performance.sql
       - if: always()
         run: docker compose down
