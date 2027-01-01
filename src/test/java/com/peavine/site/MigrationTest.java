@@ -51,7 +51,7 @@ class MigrationTest {
 
     @Test void freshMigrationAndDeletionSurviveRerun() throws Exception {
         var db=create("fresh");
-        assertEquals(4,migrate("fresh",false));
+        assertEquals(5,migrate("fresh",false));
         assertEquals(343,db.queryForObject("select count(*) from storefront.products",Integer.class));
         assertEquals(53,db.queryForObject("select count(*) from storefront.product_images",Integer.class));
         assertEquals(0,db.queryForObject("select count(*) from storefront.product_variants",Integer.class));
@@ -100,7 +100,7 @@ class MigrationTest {
         shell("pg_dump","-U",PG.getUsername(),"-Fc","-f","/tmp/legacy.dump","phaseone");
         shell("pg_restore","-U",PG.getUsername(),"--exit-on-error","-d","restored","/tmp/legacy.dump");
         assertThrows(FlywayException.class,() -> migrate("restored",false));
-        assertEquals(4,migrate("restored",true));
+        assertEquals(5,migrate("restored",true));
         assertEquals(0,migrate("restored",false));
         assertEquals(344,db.queryForObject("select count(*) from storefront.products",Integer.class));
         assertEquals(343,db.queryForObject("select count(*) from storefront.catalog_entries",Integer.class));
@@ -124,7 +124,7 @@ class MigrationTest {
             insert into products values('custom', '{"name":"Added","category":"Wine",
               "aliases":["Custom label","Alternative"],"gtin":"000000000012"}',true)
             """);
-        assertEquals(4,migrate("sparse",true));
+        assertEquals(5,migrate("sparse",true));
         assertEquals(0,migrate("sparse",false));
         assertEquals(1,db.queryForObject("select count(*) from storefront.products",Integer.class));
         assertEquals("Custom label Alternative",db.queryForObject(
