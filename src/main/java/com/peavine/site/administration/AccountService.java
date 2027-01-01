@@ -63,8 +63,12 @@ public class AccountService {
             """,store,role==Role.OWNER,role==Role.OWNER);
     }
 
+    private static class IncorrectPassword extends AccessDeniedException {
+        IncorrectPassword() { super("Reauthentication required"); }
+    }
+
     // Serialize rare staff mutations across all replicas. Recheck authorization after waiting.
-    @Transactional
+    @Transactional(noRollbackFor=IncorrectPassword.class)
     public void change(UUID actor,Change c,HttpServletRequest request) {
         if (c.action()==null) throw new IllegalArgumentException();
         db.execute("select pg_advisory_xact_lock(79131001)");
@@ -78,7 +82,7 @@ public class AccountService {
         var acting=users.lock(actor).orElseThrow();
         if (!passwords.matches(acting,c.confirmation())) {
             audit.write(actor,c.store(),REAUTH_FAILED,actor,false,null,null);
-            throw new AccessDeniedException("Reauthentication required");
+            throw new IncorrectPassword();
         }
         attempts.clear(bucket);
         if (c.action()==Action.CREATE) {

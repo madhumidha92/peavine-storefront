@@ -93,7 +93,7 @@ public class StaffLogin {
         attempts.clear(email);
         sessions.forget(request);
         audit.account(id,LOGIN,id,true);
-        return ResponseEntity.ok().header("Set-Cookie",sessions.issue(id)).body(Map.of("step","done","codes",codes));
+        return ResponseEntity.ok().header("Set-Cookie",sessions.issue(id),sessions.clearCsrf()).body(Map.of("step","done","codes",codes));
     }
 
     @GetMapping("/me")
@@ -112,6 +112,6 @@ public class StaffLogin {
     public ResponseEntity<?> logout(@RequestAttribute UUID staff,HttpServletRequest request) {
         sessions.forget(request);
         audit.account(staff,LOGOUT,staff,true);
-        return ResponseEntity.noContent().header("Set-Cookie",sessions.cookie("")).build();
+        return ResponseEntity.noContent().header("Set-Cookie",sessions.cookie(""),sessions.clearCsrf()).build();
     }
 }

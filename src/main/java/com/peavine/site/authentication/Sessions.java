@@ -32,6 +32,11 @@ public class Sessions {
         return builder.build().toString();
     }
 
+    String clearCsrf() {
+        return ResponseCookie.from("PV_CSRF","").httpOnly(true).secure(secure)
+            .sameSite("Strict").path("/admin").maxAge(0).build().toString();
+    }
+
     String issue(UUID id) {
         db.update("delete from storefront.admin_sessions where expires_at<=now()");
         String value=Factors.token();

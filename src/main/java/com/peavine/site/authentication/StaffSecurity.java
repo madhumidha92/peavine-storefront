@@ -16,6 +16,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.context.NullSecurityContextRepository;
 import org.springframework.security.web.csrf.*;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -53,7 +54,10 @@ public class StaffSecurity {
             }
         };
         return http.securityMatcher("/admin/**")
-            .sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            // Restoring a database session is not a new login. A servlet session strategy
+            // would discard the CSRF cookie on every successful request.
+            .sessionManagement(s->s.disable())
+            .securityContext(s->s.securityContextRepository(new NullSecurityContextRepository()))
             .requestCache(c->c.disable()).logout(c->c.disable())
             .csrf(c->c.csrfTokenRepository(csrf))
             .addFilterBefore(filter,CsrfFilter.class)

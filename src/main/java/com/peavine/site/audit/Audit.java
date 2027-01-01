@@ -36,6 +36,7 @@ public class Audit {
 
     @Transactional(propagation=Propagation.REQUIRES_NEW)
     public void denied(UUID actor, UUID store) {
-        write(actor,store,Event.ACCESS_DENIED,actor,false,null,null);
+        if (actor!=null && store==null) account(actor,Event.ACCESS_DENIED,actor,false);
+        else write(actor,store,Event.ACCESS_DENIED,actor,false,null,null);
     }
 }
