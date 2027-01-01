@@ -90,6 +90,30 @@ class SiteApiTest {
         }
     }
 
+    @Test void catalogContractRetainsReferenceFieldsAndPhotoCredits() throws Exception {
+        var mapper = new ObjectMapper();
+        var expected = mapper.readTree(new org.springframework.core.io.ClassPathResource(
+            "static/catalog.json").getContentAsByteArray());
+        var bySlug = new java.util.HashMap<String,com.fasterxml.jackson.databind.JsonNode>();
+        var response = mvc.perform(get("/catalog.json")).andExpect(status().isOk()).andReturn().getResponse();
+        for (var item : mapper.readTree(response.getContentAsByteArray())) {
+            assertNull(bySlug.put(item.required("slug").asText(),item));
+            assertFalse(item.has("price") || item.has("inventory") || item.has("version"));
+        }
+        assertEquals(343,bySlug.size());
+        for (var seed : expected) {
+            var actual = bySlug.get(seed.required("slug").asText());
+            assertNotNull(actual);
+            seed.fields().forEachRemaining(field -> assertEquals(field.getValue(),actual.get(field.getKey())));
+        }
+        var photos = mvc.perform(get("/catalog-photos.json")).andExpect(status().isOk()).andReturn().getResponse();
+        var legacy = mapper.readTree(photos.getContentAsByteArray());
+        assertEquals(53,legacy.size());
+        for (var item : bySlug.values()) {
+            if (item.has("photo")) assertEquals(item.get("photo"),legacy.get(item.get("name").asText()));
+        }
+    }
+
     @TestConfiguration
     static class TestProviders {
         @Bean @Primary

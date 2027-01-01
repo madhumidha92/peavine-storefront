@@ -90,3 +90,31 @@ test('denial from another open tab supersedes previous admission', async () => {
     assert.equal(page.status,403);
     assert.doesNotMatch(await page.text(),/Hoegaarden/);
 });
+
+test('a renamed product retains its canonical, photo and independent SEO settings', async () => {
+    const {renderer} = await import('./render.mjs');
+    const {readFileSync} = await import('node:fs');
+    const product = {
+        slug:'stable', name:'New name', category:'Test', style:'', description:'Original copy',
+        seoTitle:'Updated & reviewed', metaDescription:'Alternate "description"', indexable:false,
+        photo:{file:'fixture.webp',alt:'Test photo',source:'https://example.org/source',
+            license:'https://example.org/license',credit:'Test attribution'}
+    };
+    const render = renderer({
+        '/catalog.json':JSON.stringify([product]),
+        '/catalog.html':readFileSync(new URL('../src/main/resources/static/catalog.html',import.meta.url),'utf8')
+    });
+    const page = render(new URL('/products/stable',origin)).body;
+    assert(page.includes('<title>Updated &amp; reviewed</title>'));
+    assert(page.includes('name="description" content="Alternate &quot;description&quot;"'));
+    assert(page.includes('name="robots" content="noindex"'));
+    assert(page.includes('rel="canonical" href="'+origin+'/products/stable"'));
+    assert(page.includes('src="/photos/fixture.webp"'));
+    assert(page.includes('Test attribution'));
+    assert.equal(page.match(/application\/ld\+json/g).length,1);
+    const data=JSON.parse(page.match(/application\/ld\+json">(.+?)<\/script>/)[1]);
+    assert.equal(data.description,'Original copy');
+    assert.equal(data.name,'New name');
+    assert(!data.offers);
+    assert(!render(new URL('/sitemap.xml',origin)).body.includes('/products/stable'));
+});

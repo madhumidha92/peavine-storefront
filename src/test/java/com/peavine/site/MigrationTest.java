@@ -114,6 +114,27 @@ class MigrationTest {
         assertTrue(db.queryForObject("select alias from storefront.product_aliases",String.class).contains("Hoegarden"));
     }
 
+    @Test void noLegacyRowsAreRecreatedWhenSeedSlugsAreAbsent() throws Exception {
+        var db=create("sparse");
+        db.execute("""
+            create table products(slug text primary key,info jsonb not null,
+                visible boolean not null default true,check(info->>'slug'=slug))
+            """);
+        db.execute("""
+            insert into products values('custom', '{"name":"Added","category":"Wine",
+              "aliases":["Custom label","Alternative"],"gtin":"000000000012"}',true)
+            """);
+        assertEquals(4,migrate("sparse",true));
+        assertEquals(0,migrate("sparse",false));
+        assertEquals(1,db.queryForObject("select count(*) from storefront.products",Integer.class));
+        assertEquals("Custom label Alternative",db.queryForObject(
+            "select aliases from storefront.catalog_entries where slug='custom'",String.class));
+        assertEquals("000000000012",db.queryForObject(
+            "select reference_gtin from storefront.products",String.class));
+        assertEquals(0,db.queryForObject("select count(*) from storefront.product_images",Integer.class));
+        assertEquals(0,db.queryForObject("select count(*) from storefront.product_variants",Integer.class));
+    }
+
     @Test void refusesUnknownDatabaseAndWrongLegacyShape() throws Exception {
         var db=create("foreign_data");
         db.execute("create table unrelated(a int)");
