@@ -98,11 +98,11 @@ class PickupApi {
         for(var line:lines) {
             var item=value(line,"name",260);
             var qty=line.path("quantity");
-            if(!catalog.contains(item)||!seen.add(item)||!qty.isIntegralNumber()
+            if(item.isEmpty()||!seen.add(item)||!qty.isIntegralNumber()
                 ||!qty.canConvertToInt()||qty.asInt()<1||qty.asInt()>12)return null;
             count+=qty.asInt();picked.add(qty.asInt()+" x "+item);
         }
-        if(count>24)return null;
+        if(count>24||!catalog.containsAll(seen))return null;
         return new Pickup(name,"+1"+phone,email,id,"P-"+id.replace("-","").substring(0,12).toUpperCase(Locale.ROOT),List.copyOf(picked));
     }
     private static String value(JsonNode data,String key,int max) {

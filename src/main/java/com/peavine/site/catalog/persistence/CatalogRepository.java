@@ -2,6 +2,7 @@ package com.peavine.site.catalog.persistence;
 
 import com.peavine.site.catalog.model.Product;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.Repository;
@@ -33,10 +34,10 @@ public interface CatalogRepository extends Repository<Product, UUID> {
     List<Entry> entries(String code);
 
     @Query(value="""
-        select e.id from storefront.catalog_entries e join storefront.stores s on s.id=e.store_id
-        where s.store_code=:code and e.name=:name limit 2
+        select e.name from storefront.catalog_entries e join storefront.stores s on s.id=e.store_id
+        where s.store_code=:code and e.name in (:names) group by e.name having count(distinct e.id)=1
         """, nativeQuery=true)
-    List<UUID> resolve(String code, String name);
+    List<String> resolve(String code, Set<String> names);
 
     @Query(value="select exists(select from storefront.stores where active and store_code=:code)", nativeQuery=true)
     boolean storeReady(String code);
