@@ -7,3 +7,4 @@
 !web/upstream.mjs
 !src/main/resources/static/**
 src/main/resources/static/catalog.json
+src/main/resources/static/catalog-photos.json
