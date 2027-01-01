@@ -41,11 +41,11 @@
 <div class="storeHours" aria-labelledby="hours-title"><h3 id="hours-title">Store hours</h3><dl><div><dt>Sunday–Thursday</dt><dd>8 AM–10 PM</dd></div><div><dt>Friday–Saturday</dt><dd>8 AM–11 PM</dd></div></dl></div>
 <div class="actions"><a class="button navy" href="https://www.google.com/maps/dir/?api=1&amp;destination=4794+N+Virginia+St+Reno+NV+89506">Get directions</a><a class="button outline" href="tel:+17753579631">Call the store</a></div><p class="note">Call <a href="tel:+17753579631">(775) 357-9631</a> to check a specific bottle before you head over.</p></div>
 <div class="contact" id="contact"><p class="eyebrow dark">ASK THE PEAVINE TEAM</p><h2>Send us a message.</h2><p>Wondering about a bottle, a gift or a category? Tell us what you’re looking for.</p>
-<form id="messageForm"><label>Your name<input name="name" type="text" autocomplete="name" maxlength="80" required></label>
+<form id="messageForm" method="post" action="/api/contact"><label>Your name<input name="name" type="text" autocomplete="name" maxlength="80" required></label>
 <label>Your email<input name="email" type="email" autocomplete="email" maxlength="180" required></label>
 <label>Message<textarea name="message" rows="4" maxlength="1800" required></textarea></label>
 <p class="note">We use your email to reply to this message. Please don’t include payment or other sensitive information.</p>
-<div id="contactCheck"></div><button class="button navy" type="submit">Send message</button><p class="status" role="status" id="messageStatus"></p></form></div>
+<div id="contactCheck"></div><button class="button navy" type="submit" disabled>Send message</button><p class="status" role="status" id="messageStatus">Online messages require JavaScript. Please call (775) 357-9631.</p></form></div>
 </section>
 <section class="counter" id="tobacco" aria-labelledby="counter-title">
 <div class="wrap section"><p class="eyebrow dark">21+ · IN STORE ONLY</p><h2 id="counter-title">Tobacco &amp; nicotine counter.</h2>
@@ -62,7 +62,7 @@
 <div class="chatHead"><div><strong id="chatTitle">Ask Peavine</strong><span id="chatMode">Selection guide · no live inventory</span></div><button type="button" id="closeChat" aria-label="Close shopping guide">×</button></div>
 <div id="chatMessages" role="log" aria-live="polite" aria-label="Conversation"><p class="bot">Hi! Tell me what you’re shopping for. I can suggest an aisle or a style, but I can’t see today’s stock or prices.</p></div>
 <div class="suggestions"><button type="button" data-question="What whiskey styles can I explore?">Whiskey</button><button type="button" data-question="What beer styles can I explore?">Beer</button><button type="button" data-question="What are some gift ideas?">Gifts</button></div>
-<form id="chatForm"><label class="sr" for="question">Ask a question</label><input id="question" maxlength="500" placeholder="Ask about wine, spirits or beer…" autocomplete="off" required><button type="submit" aria-label="Send question">Send</button></form>
+<form id="chatForm" method="post" action="/api/chat"><label class="sr" for="question">Ask a question</label><input id="question" maxlength="500" placeholder="Ask about wine, spirits or beer…" autocomplete="off" required><button type="submit" disabled aria-label="Send question">Send</button></form>
 <div id="chatCheck"></div><p class="note chatNote" id="chatPrivacy">Don’t share personal information. <a href="#contact" id="teamLink">Message the team instead.</a></p>
 </dialog>
 </body></html>

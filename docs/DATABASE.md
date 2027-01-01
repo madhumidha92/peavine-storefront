@@ -39,7 +39,7 @@ erDiagram
 
 ## Keys and constraints
 
-Unless a composite primary key is specified, use a generated bigint identity primary key named id. Use matching FK types, required values unless marked optional, created_at and updated_at as timestamptz on mutable tables, and immutable event timestamps on history. Index foreign keys in their access order. Restrict deletion of referenced business records. Use active flags and optimistic locking for contested writes.
+Unless a composite primary key is specified, use a generated UUID primary key named id. Use matching FK types, required values unless marked optional, created_at and updated_at as timestamptz on mutable tables, and immutable event timestamps on history. Index foreign keys in their access order. Restrict deletion of referenced business records. Use active flags and optimistic locking for contested writes.
 
 | Relation | Principal columns and constraints |
 | --- | --- |

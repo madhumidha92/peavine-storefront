@@ -165,4 +165,15 @@ class SiteApiTest {
         assertNotNull(upstream.delivery);
         assertNull(upstream.alert);
     }
+
+    @Test void probesAndSafeErrors() throws Exception {
+        for (String path : List.of("/api/health/live", "/api/health/ready")) {
+            mvc.perform(get(path)).andExpect(status().isOk())
+                .andExpect(header().exists("X-Request-ID"))
+                .andExpect(content().json("{\"status\":\"ok\"}", JsonCompareMode.STRICT));
+        }
+        mvc.perform(post("/api/contact").contentType("text/plain").content("private"))
+            .andExpect(status().isUnsupportedMediaType())
+            .andExpect(content().string(org.hamcrest.Matchers.not(containsString("private"))));
+    }
 }

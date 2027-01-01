@@ -34,9 +34,6 @@ class SiteApi {
         return Map.of("chat", chat, "contact", contact, "siteKey", chat || contact ? settings.turnstileSiteKey() : "");
     }
 
-    @GetMapping("/health")
-    Map<String, String> health() { return Map.of("status", "ok"); }
-
     @PostMapping(value = "/contact", consumes = "application/json")
     ResponseEntity<Map<String, Object>> contact(HttpServletRequest request) {
         if (!settings.contactEnabled()) {

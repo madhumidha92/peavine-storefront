@@ -21,14 +21,14 @@
 <a class="button outline" href="/catalog.html?v=6">Browse products</a></section>
 <section class="pickupCard" aria-labelledby="pickupContact"><p class="eyebrow dark">IN-STORE PICKUP</p><h2 id="pickupContact">Contact details</h2>
 <p>Pick up at <strong>4794 N Virginia St, Reno</strong>. Bring a valid government-issued photo ID showing you’re 21 or older.</p>
-<form id="pickupForm">
+<form id="pickupForm" method="post" action="/api/pickup">
 <label>Full name<input name="name" type="text" autocomplete="name" maxlength="80" required></label>
 <label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="30" required></label>
 <label>Email<input name="email" type="email" autocomplete="email" maxlength="180" required></label>
 <label class="ageCheck"><input type="checkbox" name="adult" required> <span>I’m 21 or older and will show a valid photo ID at pickup.</span></label>
 <p class="note">Peavine uses these details only to handle your request and contact you about availability and pickup. Do not enter payment information.</p>
 <div id="pickupCheck"></div><button class="button navy" type="submit" disabled>Request pickup</button>
-<p id="pickupStatus" class="status" role="status"></p>
+<p id="pickupStatus" class="status" role="status">Please call (775) 357-9631 if online pickup is unavailable.</p>
 </form>
 <noscript><p>Turn on JavaScript to build a pickup request, or call <a href="tel:+17753579631">(775) 357-9631</a>.</p></noscript>
 </section></section>

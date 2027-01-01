@@ -1,4 +1,4 @@
-.git
-target
-.env*
-.idea
+**
+!pom.xml
+!src/
+!src/**

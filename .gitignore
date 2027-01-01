@@ -4,3 +4,8 @@ target/
 !.env.example
 .idea/
 *.iml
+web/node_modules/
+web/.next/
+web/.assets/
+actual-*.png
+__pycache__/

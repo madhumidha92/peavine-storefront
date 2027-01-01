@@ -1,0 +1,18 @@
+body.locked {margin:0; overflow:hidden; background:#081f2d; color:#102733; font:1rem/1.5 system-ui,sans-serif}
+.locked [inert] {height:100dvh; overflow:clip;pointer-events:none; user-select:none}
+.veil {position:fixed; inset:0; z-index:100; display:flex; padding:20px; overflow:auto;
+  overscroll-behavior:contain; background:rgba(5,19,29,.78); backdrop-filter:blur(6px)}
+.gate {box-sizing:border-box; width:min(100%,450px); margin:auto; text-align:center; background:#f9f7f1;
+  border-radius:16px; padding:clamp(22px,5vw,42px); box-shadow:0 22px 80px #0006; border-top:4px solid #f4be6e}
+.gate img {display:block; margin:0 auto 22px; object-fit:cover; border-radius:12px}
+.gate :is(h1,h2) {margin:0; font:normal clamp(1.85rem,6vw,2.35rem)/1.1 Georgia,serif; letter-spacing:-.04em}
+.gate p {margin:16px auto 24px; max-width:33ch; color:#394e58}
+.gate form {display:grid; gap:12px}
+.gate button {min-height:50px; padding:10px; font:650 1rem system-ui,sans-serif; background:#732d40;
+  color:white; border:1px solid #732d40; border-radius:7px; cursor:pointer}
+.gate button[value=no] {color:#081f2d; border-color:#9c9790; background:transparent}
+.gate button:hover {background:#081f2d; color:white}
+.gate :focus-visible {outline:3px solid #86520c; outline-offset:3px}
+.gate label {display:flex; gap:9px; align-items:center; justify-content:center; min-height:44px; font-size:.94rem}
+.gate input {accent-color:#732d40; width:19px; height:19px; margin:0}
+.gate small {display:block; border-top:1px solid #ded8cb; padding-top:17px; margin-top:14px; color:#53636a}

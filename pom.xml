@@ -8,7 +8,10 @@
   </parent>
   <groupId>com.peavine</groupId><artifactId>peavine-site</artifactId><version>1.0.0</version>
   <name>Peavine Fine Wine &amp; Spirits</name>
-  <properties><java.version>21</java.version></properties>
+  <properties>
+    <java.version>21</java.version>
+    <postgresql.version>42.7.15</postgresql.version>
+  </properties>
   <dependencies>
     <dependency><groupId>org.postgresql</groupId><artifactId>postgresql</artifactId><scope>runtime</scope></dependency>
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-web</artifactId></dependency>

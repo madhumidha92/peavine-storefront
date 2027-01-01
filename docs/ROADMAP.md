@@ -4,8 +4,8 @@ The first business milestone is a searchable permanent page with verifiable Nort
 
 | Phase | Deliverable | Exit evidence |
 | --- | --- | --- |
-| 0 · Review | Document current behavior, proposal, risks, recovery and screenshots. | [Results](ARCHITECTURE.md) and [baseline](baseline/README.md) reviewed. Stop for approval. |
-| 1 · Reliability | Pin dependencies and Docker inputs, add ignore rules, profiles and GitHub Actions. Fix contact GET fallback, isolate homepage from catalog refresh, add readiness, proxy deadlines, safe errors and rate limits. | Clean Compose boot, catalog outage test, no personal data in URLs, unchanged homepage and cart. |
+| 0 · Review | Document current behavior, proposal, risks, recovery and screenshots. | [Results](ARCHITECTURE.md) and [baseline](baseline/README.md) reviewed. Approved. |
+| 1 · Reliability and age gate | Pin dependencies and Docker inputs, add ignore rules, profiles and GitHub Actions. Fix contact GET fallback, isolate homepage from catalog refresh, add readiness, proxy deadlines, safe errors, rate limits and signed 21+ self-attestation. | Clean Compose boot, catalog outage test, no personal data in URLs, unchanged homepage and cart. Await review before Phase 2. |
 | 2 · Data | Introduce Spring Data JPA, Flyway, PostgreSQL migrations and Testcontainers. Migrate products, variants, brands, categories and stores with compatibility reads. | Empty and legacy databases pass migration tests. No lost edits, hidden rows or links. Unknown offers remain absent. |
 | 3 · Administration | Add Spring Security, role and store permissions, audited product, store, SEO, price and stock editing. | Permission matrix, CSRF, validation and audit tests. An authorized change appears without redeployment. |
 | 4 · NRS CSV | Implement preview, mapping, dry runs, warnings, transactional apply, history and reconciliation. | Replaying the same file has no duplicate effect. Bad rows cannot partially publish. Staff approve a redacted representative export. |
@@ -21,10 +21,10 @@ The first business milestone is a searchable permanent page with verifiable Nort
 - CI should run JUnit 5, Mockito where useful (currently excluded), MockMvc, Testcontainers for PostgreSQL and Flyway, search fixtures, frontend component checks and Playwright. Include mobile and desktop visual checks, accessible navigation, pickup failure paths, dependency scanning and a Compose smoke run. Keep network providers fake.
 - Keep future pull requests small. Each phase must preserve prior checks, document upgrade and rollback behavior, and ship disabled if a new workflow lacks approval.
 
-## Decisions before implementation
+## Open decisions for subsequent phases
 
-1. Confirm the first store code, future location model, timezone and holiday hours owner.
+1. Confirm the holiday hours owner for PEAVINE-001 and future stores.
 2. Obtain a redacted NRS export and data dictionary. Confirm package units, UPC exceptions, inventory semantics, promotions, update frequency, verification owner and expiration thresholds.
-3. Decide how anonymous reference inquiries map to verified variants and how long to retain pickup details. Confirm staff roles, identity provider, notification escalation and audit retention.
+3. Decide how anonymous reference inquiries map to verified variants and how long to retain pickup details. Confirm role permissions, identity provider, notification escalation and audit retention.
 4. Approve image rights, private storage and CDN domains, production host, backup targets and monitoring responsibility.
 5. Confirm the canonical domain, Search Console ownership, permitted alcohol listings, feed destinations and store-specific landing page strategy. Keep restricted listings out until reviewed.

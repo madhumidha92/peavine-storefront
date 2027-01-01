@@ -22,12 +22,13 @@ const checks=async()=>{
  widgets[id]=turnstile.render('#'+id+'Check',{sitekey:settings.siteKey,action:id,callback:t=>tokens[id]=t,'expired-callback':()=>delete tokens[id]});
  }
 };
-fetch('/api/settings').then(r=>r.json()).then(async cfg=>{
+fetch('/api/settings').then(r=>{if(!r.ok)throw Error();return r.json()}).then(async cfg=>{
  settings=cfg;
+ if(settings.contact)$("#messageStatus").textContent="";
  if(settings.chat){$('#chatMode').textContent='AI shopping guide · no live inventory';$('#chatPrivacy').firstChild.textContent='Questions are processed by OpenAI. Please don’t share personal information. ';}
  if(!settings.contact){$('#messageStatus').textContent='Online messages aren’t enabled yet. Please call (775) 357-9631.';}
  await checks();
-}).catch(()=>{});
+}).catch(()=>{settings={chat:false,contact:false}; $("#chatMode").textContent="Selection guide · no live inventory";$("#messageStatus").textContent="Online messages are unavailable. Please call (775) 357-9631.";});
 const chat=$('#chat'),input=$('#question'),log=$('#chatMessages');
 function open(){if(!chat.open)chat.showModal();input.focus();}
 function bubble(value,who){const p=document.createElement('p');p.className=who;p.textContent=value;log.append(p);log.scrollTop=log.scrollHeight;}
@@ -55,3 +56,5 @@ $('#messageForm').onsubmit=async e=>{
  catch{status.textContent='Message could not be sent. Please try again or call (775) 357-9631.';}
  finally{b.disabled=false;if(widgets.contact!==undefined){delete tokens.contact;turnstile.reset(widgets.contact);}}
 };
+$('#messageForm button').disabled=false;
+$('#chatForm button').disabled=false;

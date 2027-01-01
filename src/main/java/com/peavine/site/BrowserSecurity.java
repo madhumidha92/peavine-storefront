@@ -22,6 +22,17 @@ class BrowserSecurity extends OncePerRequestFilter {
                 + "connect-src 'self' https://challenges.cloudflare.com; form-action 'self'; "
                 + "base-uri 'none'; object-src 'none'; frame-ancestors 'none'");
         if (request.getRequestURI().startsWith(request.getContextPath() + "/api/")) response.setHeader("Cache-Control", "no-store");
-        chain.doFilter(request, response);
+        String id = request.getHeader("X-Request-ID");
+        if (id == null || !id.matches("[a-f0-9]{32}")) id = java.util.UUID.randomUUID().toString().replace("-", "");
+        response.setHeader("X-Request-ID", id);
+        response.setHeader("X-Frame-Options", "DENY");
+        try (var ignored = org.slf4j.MDC.putCloseable("request_id", id)) {
+            try {
+                chain.doFilter(request, response);
+            } finally {
+                org.slf4j.LoggerFactory.getLogger(BrowserSecurity.class)
+                    .atInfo().addKeyValue("status", response.getStatus()).log("request_completed");
+            }
+        }
     }
 }
