@@ -11,7 +11,7 @@ const departments = {
     'Rum':'#aa593c','Brandy & Cognac':'#7d4935','Liqueurs & Aperitifs':'#9c4b55','Mixers & Bar':'#596044'
 };
 let indexed = [], visible = LIMIT, loaded = false;
-let photos = {};
+
 function renderCartLabel(){
     const n=total();
     byId('cartLink').textContent=n?`View pickup list (${n})`:'View pickup list';
@@ -43,7 +43,7 @@ function productThumb(p, photo) {
     if (photo && /^[a-z0-9-]+\.webp$/.test(photo.file)) {
         const img = document.createElement('img');
         img.loading = 'lazy'; img.decoding = 'async'; img.width = 64; img.height = 74;
-        img.alt = ''; img.addEventListener('load', () => { placeholder.hidden = true; });
+        img.alt = photo.alt || ''; img.addEventListener('load', () => { placeholder.hidden = true; });
         img.addEventListener('error',() => { img.remove(); });
         img.src = '/photos/' + photo.file;
         thumb.append(img);
@@ -68,7 +68,7 @@ function makeCard(p) {
     const card = document.createElement('article');
     card.className = 'productCard';
     card.style.setProperty('--tone', departments[p.category] || '#7d697d');
-    const photo = Object.hasOwn(photos,p.name) ? photos[p.name] : null;
+    const photo = p.photo;
     const top = document.createElement('div'); top.className = 'productTop';
     const labels = document.createElement('div');
     labels.append(renderText('p',[p.category,p.style].filter(Boolean).join(' · '),'type'),renderText('h3',p.name));
@@ -133,11 +133,7 @@ for (const button of document.querySelectorAll('[data-catalog-query],[data-catal
 }
 
 try {
-    const [res, imageMap] = await Promise.all([
-        fetch('/catalog.json'),
-        fetch('/catalog-photos.json?v=4').then(r => r.ok ? r.json() : {}).catch(() => ({}))
-    ]);
-    photos = imageMap && typeof imageMap === 'object' ? imageMap : {};
+    const res = await fetch('/catalog.json');
     if (!res.ok) throw new Error('Catalog unavailable');
     const data = await res.json();
     if (!Array.isArray(data) || !data.length) throw new Error('Catalog empty');

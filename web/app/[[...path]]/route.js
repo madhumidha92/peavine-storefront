@@ -31,10 +31,12 @@ async function refresh(id) {
     if (result.status !== 200) throw Error('Unavailable');
     const assets = {
         '/catalog.json':result.text,
-        '/catalog.html':String(await read('catalog.html')),
-        '/catalog-photos.json':String(await read('catalog-photos.json').catch(() => '{}'))
+        '/catalog.html':String(await read('catalog.html'))
     };
-    snapshot = {render:renderer(assets), data:result.text};
+    const render = renderer(assets);
+    // Compatibility response only. Rendering uses each product's UUID-linked photo.
+    const photos = Object.fromEntries(JSON.parse(result.text).filter(p=>p.photo).map(p=>[p.name,p.photo]));
+    snapshot = {render, data:result.text, photos:JSON.stringify(photos)};
     expires = Date.now() + 30000;
 }
 async function catalog(id) {
@@ -114,7 +116,7 @@ async function serve(req) {
         if (path === '/sitemap.xml') return send((await catalog(id)).render(url).body,'application/xml; charset=utf-8');
         if (path === '/catalog.json' || path === '/catalog-photos.json') {
             if (visitor.state !== 'yes') return error(403);
-            return send(path === '/catalog.json' ? (await catalog(id)).data : await read('catalog-photos.json'), json);
+            return send(path === '/catalog.json' ? (await catalog(id)).data : (await catalog(id)).photos, json);
         }
         if (/^\/photos\/[a-z0-9-]+\.webp$/.test(path)) {
             const photo = await read(path.slice(1)).catch(() => null);

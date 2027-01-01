@@ -2,7 +2,7 @@
 
 ## Scope and workflow
 
-- Read README.md and docs/ROADMAP.md before planning a change. Distinguish current behavior from proposals in docs/ARCHITECTURE.md and docs/DATABASE.md. Complete only the authorized phase. Stop after Phase 1 for review before Phase 2.
+- Read README.md and docs/ROADMAP.md before planning a change. Distinguish current behavior from proposals in docs/ARCHITECTURE.md and docs/DATABASE.md. Complete only the authorized phase. Stop after Phase 2 for review before Phase 3.
 - Work on a focused branch. Never push directly to main, deploy to production, or delete existing functionality without approval. Avoid unrelated changes. Keep each phase independently testable and update affected docs and configuration examples.
 - Preserve the homepage design, logo, hero image, typography, palette, layout, copy, responsive behavior, accessibility, guide and cart. Require approval before a redesign or intentional baseline change. Compare both screenshots in docs/baseline. Investigate differences before accepting new images.
 - Run the checks in docs/DEVELOPMENT.md relevant to the change. Report exact results, omissions and migration impact. Use synthetic fixtures and local fakes. Never call real paid providers in tests.
@@ -22,7 +22,7 @@
 ## Approved architecture decisions
 
 - Support multiple stores. Primary store PEAVINE-001 uses America/Los_Angeles. Persist database timestamps in UTC. Use USD and NUMERIC(12,2) money, UUID primary business IDs and string UPC and GTIN values.
-- Java 21, Maven and a Spring Boot modular monolith with PostgreSQL 17. Adopt Spring Data JPA and Flyway in the data phase. Target Next.js App Router with TypeScript incrementally.
+- Java 21, Maven and a Spring Boot modular monolith with PostgreSQL 17. Use Spring Data JPA and Flyway. Target Next.js App Router with TypeScript incrementally.
 - Use MinIO locally and Cloudflare R2 in production for future images. Start POS integration with NRS CSV import and configurable inventory synchronization.
 - Administrative roles will be OWNER, MANAGER and EMPLOYEE. Pickup is pay at store only. No online payment processing. Age self-attestation never replaces physical government-issued ID verification at pickup.
 
@@ -32,3 +32,9 @@
 - Expose only Next.js. Serve homepage assets locally, preserve anonymous server-rendered metadata and gate all new customer pages. Never bypass self-attestation based on User-Agent. Require a signed decision and validate the configured origin on writes.
 - Keep forms POST-only and safe without scripts. Never log bodies, URLs, authorization headers, cookies, phone numbers or customer contact details. Do not trust forwarded IP headers directly. Never retry a customer submission automatically.
 - Keep the npm lockfile, checksum-verified Maven wrapper, digest-pinned images and SHA-pinned actions current. Run node web/live-check.mjs only against an isolated fresh seed. Keep original and age-gate baselines separate. A portable CI check does not substitute for the reference pixel comparison.
+
+## Phase 2 persistence
+
+- Read docs/DATABASE.md, docs/DATABASE-MIGRATION.md and docs/DATABASE-RECOVERY.md before changing persistence. Keep storefront migrations forward-only. Never change V3 inputs, seed at runtime, bypass validation or baseline an unknown database.
+- Use PostgreSQL 17 Testcontainers and JUnit 5. Test both new and restored databases. Keep fixture products, balances, prices and stores isolated. Retain the Phase 1 snapshot until explicit sign-off.
+- Keep Hibernate in validate mode and Open Session in View disabled. Use transactional services, typed DTOs, bounded queries and UUID associations. Preserve public slugs on rename. Do not equate a reference listing with a verified package.
