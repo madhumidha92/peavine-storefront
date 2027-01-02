@@ -4,6 +4,7 @@ import secrets
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 import pyotp
 from playwright.sync_api import sync_playwright, expect
@@ -39,9 +40,10 @@ def capture(name):
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
-    page = browser.new_page(viewport={"width": 1440, "height": 960})
-    page.set_default_timeout(12000)
-    page.route("**/*", lambda route: route.continue_()
+    context = browser.new_context(viewport={"width": 1440, "height": 960})
+    context.set_default_timeout(12000)
+    page = context.new_page()
+    context.route("**/*", lambda route: route.continue_()
                if route.request.url.startswith(base + "/") else route.abort())
     page.goto(base + "/admin")
     expect(page.get_by_role("heading", name="Staff sign in")).to_be_visible()
@@ -73,6 +75,62 @@ with sync_playwright() as pw:
     page.get_by_label("Product name").fill("Hoegaarden")
     page.get_by_role("button", name="Hoegaarden Belgian White").click()
     expect(page.get_by_role("dialog")).to_contain_text("Reference product")
+    assert page.request.post(base + "/admin/api/edit", data={}, headers={"Origin":base}).status == 403
+    assert page.request.post(base + "/admin/api/edit", data={}, headers={"Origin":"https://elsewhere.test"}).status == 403
+    page.get_by_role("button", name="Edit details").click()
+    expect(page.get_by_role("button", name="Save changes")).to_be_disabled()
+    assert page.locator("dialog").evaluate("node => node.scrollWidth <= node.clientWidth")
+    capture("edit-mobile")
+    page.set_viewport_size({"width":1440,"height":960})
+    capture("edit-desktop")
+    original = page.get_by_role("textbox", name="Description", exact=True).input_value()
+    assert original
+    product = base + "/products/hoegaarden-belgian-white"
+    assert page.request.get(product).status == 200
+
+    def open_product(tab):
+        tab.get_by_role("button", name="Hoegaarden Belgian White").click()
+        expect(tab.get_by_role("dialog")).to_be_visible()
+
+    def confirm(tab, action):
+        tab.get_by_label("Current password").fill(password)
+        tab.get_by_role("button", name=action, exact=True).click()
+
+    stale = page.context.new_page()
+    stale.goto(base + "/admin/products")
+    stale.get_by_label("Product name").fill("Hoegaarden")
+    open_product(stale)
+    stale.get_by_role("button", name="Edit details").click()
+    stale.get_by_role("textbox", name="Description", exact=True).fill("Outdated synthetic edit")
+    marker = "Temporary synthetic catalog check " + secrets.token_hex(4)
+    page.get_by_role("textbox", name="Description", exact=True).fill(marker)
+    confirm(page, "Save changes")
+    expect(page.get_by_text("Saved.", exact=False)).to_be_visible()
+    confirm(stale, "Save changes")
+    expect(stale.get_by_role("dialog").get_by_role("alert")).to_contain_text("listings changed")
+    stale.get_by_role("button", name="Discard and reload").click()
+    expect(stale.get_by_role("dialog")).to_contain_text(marker)
+    stale.close()
+    deadline = time.monotonic()+42
+    while marker not in page.request.get(product).text():
+        assert time.monotonic()<deadline, "Public cache did not refresh"
+        time.sleep(1)
+    open_product(page)
+    page.get_by_role("button", name="Edit details").click()
+    page.get_by_role("textbox", name="Description", exact=True).fill(original)
+    confirm(page, "Save changes")
+    expect(page.get_by_role("dialog")).to_have_count(0)
+    for button, action, result in [("Hide at this store","Hide listing","Hidden"),
+                                    ("Publish at this store","Publish listing","Visible")]:
+        open_product(page)
+        page.get_by_role("button", name=button).click()
+        if result=="Hidden":
+            capture("visibility")
+        confirm(page, action)
+        expect(page.get_by_role("dialog")).to_have_count(0)
+        expect(page.locator("table tbody tr")).to_contain_text(result)
+    open_product(page)
+    expect(page.get_by_role("dialog")).to_contain_text(original)
     page.get_by_role("button", name="Close").click()
     page.set_viewport_size({"width":1440,"height":960})
     page.get_by_text("Clear filters").click()
@@ -88,6 +146,9 @@ with sync_playwright() as pw:
     expect(page.locator("table")).to_contain_text("Test Clerk")
     page.get_by_role("link", name="Audit log").click()
     expect(page.locator("table")).to_contain_text("ROLE_ASSIGNED")
+    for action in ["PRODUCT_EDITED","LISTING_HIDDEN","LISTING_PUBLISHED"]:
+        expect(page.locator("table")).to_contain_text(action)
+    assert marker not in page.locator("table").inner_text()
     page.get_by_label("Sign out").click()
     page.wait_for_url(base + "/admin/login")
     assert page.request.get(base + "/admin/api/me").status == 401
@@ -100,4 +161,4 @@ with sync_playwright() as pw:
     page.get_by_label("Sign out").click()
     page.wait_for_url(base + "/admin/login")
     browser.close()
-    print("Staff authentication, dashboard, catalog, account, audit and recovery workflows passed")
+    print("Staff authentication, dashboard, editing, public refresh, conflict, listing, account, audit and recovery workflows passed")
