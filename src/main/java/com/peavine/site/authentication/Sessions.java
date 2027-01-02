@@ -60,7 +60,7 @@ public class Sessions {
         var ids=db.queryForList("""
             update storefront.admin_sessions s set touched_at=now()
             from storefront.admin_users u
-            where s.digest=? and s.user_id=u.id and u.active and u.enrolled_at is not null
+            where s.digest=? and s.user_id=u.id and u.active and (u.enrolled_at is not null or u.email_verified_at is not null)
               and not u.must_change and s.expires_at>now()
               and s.touched_at>now()-?*interval '1 minute'
             returning u.id
@@ -77,5 +77,8 @@ public class Sessions {
         byte[] hash=digest(request);
         if (hash!=null) db.update("delete from storefront.admin_sessions where digest=?",hash);
     }
-    public void revoke(UUID id) { db.update("delete from storefront.admin_sessions where user_id=?",id); }
+    public void revoke(UUID id) {
+        db.update("delete from storefront.admin_sessions where user_id=?",id);
+        db.update("delete from storefront.admin_email_challenges where user_id=?",id);
+    }
 }

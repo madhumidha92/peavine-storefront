@@ -48,7 +48,7 @@ public class Bootstrap {
         }
         try { service.initialize(email,name,new String(password)); }
         finally { Arrays.fill(password,'\0'); }
-        System.out.println("Owner created. Complete authenticator setup at /admin/login.");
+        System.out.println("Owner created. Complete verification at /admin/login.");
     }
 
     @Transactional

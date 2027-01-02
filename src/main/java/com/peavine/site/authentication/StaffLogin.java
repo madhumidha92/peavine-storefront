@@ -35,7 +35,7 @@ public class StaffLogin {
     @GetMapping("/csrf")
     Map<String,String> csrf(CsrfToken token) { return Map.of("csrf",token.getToken()); }
 
-    public record Credentials(String email,String password,String code,String replacement) {
+    public record Credentials(String email,String password,String code,String replacement,boolean recovery) {
         @Override public String toString() { return "[private]"; }
     }
 
@@ -53,7 +53,8 @@ public class StaffLogin {
     @GetMapping("/me")
     @Transactional(readOnly=true)
     public Map<String,Object> me(@RequestAttribute UUID staff) {
-        return Map.of("id",staff,"name",users.findById(staff).orElseThrow().name(),
+        var user=users.findById(staff).orElseThrow();
+        return Map.of("id",staff,"name",user.name(),"emailVerified",user.emailVerified(),
             "stores",db.queryForList("""
                 select s.id,s.store_code,s.name,r.role from storefront.admin_store_roles r
                 join storefront.stores s on s.id=r.store_id where r.user_id=? and r.enabled and s.active

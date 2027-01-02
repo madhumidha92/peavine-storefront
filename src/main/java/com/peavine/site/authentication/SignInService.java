@@ -16,12 +16,14 @@ public class SignInService {
     private final Passwords passwords;
     private final Factors factors;
     private final Sessions sessions;
+    private final EmailCodes emailCodes;
     private final Attempts attempts;
     private final Audit audit;
     private final JdbcTemplate db;
 
     public SignInService(StaffRepository users, Passwords passwords, Factors factors, Sessions sessions,
-                      Attempts attempts, Audit audit, JdbcTemplate db) {
+                      Attempts attempts, Audit audit, JdbcTemplate db, EmailCodes emailCodes) {
+        this.emailCodes=emailCodes;
         this.users=users;
         this.passwords=passwords;
         this.factors=factors;
@@ -49,7 +51,13 @@ public class SignInService {
             """,Boolean.class,id)) return failure(user);
 
         boolean enroll=!user.enrolled();
+        boolean byEmail=emailCodes.applies(user);
         if (c.code()==null || c.code().isBlank()) {
+            if (c.recovery()) {
+                if (enroll) return failure(user);
+                return ResponseEntity.ok(Map.of("step","recovery","change",user.temporary()));
+            }
+            if (byEmail) return emailCodes.issue(user);
             if (enroll) return ResponseEntity.ok(Map.of("step","setup","key",factors.start(user),"change",user.temporary()));
             return ResponseEntity.ok(Map.of("step","verify","change",user.temporary()));
         }
@@ -58,7 +66,8 @@ public class SignInService {
             c.replacement().length()<15 || c.replacement().length()>256 || c.password().equals(c.replacement())))
             return failure(user);
 
-        if (!factors.accept(user,c.code())) {
+        boolean accepted=byEmail ? emailCodes.accept(user,c.code(),request) : factors.accept(user,c.code());
+        if (!accepted) {
             if (enroll || !c.code().matches("[0-9a-f]{32}") ||
                 db.update("delete from storefront.admin_recovery_codes where user_id=? and digest=?",
                     id,Factors.digest(c.code()))!=1) return failure(user);
@@ -78,10 +87,11 @@ public class SignInService {
             }
             audit.account(id,MFA_ENROLL,id,true);
         }
+        db.update("delete from storefront.admin_email_challenges where user_id=?",id);
         user.signedIn();
         attempts.clear(email);
         sessions.forget(request);
         audit.account(id,LOGIN,id,true);
-        return ResponseEntity.ok().header("Set-Cookie",sessions.issue(id),sessions.clearCsrf()).body(Map.of("step","done","codes",codes));
+        return ResponseEntity.ok().header("Set-Cookie",sessions.issue(id),sessions.clearCsrf(),emailCodes.clearCookie()).body(Map.of("step","done","codes",codes));
     }
 }

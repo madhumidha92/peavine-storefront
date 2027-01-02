@@ -70,11 +70,12 @@ class AdministrationTest {
         return mvc.perform(get("/admin/api/me").cookie(cookie)).andReturn().getResponse().getStatus();
     }
 
-    private MockHttpServletResponse send(Person actor,String action,Object body) throws Exception {
+    private MockHttpServletResponse send(Person actor,String action,Object body,Cookie... extra) throws Exception {
         var init=mvc.perform(get("/admin/api/csrf")).andReturn().getResponse();
         var builder=post("/admin/api/"+action).header("Origin",ORIGIN)
             .header("X-XSRF-TOKEN",json(init).get("csrf").asText()).cookie(init.getCookie("PV_CSRF"))
             .contentType("application/json").content(mapper.writeValueAsBytes(body));
+        if (extra.length>0) builder.cookie(extra);
         if (actor!=null && actor.session!=null) builder.cookie(actor.session);
         return mvc.perform(builder).andReturn().getResponse();
     }
@@ -84,8 +85,8 @@ class AdministrationTest {
         return mapper.readTree(response.getContentAsByteArray());
     }
 
-    private MockHttpServletResponse login(Person p,String code,String replacement) throws Exception {
-        return send(null,"login",Map.of("email",p.email,"password",p.password,"code",code,"replacement",replacement));
+    private MockHttpServletResponse login(Person p,String code,String replacement,Cookie... extra) throws Exception {
+        return send(null,"login",Map.of("email",p.email,"password",p.password,"code",code,"replacement",replacement),extra);
     }
 
     private Cookie issued(MockHttpServletResponse response) {
@@ -489,6 +490,143 @@ class AdministrationTest {
             assertEquals(Set.of(200,409),Set.of(a.get(25,TimeUnit.SECONDS),b.get(25,TimeUnit.SECONDS)));
         }
         assertEquals(1,db.queryForObject("select count(*) from storefront.audit_logs where entity_id=?",Integer.class,product));
+    }
+
+
+    @AfterEach void clearMailbox() {
+        mail.enabled=false;
+        mail.reject=false;
+        mail.code=null;
+        mail.destination=null;
+    }
+
+    @org.springframework.boot.test.context.TestConfiguration
+    static class MailConfig {
+        @org.springframework.context.annotation.Bean
+        @org.springframework.context.annotation.Primary
+        Mailbox mailbox() { return new Mailbox(); }
+    }
+
+    static class Mailbox implements com.peavine.site.authentication.StaffMail {
+        boolean enabled,reject;
+        String code,destination;
+        public boolean enabled() { return enabled; }
+        public void sendCode(String email,String value) throws java.io.IOException {
+            if (reject || !enabled) throw new java.io.IOException("Unavailable");
+            destination=email;
+            code=value;
+        }
+    }
+
+    @Autowired Mailbox mail;
+
+    private Cookie requestEmail(Person person) throws Exception {
+        mail.enabled=true;
+        var result=login(person,"","");
+        var body=json(result);
+        assertEquals("email",body.required("step").asText());
+        assertFalse(body.has("key") || body.has("codes"));
+        assertTrue(mail.code.matches("[0-9]{6}") && mail.destination.equals(person.email));
+        assertFalse(body.toString().contains(mail.code) || body.toString().contains(person.email));
+        assertNull(result.getCookie("PV_STAFF"));
+        Cookie cookie=result.getCookie("PV_EMAIL");
+        assertNotNull(cookie);
+        assertTrue(cookie.isHttpOnly() && cookie.getSecure());
+        assertEquals("Strict",cookie.getAttribute("SameSite"));
+        assertEquals(300,cookie.getMaxAge());
+        return cookie;
+    }
+
+    @Test void emailReplacesPendingAppSetupThenProtectsEveryLogin() throws Exception {
+        Person p=create("EMPLOYEE");
+        assertTrue(json(login(p,"","")).has("key"));
+        Cookie challenge=requestEmail(p);
+        assertTrue(db.queryForObject("""
+            select sealed_seed is null and enrolled_at is null and email_verified_at is null
+            from storefront.admin_users where email=?
+            """,Boolean.class,p.email));
+        String next=Factors.token();
+        assertEquals(401,login(p,mail.code,next).getStatus());
+        var success=login(p,mail.code,next,challenge);
+        p.session=issued(success);
+        p.password=next;
+        assertEquals(200,status(p.session));
+        p.codes=json(success).required("codes");
+        assertEquals(8,p.codes.size());
+        assertEquals(401,login(p,mail.code,"",challenge).getStatus());
+        assertTrue(db.queryForObject("""
+            select email_verified_at is not null and not must_change from storefront.admin_users where email=?
+            """,Boolean.class,p.email));
+        var history=db.queryForObject("""
+            select string_agg(concat(action,previous_value,updated_value),' ') from storefront.audit_logs
+            where entity_id=(select id from storefront.admin_users where email=?)
+            """,String.class,p.email);
+        assertTrue(history.contains("EMAIL_CODE_SENT") && history.contains("EMAIL_VERIFIED"));
+        assertFalse(history.contains(mail.code) || history.contains(p.email) || history.contains(challenge.getValue()));
+        Cookie fresh=requestEmail(p);
+        assertFalse(json(login(p,mail.code,"",fresh)).required("codes").elements().hasNext());
+        mail.enabled=false;
+        assertEquals(502,login(p,"","").getStatus());
+        assertEquals("recovery",json(send(null,"login",Map.of("email",p.email,"password",next,
+            "recovery",true))).required("step").asText());
+        issued(login(p,p.codes.get(0).asText(),""));
+    }
+
+    @Test void emailDeliveryRejectsBadCredentialsAndFailsClosed() throws Exception {
+        Person p=create("MANAGER");
+        mail.enabled=true;
+        assertEquals("verify",json(login(owner,"","")).required("step").asText());
+        assertEquals(401,send(null,"login",Map.of("email",p.email,"password",Factors.token())).getStatus());
+        assertNull(mail.code);
+        mail.reject=true;
+        var failed=login(p,"","");
+        assertEquals(502,failed.getStatus());
+        assertNull(failed.getCookie("PV_EMAIL"));
+        assertNull(failed.getCookie("PV_STAFF"));
+        assertEquals(0,db.queryForObject("""
+            select count(*) from storefront.admin_email_challenges where user_id=(
+            select id from storefront.admin_users where email=?)
+            """,Integer.class,p.email));
+        assertEquals(401,login(p,"111111",Factors.token()).getStatus());
+    }
+
+    @Test void emailResendExpiryAndRevocation() throws Exception {
+        Person p=create("EMPLOYEE");
+        Cookie first=requestEmail(p);
+        String original=mail.code;
+        var limited=login(p,"","");
+        assertEquals(429,limited.getStatus());
+        assertEquals("60",limited.getHeader("Retry-After"));
+        p.id=db.queryForObject("select id from storefront.admin_users where email=?",UUID.class,p.email);
+        db.update("update storefront.admin_email_challenges set sent_at=now()-interval '61 seconds' where user_id=?",p.id);
+        Cookie second=requestEmail(p);
+        assertEquals(401,login(p,original,Factors.token(),first).getStatus());
+        db.update("update storefront.admin_email_challenges set expires_at=now()-interval '1 second' where user_id=?",p.id);
+        assertEquals(401,login(p,mail.code,Factors.token(),second).getStatus());
+        Cookie third=requestEmail(p);
+        assertEquals(200,change(owner,p,"REVOKE","EMPLOYEE",""));
+        assertEquals(401,login(p,mail.code,Factors.token(),third).getStatus());
+    }
+
+    @Test void emailGuessLimitAndConcurrentConsumption() throws Exception {
+        Person p=create("EMPLOYEE");
+        Cookie cookie=requestEmail(p);
+        String wrong=mail.code.equals("111111")?"222222":"111111";
+        for (int i=0;i<5;i++) assertEquals(401,login(p,wrong,Factors.token(),cookie).getStatus());
+        assertEquals(401,login(p,mail.code,Factors.token(),cookie).getStatus());
+
+        Person second=create("EMPLOYEE");
+        Cookie challenge=requestEmail(second);
+        var barrier=new CyclicBarrier(2);
+        try (var pool=Executors.newFixedThreadPool(2)) {
+            Callable<Integer> verify=()->{
+                barrier.await(10,TimeUnit.SECONDS);
+                return login(second,mail.code,Factors.token(),challenge).getStatus();
+            };
+            var a=pool.submit(verify);
+            var b=pool.submit(verify);
+            assertEquals(Set.of(200,401),Set.of(a.get(15,TimeUnit.SECONDS),b.get(15,TimeUnit.SECONDS)));
+        }
     }
 
 }

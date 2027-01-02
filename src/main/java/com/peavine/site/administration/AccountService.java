@@ -46,7 +46,7 @@ public class AccountService {
         access.require(actor,store,Role.OWNER);
         return db.queryForList("""
             select u.id,u.email,u.display_name,u.active,u.last_login,u.must_change,
-                u.enrolled_at is not null as enrolled,r.role,r.enabled
+                (u.enrolled_at is not null or u.email_verified_at is not null) as enrolled,r.role,r.enabled
             from storefront.admin_users u join storefront.admin_store_roles r on r.user_id=u.id
             where r.store_id=? order by u.display_name,u.id
             """,store);
@@ -154,7 +154,7 @@ public class AccountService {
               and not exists(select from storefront.admin_store_roles other
                   join storefront.admin_users a on a.id=other.user_id
                   where other.store_id=r.store_id and other.role='OWNER' and other.enabled
-                    and a.active and a.enrolled_at is not null and not a.must_change and a.id<>r.user_id))
+                    and a.active and (a.enrolled_at is not null or a.email_verified_at is not null) and not a.must_change and a.id<>r.user_id))
             """,Boolean.class,target,store,store);
         if (last) throw new ResponseStatusException(HttpStatus.CONFLICT);
     }

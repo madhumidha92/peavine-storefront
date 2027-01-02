@@ -20,6 +20,7 @@ public class StaffUser extends Versioned {
     private byte[] sealedSeed;
     private Instant enrollmentStarted;
     private Instant enrolledAt;
+    private Instant emailVerifiedAt;
     private Long lastStep;
 
     protected StaffUser() {}
@@ -37,7 +38,13 @@ public class StaffUser extends Versioned {
     public String name() { return displayName; }
     public boolean active() { return active; }
     public void active(boolean enabled) { active=enabled; }
-    public boolean enrolled() { return enrolledAt!=null; }
+    public boolean enrolled() { return enrolledAt!=null || emailVerified(); }
+    boolean emailVerified() { return emailVerifiedAt!=null; }
+    String email() { return email; }
+    void verifyEmail() {
+        clearMfa();
+        emailVerifiedAt=Instant.now();
+    }
     public void password(String hash,boolean temporary) {
         passwordHash=hash;
         mustChange=temporary;
@@ -47,6 +54,7 @@ public class StaffUser extends Versioned {
         sealedSeed=null;
         enrollmentStarted=null;
         enrolledAt=null;
+        emailVerifiedAt=null;
         lastStep=null;
     }
 
