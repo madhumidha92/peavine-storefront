@@ -21,6 +21,14 @@ The age dialog uses a signed, first-party session cookie. Optional persistence d
 ## Catalog
 PostgreSQL 17 is required. Flyway installs the storefront schema and imports the 343 reference products only on a new database. A reviewed upgrade imports only the existing Phase 1 rows. Keep the frozen seed and photo manifest unchanged. Use permanent slugs, unique visible names and store listing visibility for retirement. Images and credits follow product UUIDs. Next caches the public catalog for up to 30 seconds. Pickup remains an inquiry without a verified package. There are no seeded offers, POS imports or online payments.
 
+## Staff console
+
+The separate TypeScript console at [/admin](http://localhost:3000/admin) uses Spring Security, authenticator MFA and PostgreSQL-backed sessions. Staff can review the catalog, [edit approved product details and manage store visibility](docs/CATALOG-EDITING.md), and manage access according to their role. The customer storefront does not require an initialized staff account. There is no default account. Configure ADMIN_MFA_KEY and follow [first owner setup](docs/ADMINISTRATION.md) before opening the console.
+
+- [Authentication and recovery](docs/AUTHENTICATION.md)
+- [Store authorization matrix](docs/AUTHORIZATION.md)
+- [Audit history and retention](docs/AUDIT-LOGGING.md)
+
 ## Checks and operating notes
 
 With Docker available for Testcontainers, Java 21 and Node 24 run ./mvnw -B -ntp verify, npm ci --prefix web, npm run build --prefix web, node --test catalog-test.mjs web/foundation.test.mjs and node web/check.mjs. Against a fresh running stack run node web/live-check.mjs. Browser, outage, profile and security instructions are in the guides below. The Java-only guide is historical.

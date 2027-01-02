@@ -2,7 +2,7 @@
 
 ## Scope and workflow
 
-- Read README.md and docs/ROADMAP.md before planning a change. Distinguish current behavior from proposals in docs/ARCHITECTURE.md and docs/DATABASE.md. Complete only the authorized phase. Stop after Phase 2 for review before Phase 3.
+- Read README.md and docs/ROADMAP.md before planning a change. Distinguish current behavior from proposals in docs/ARCHITECTURE.md and docs/DATABASE.md. Complete only the authorized phase. Stop after Phase 3A for review before Phase 3B.
 - Work on a focused branch. Never push directly to main, deploy to production, or delete existing functionality without approval. Avoid unrelated changes. Keep each phase independently testable and update affected docs and configuration examples.
 - Preserve the homepage design, logo, hero image, typography, palette, layout, copy, responsive behavior, accessibility, guide and cart. Require approval before a redesign or intentional baseline change. Compare both screenshots in docs/baseline. Investigate differences before accepting new images.
 - Run the checks in docs/DEVELOPMENT.md relevant to the change. Report exact results, omissions and migration impact. Use synthetic fixtures and local fakes. Never call real paid providers in tests.
@@ -38,3 +38,9 @@
 - Read docs/DATABASE.md, docs/DATABASE-MIGRATION.md and docs/DATABASE-RECOVERY.md before changing persistence. Keep storefront migrations forward-only. Never change V3 inputs, seed at runtime, bypass validation or baseline an unknown database.
 - Use PostgreSQL 17 Testcontainers and JUnit 5. Test both new and restored databases. Keep fixture products, balances, prices and stores isolated. Retain the Phase 1 snapshot until explicit sign-off.
 - Keep Hibernate in validate mode and Open Session in View disabled. Use transactional services, typed DTOs, bounded queries and UUID associations. Preserve public slugs on rename. Do not equate a reference listing with a verified package.
+
+## Staff security
+
+- Read docs/ADMINISTRATION.md, docs/AUTHENTICATION.md, docs/AUTHORIZATION.md and docs/AUDIT-LOGGING.md before changing admin code. Preserve V1–V5. Keep the public frontend independent from the TypeScript /admin subtree.
+- Never place credentials or setup material in URLs, logs, browser storage, test reports or screenshots. Use explicit CLI owner initialization only. Test with newly generated synthetic credentials on isolated databases.
+- Keep server-side session checks, MFA, Origin and CSRF enforcement, scope checks, last-owner serialization, redacted audit and credential revocation together. Exercise the full browser flow and concurrent owner tests before changing permissions.

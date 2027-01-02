@@ -1,10 +1,16 @@
 # Storefront architecture
 
-## Phase 2 request path
+## Staff administration and catalog editing
+
+The Next.js App Router serves a separate strict TypeScript subtree at /admin. Its dynamic HTML contains no private records. Client views request scoped data through the dedicated /admin/api allowlist. The admin proxy streams bounded request input, forwards only the two staff cookies, CSRF header, verified Origin and a generated correlation ID, and never retries writes. A per-request script nonce, no-store, noindex and framing restrictions apply. The public handler remains independent.
+
+Spring Boot 3.5.16 uses separate public and admin filter chains. The authentication package owns Spring Security configuration, a JPA staff identity and password and factor checks. PostgreSQL holds revocable sessions. Authorization checks active grants. Administration services handle the serialized user changes, owner bootstrap, dashboard and parameterized read-only projections. The [catalog editor](CATALOG-EDITING.md) separates shared copy from store listing writes and serializes them with grant changes. The audit package persists scoped events. The admin identity and session never substitute for customer age checks. See [administration](ADMINISTRATION.md), [authentication](AUTHENTICATION.md), [authorization](AUTHORIZATION.md) and [audit](AUDIT-LOGGING.md).
+
+## Public request path
 
 The sole public service is Next.js App Router on Node 24. [The handler](../web/app/%5B%5B...path%5D%5D/route.js) reads the original HTML and assets directly from the shared static directory. The web image includes them at build time, excluding the product seed and photo manifest. A Spring, PostgreSQL, image or provider outage cannot prevent serving the homepage, age form, logo, hero, styles or local guide. Product content still comes from Spring. Catalog refresh is shared by simultaneous requests, cached for 30 seconds, and fails with 503 after expiration. A valid catalog with an unknown slug returns 404. Neither failure is a stock signal. Next owns the only catalog snapshot.
 
-Only explicitly allowed endpoints reach the private Java 21 service. The proxy generates a new correlation ID and passes no raw cookies, customer IP headers or query strings upstream. Reads have two attempts with 3.5-second deadlines and a 150 ms delay. Submissions have one 26-second attempt. JSON inputs have a 12,000-byte cap at both layers. The public submission budget per Next process is 10 requests per signed session and 120 total per fixed minute. Add distributed ingress controls before scaling. Do not expose Spring or assume forwarded headers are trustworthy.
+Only explicitly allowed endpoints reach the private Java 21 service. The customer proxy generates a new correlation ID and passes no raw cookies, customer IP headers or query strings upstream. Reads have two attempts with 3.5-second deadlines and a 150 ms delay. Submissions have one 26-second attempt. JSON inputs have a 12,000-byte cap at both layers. The public submission budget per Next process is 10 requests per signed session and 120 total per fixed minute. Add distributed ingress controls before scaling. Do not expose Spring or assume forwarded headers are trustworthy.
 
 Spring returns safe errors and ECS JSON logs with request IDs and status. All profiles require PostgreSQL 17. Flyway installs the [normalized schema](DATABASE.md) before Hibernate validation. Hikari bounds connection acquisition at 2.5 seconds. Readiness checks the configured active store. Liveness is independent of PostgreSQL. See [migration](DATABASE-MIGRATION.md) and [rollback](DATABASE-RECOVERY.md).
 
