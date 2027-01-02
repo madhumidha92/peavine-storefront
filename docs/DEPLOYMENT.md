@@ -1,6 +1,10 @@
 # Deployment and recovery checklist
 
-Phase 2 requires separate approval before any deployment. Use the [migration checklist](DATABASE-MIGRATION.md) and [recovery runbook](DATABASE-RECOVERY.md). Freeze old writes and retain a verified copy before upgrading. PostgreSQL 17 and btree_gist are required. Compose uses a single database identity locally. Separate Flyway credentials from restricted runtime access before production. Compose is the local reference. The Java-only instructions in JAVA-REFERENCE.md omit Next routes. Run the full Compose job on a runner with adequate storage before releasing. See [configuration](DEVELOPMENT.md).
+Phase 3A requires separate approval before any deployment. Use the [migration checklist](DATABASE-MIGRATION.md) and [recovery runbook](DATABASE-RECOVERY.md). Freeze old writes and retain a verified copy before upgrading. PostgreSQL 17 and btree_gist are required. Compose uses a single database identity locally. Separate Flyway credentials from restricted runtime access before production. Compose is the local reference. The Java-only instructions in JAVA-REFERENCE.md omit Next routes. Run the full Compose job on a runner with adequate storage before releasing. See [configuration](DEVELOPMENT.md).
+
+## Staff release safeguards
+
+Before any rollout, rehearse V5 and the [staff procedures](ADMINISTRATION.md) on an isolated restore. Set a unique, separately escrowed ADMIN_MFA_KEY through a managed secret store. Ensure no proxy or CDN caches /admin or records credential fields, cookies or CSRF tokens. Preserve Origin and multiple Set-Cookie headers. Use HTTPS and the public origin consistently. Require two enrolled owners, least-privilege database accounts, edge throttling, audit retention approval and restore drills before opening administrative traffic. See [authentication](AUTHENTICATION.md) and [audit](AUDIT-LOGGING.md).
 
 ## Operations and recovery
 

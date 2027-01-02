@@ -1,6 +1,16 @@
-# Phase 2 installation and upgrade
+# Installation and upgrade through Phase 3A
 
-## Preflight record
+## Existing Phase 2 databases
+
+Back up and verify the complete database before applying V5. Keep LEGACY_UPGRADE=false. Start the updated API with the same database and check the history query below. V5 creates six empty staff tables and the audit protection trigger without changing the catalog. On empty or Phase 1 databases the same V5 runs after V1–V4. The legacy checks and rehearsal results below describe the original catalog transition. Configure an independent ADMIN_MFA_KEY and initialize the owner separately using [the staff guide](ADMINISTRATION.md). Never baseline or delete history to repeat initialization.
+
+```sql
+select version,description,success from storefront.flyway_schema_history order by installed_rank;
+select count(*) from storefront.admin_users;
+```
+
+
+## Phase 2 preflight record
 
 Before writing the migration we inspected the PostgreSQL 17.12 Phase 1 test volume. Its only application relation was public.products with slug text PRIMARY KEY, info jsonb NOT NULL and visible boolean NOT NULL DEFAULT true. The sole check compares info ->> 'slug' to slug. It allows a missing embedded key. All 343 rows had slug, name, category, style and description. One contained the text alias field. The source had 15 categories and no hidden rows. An isolated pg_dump -Fc and pg_restore into p2legacy reproduced all 343 distinct slugs and the same ordered content and visibility checksum. We also provisioned an empty p2fresh. Neither is a production database.
 
@@ -18,6 +28,8 @@ On a new installation load the reference file once. On upgrade join image metada
 | [V2](../src/main/resources/db/migration/V2__catalog_and_store_tables.sql) | Install btree_gist, 15 tables, constraints, indexes, update triggers, one verified store and seven hours rows. |
 | [V3](../src/main/java/db/migration/V3__Import_catalog.java) | Read frozen seed and attribution resources once, hash local image bytes and execute [set-based import](../src/main/resources/db/import/v3.sql) using transaction-local temporary inputs. Abort on reconciliation failure. |
 | [V4](../src/main/resources/db/migration/V4__read_models.sql) | Create catalog_entries, inventory_availability and effective_price. |
+
+[V5](../src/main/resources/db/migration/V5__staff_security.sql) adds administrative users, grants, sessions, recovery digests, rate limits and append-only audit events.
 
 Flyway creates its history in storefront and groups pending migrations in one transaction. Schema and history infrastructure may remain after a failed attempt. Hibernate validates mappings at startup. Never use clean, repair or a baseline to bypass failures. Preserve historical migration scripts, V3 Java, static/catalog.json, static/catalog-photos.json and referenced images. V3 checksums the two manifests and import SQL. Use forward migrations for corrections.
 
