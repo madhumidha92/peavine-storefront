@@ -6,6 +6,7 @@ V5 creates storefront.audit_logs. Each record has an independent UUID, optional 
 | --- | --- |
 | BOOTSTRAP | First owner initialized by the non-web command. Actor is absent. |
 | LOGIN, LOGIN_LIMIT | Successful authentication or generic failure, including throttling. A failed identity is a possible subject, never the authenticated actor. |
+| EMAIL_CODE_SENT, EMAIL_VERIFIED | Provider acceptance or failure, then first successful email verification. Acceptance does not prove inbox delivery. No email, cookie or digits are recorded. |
 | MFA_ENROLL, MFA_RESET, RECOVERY_USED | Enrollment confirmed, owner-supervised reset or single-use recovery. |
 | LOGOUT, SESSION_REVOKED | Current session ended or account sessions invalidated. |
 | CREATED, ACTIVATED, DISABLED | Staff lifecycle change. |

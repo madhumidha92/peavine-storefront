@@ -49,7 +49,7 @@ Run the [browser baseline](baseline/README.md) separately. The Java suite substi
 
 ## Staff development
 
-Run the private local setup and isolated Playwright fixture described in [administration](ADMINISTRATION.md). Use only the web entry point. The Maven suite tests Spring Security against disposable PostgreSQL 17, including V4 to V5, stale grants, role restrictions, session expiry and a concurrent last-owner race. The Next build type-checks the admin subtree. Keep the two age-gate and two homepage reference images unchanged.
+Run the private local setup and isolated Playwright fixture described in [administration](ADMINISTRATION.md). Use only the web entry point. The Maven suite tests Spring Security against disposable PostgreSQL 17, including V4 and V5 upgrades to V6, stale grants, role restrictions, session expiry and a concurrent last-owner race. The Next build type-checks the admin subtree. Keep the two age-gate and two homepage reference images unchanged.
 
 ## Current environment contract
 
@@ -60,6 +60,7 @@ Run the private local setup and isolated Playwright fixture described in [admini
 | AGE_COOKIE_SECRET | Next only. Set a random secret of at least 32 characters in production. For example, generate with openssl rand -hex 32. Never commit it. Blank locally generates an ephemeral key and a restart invalidates local decisions. |
 | AGE_REMEMBER_DAYS | Whole number 1–30. Default 30. Applies only if selected. |
 | ADMIN_MFA_KEY | Spring only. Separate random Base64 key encoding 32 bytes. Required for staff bootstrap, authentication and production. |
+| ADMIN_EMAIL_FROM | Optional staff sender. Requires RESEND_API_KEY. See [staff email verification](STAFF-EMAIL.md). Independent of customer form settings. |
 | ADMIN_IDLE_MINUTES, ADMIN_LIFETIME_MINUTES | Idle and absolute staff session limits. Default 20 and 480 minutes. |
 | DB_PASSWORD | Required by Compose for PostgreSQL and the API. Required for direct JDBC operation. |
 | JDBC_URL | Set by Compose to jdbc:postgresql://db:5432/peavine. Required for standalone Java. DB_USER defaults to peavine. |

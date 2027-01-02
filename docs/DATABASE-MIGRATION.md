@@ -1,4 +1,8 @@
-# Installation and upgrade through Phase 3A
+# Installation and upgrade through staff email verification
+
+## Existing Phase 3 databases
+
+Back up and verify the database first. Keep LEGACY_UPGRADE=false, keep all existing secrets and update Spring and Next together. [V6](../src/main/resources/db/migration/V6__staff_email_verification.sql) adds a nullable email verification timestamp, a single-factor constraint and an initially empty challenge table. It preserves staff, grants, existing app enrollments and catalog records. Confirm version 6 succeeded in the history query below. Configure [staff email](STAFF-EMAIL.md) before the next sign-in. Do not rerun bootstrap. An older binary cannot recognize verified email accounts. Prefer a forward fix. For rollback follow the isolated restore procedure and reconcile accepted writes.
 
 ## Existing Phase 2 databases
 

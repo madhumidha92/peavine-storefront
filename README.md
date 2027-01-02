@@ -23,7 +23,7 @@ PostgreSQL 17 is required. Flyway installs the storefront schema and imports the
 
 ## Staff console
 
-The separate TypeScript console at [/admin](http://localhost:3000/admin) uses Spring Security, authenticator MFA and PostgreSQL-backed sessions. Staff can review the catalog, [edit approved product details and manage store visibility](docs/CATALOG-EDITING.md), and manage access according to their role. The customer storefront does not require an initialized staff account. There is no default account. Configure ADMIN_MFA_KEY and follow [first owner setup](docs/ADMINISTRATION.md) before opening the console.
+The separate TypeScript console at [/admin](http://localhost:3000/admin) uses Spring Security, [email verification](docs/STAFF-EMAIL.md) or authenticator codes and PostgreSQL-backed sessions. Staff can review the catalog, [edit approved product details and manage store visibility](docs/CATALOG-EDITING.md), and manage access according to their role. The customer storefront does not require an initialized staff account. There is no default account. Configure ADMIN_MFA_KEY and follow [first owner setup](docs/ADMINISTRATION.md) before opening the console.
 
 - [Authentication and recovery](docs/AUTHENTICATION.md)
 - [Store authorization matrix](docs/AUTHORIZATION.md)

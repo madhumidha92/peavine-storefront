@@ -103,6 +103,8 @@ erDiagram
 
 See [access rules](AUTHORIZATION.md) and [audit operations](AUDIT-LOGGING.md).
 
+[V6](../src/main/resources/db/migration/V6__staff_email_verification.sql) adds admin_users.email_verified_at, mutually exclusive with authenticator material. admin_email_challenges stores one digest and a send time, expiration and failed-attempt count per user. The issuing browser holds a separate secret. Successful login and session revocation remove pending codes. Expired records are invalid immediately and cleaned on subsequent sends.
+
 ## Phase 3B catalog writes
 
 The [editor](CATALOG-EDITING.md) uses the existing V2 stamp triggers and product, listing and SEO version columns, V4 public reads and the V5 audit table. No new migration, seed or data conversion is required. Preserve V1–V5 and the frozen import resources.
