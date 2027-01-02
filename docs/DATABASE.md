@@ -103,6 +103,10 @@ erDiagram
 
 See [access rules](AUTHORIZATION.md) and [audit operations](AUDIT-LOGGING.md).
 
+## Phase 3B catalog writes
+
+The [editor](CATALOG-EDITING.md) uses the existing V2 stamp triggers and product, listing and SEO version columns, V4 public reads and the V5 audit table. No new migration, seed or data conversion is required. Preserve V1–V5 and the frozen import resources.
+
 ## Reserved capabilities
 
 The following tables remain design notes. There are no corresponding Phase 2 endpoints or workflows.

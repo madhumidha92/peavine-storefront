@@ -1,6 +1,6 @@
 # Peavine staff console
 
-Phase 3A gives staff a separate sign-in at [/admin/login](http://localhost:3000/admin/login). The customer age gate does not grant access. The catalog is read-only. Products, packages, inventory, orders and store settings cannot be edited here.
+Peavine gives staff a separate sign-in at [/admin/login](http://localhost:3000/admin/login). The customer age gate does not grant access. See [catalog editing](CATALOG-EDITING.md) for product copy and store visibility. Packages, inventory, prices, orders and store settings remain read-only or unavailable.
 
 ## Start an isolated local installation
 
@@ -54,7 +54,7 @@ The command starts a separate non-web JVM. It locks the account table and refuse
 
 Run `SPRING_PROFILES_ACTIVE=test ./mvnw -B -ntp verify` with Java 21 and Docker available. Spring uses disposable PostgreSQL 17 Testcontainers. Run the commands in [development](DEVELOPMENT.md) for the public storefront.
 
-For the browser test use a **separate new Compose project with no initialized owner**, port 3000 free, a disposable key and all integrations disabled. This command deliberately creates synthetic accounts, enrolls MFA and verifies repeat initialization fails. Never use it against a real or previously initialized volume.
+For the browser test use a **separate new Compose project with no initialized owner**, port 3000 free, a disposable key and all integrations disabled. This command deliberately creates synthetic accounts, enrolls MFA and verifies repeat initialization fails. It also temporarily changes a description, checks a stale edit in another tab, waits for a public cache refresh, restores the description, then hides and republishes the test listing. Versions and audit rows remain. Never use it against a real or previously initialized volume.
 
 ```sh
 python -m pip install playwright==1.62.0 pyotp==2.9.0
@@ -62,4 +62,4 @@ python -m playwright install chromium
 python docs/baseline/admin.py --bootstrap-compose-fixture
 ```
 
-Optional `--screenshots /tmp/peavine-staff` captures the empty login form, desktop and mobile dashboard, and product list. The test skips credential, enrollment and recovery screens. Stop the local stack with `docker compose down`. Keep any volume containing real work.
+Optional `--screenshots /tmp/peavine-staff` captures the empty login form, desktop and mobile dashboard, product list, product editor and visibility confirmation. The test skips credential, enrollment and recovery screens. Stop the local stack with `docker compose down`. Keep any volume containing real work.
