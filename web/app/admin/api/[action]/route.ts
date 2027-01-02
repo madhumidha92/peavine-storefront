@@ -3,7 +3,7 @@ import {readBody} from '../../../../upstream.mjs';
 
 export const dynamic='force-dynamic';
 const reads = new Set(['csrf','me']);
-const writes = new Set(['login','logout','overview','detail','products','users','change','audit']);
+const writes = new Set(['login','logout','overview','detail','products','users','change','edit','audit']);
 
 async function dispatch(req:NextRequest,context:{params:Promise<{action:string}>}) {
     const {action}=await context.params;

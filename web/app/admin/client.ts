@@ -3,6 +3,8 @@ export type User = {name:string;id:string;stores:Store[]};
 export type Stats = Record<'total'|'active'|'hidden'|'variants'|'brands'|'categories'|'photographed'|
     'missing'|'verified'|'priced'|'reference'|'review',number> & {departments:string[];labels:string[]};
 
+export class EditConflict extends Error {}
+
 let token:Promise<string>|undefined;
 export async function call<T>(action:string,body?:unknown):Promise<T> {
     const headers:Record<string,string>={};
@@ -16,6 +18,10 @@ export async function call<T>(action:string,body?:unknown):Promise<T> {
     if (!res.ok) {
         token=undefined;
         if (res.status===401 && action!=='login') location.replace('/admin/login');
+        if (action==='edit' && res.status===409)
+            throw new EditConflict('The product or its listings changed. Review the latest details before saving again.');
+        if (action==='edit' && res.status===400)
+            throw new Error('Check the listing and use plain text without angle brackets or line breaks.');
         throw new Error(res.status===429?'Too many attempts. Wait 10 minutes before trying again.':
             res.status===409?'Keep at least one other active, enrolled owner for this store.':
             res.status>=500?'Service unavailable. Please try again later.':
