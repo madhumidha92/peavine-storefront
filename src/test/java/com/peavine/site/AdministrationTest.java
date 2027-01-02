@@ -1,0 +1,316 @@
+package com.peavine.site;
+
+import com.eatthepath.otp.TimeBasedOneTimePasswordGenerator;
+import com.fasterxml.jackson.databind.*;
+import com.peavine.site.administration.Bootstrap;
+import com.peavine.site.authentication.Factors;
+import jakarta.servlet.http.Cookie;
+import java.time.Instant;
+import java.util.*;
+import java.util.concurrent.*;
+import javax.crypto.spec.SecretKeySpec;
+import org.bouncycastle.util.encoders.Base32;
+import org.junit.jupiter.api.*;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.*;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.mock.web.MockHttpServletResponse;
+import org.springframework.test.context.*;
+import org.springframework.test.web.servlet.MockMvc;
+import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.junit.jupiter.*;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+
+@SpringBootTest(properties="peavine.public-origin=https://staff.example.test")
+@AutoConfigureMockMvc(print=MockMvcPrint.NONE)
+@Testcontainers
+class AdministrationTest {
+    @Container
+    static final PostgreSQLContainer<?> PG=new PostgreSQLContainer<>("postgres:17-alpine")
+        .withTmpFs(Map.of("/var/lib/postgresql/data","rw,size=256m"));
+
+    private static final String ORIGIN="https://staff.example.test";
+    private static final String KEY=Base64.getEncoder().encodeToString(Factors.digest(Factors.token()));
+    @DynamicPropertySource
+    static void configure(DynamicPropertyRegistry config) {
+        config.add("spring.datasource.url",PG::getJdbcUrl);
+        config.add("spring.datasource.username",PG::getUsername);
+        config.add("spring.datasource.password",PG::getPassword);
+        config.add("staff.key",()->KEY);
+    }
+
+    @Autowired MockMvc mvc;
+    @Autowired Bootstrap bootstrap;
+    @Autowired JdbcTemplate db;
+    @Autowired ObjectMapper mapper;
+    private static UUID store;
+    private static Person owner;
+
+    private static class Person {
+        String email=UUID.randomUUID()+"@example.test";
+        String password=Factors.token();
+        String seed;
+        JsonNode codes;
+        UUID id;
+        Cookie session;
+    }
+
+    @BeforeEach
+    void initialize() throws Exception {
+        if (owner!=null) return;
+        store=db.queryForObject("select id from storefront.stores where store_code='PEAVINE-001'",UUID.class);
+        owner=new Person();
+        bootstrap.initialize("  "+owner.email.toUpperCase(Locale.ROOT)+"  ","Test Owner",owner.password);
+        enroll(owner,false);
+    }
+
+    private int status(Cookie cookie) throws Exception {
+        return mvc.perform(get("/admin/api/me").cookie(cookie)).andReturn().getResponse().getStatus();
+    }
+
+    private MockHttpServletResponse send(Person actor,String action,Object body) throws Exception {
+        var init=mvc.perform(get("/admin/api/csrf")).andReturn().getResponse();
+        var builder=post("/admin/api/"+action).header("Origin",ORIGIN)
+            .header("X-XSRF-TOKEN",json(init).get("csrf").asText()).cookie(init.getCookie("PV_CSRF"))
+            .contentType("application/json").content(mapper.writeValueAsBytes(body));
+        if (actor!=null && actor.session!=null) builder.cookie(actor.session);
+        return mvc.perform(builder).andReturn().getResponse();
+    }
+
+    private JsonNode json(MockHttpServletResponse response) throws Exception {
+        assertEquals(200,response.getStatus());
+        return mapper.readTree(response.getContentAsByteArray());
+    }
+
+    private MockHttpServletResponse login(Person p,String code,String replacement) throws Exception {
+        return send(null,"login",Map.of("email",p.email,"password",p.password,"code",code,"replacement",replacement));
+    }
+
+    private Cookie issued(MockHttpServletResponse response) {
+        assertEquals(200,response.getStatus());
+        Cookie cookie=response.getCookie("PV_STAFF");
+        assertNotNull(cookie);
+        assertTrue(cookie.isHttpOnly() && cookie.getSecure());
+        assertEquals("/admin",cookie.getPath());
+        assertEquals("Strict",cookie.getAttribute("SameSite"));
+        return cookie;
+    }
+
+    private String totp(Person p,Instant instant) throws Exception {
+        var generator=new TimeBasedOneTimePasswordGenerator();
+        return generator.generateOneTimePasswordString(
+            new SecretKeySpec(Base32.decode(p.seed),generator.getAlgorithm()),instant,Locale.ROOT);
+    }
+
+    private void enroll(Person p,boolean temporary) throws Exception {
+        var begin=login(p,"","");
+        assertNull(begin.getCookie("PV_STAFF"));
+        var data=json(begin);
+        assertEquals(temporary,data.path("change").asBoolean());
+        p.seed=data.required("key").asText();
+        var replacement=temporary?Factors.token():"";
+        var response=login(p,totp(p,Instant.now()),replacement);
+        p.codes=json(response).required("codes");
+        assertEquals(8,p.codes.size());
+        p.session=issued(response);
+        if (temporary) p.password=replacement;
+        p.id=db.queryForObject("select id from storefront.admin_users where email=?",UUID.class,p.email);
+        assertEquals(200,status(p.session));
+    }
+
+    private int change(Person actor,Person target,String action,String role,String password) throws Exception {
+        return send(actor,"change",Map.of("store",store,"target",target.id,"role",role,
+            "action",action,"confirmation",actor.password,"password",password)).getStatus();
+    }
+
+    private Person create(String role) throws Exception {
+        var p=new Person();
+        assertEquals(200,send(owner,"change",Map.of("store",store,"action","CREATE","email",p.email,
+            "name","Test Staff","role",role,"password",p.password,"confirmation",owner.password)).getStatus());
+        return p;
+    }
+
+    @Test void bootstrapAndRedaction() throws Exception {
+        assertThrows(IllegalStateException.class,()->bootstrap.initialize(owner.email,"Second",Factors.token()));
+        var hash=db.queryForObject("select password_hash from storefront.admin_users where id=?",String.class,owner.id);
+        assertTrue(hash.startsWith("$argon2id$"));
+        assertFalse(hash.contains(owner.password));
+        assertTrue(db.queryForObject("select last_login is not null from storefront.admin_users where id=?",Boolean.class,owner.id));
+        String audit=db.queryForObject("select json_agg(a)::text from storefront.audit_logs a",String.class);
+        assertTrue(audit.contains("BOOTSTRAP") && audit.contains("MFA_ENROLL") && audit.contains("LOGIN"));
+        var staff=json(send(owner,"users",Map.of("store",store))).toString();
+        for (var secret:List.of(hash,owner.password,owner.seed,owner.codes.get(0).asText(),owner.session.getValue())) {
+            assertFalse(audit.contains(secret));
+            assertFalse(staff.contains(secret));
+        }
+        assertFalse(audit.contains(owner.email));
+        assertThrows(org.springframework.dao.DataAccessException.class,()->
+            db.update("update storefront.audit_logs set success=false where false"));
+    }
+
+    @Test void rejectAnonymousMissingCsrfWrongOriginAndRepeatedAttempts() throws Exception {
+        assertEquals(401,status(new Cookie("age","yes")));
+        assertEquals(401,send(null,"overview",Map.of("store",store)).getStatus());
+        for (String action:List.of("login","change","logout")) {
+            var response=mvc.perform(post("/admin/api/"+action).header("Origin",ORIGIN)
+                .cookie(owner.session).contentType("application/json").content("{}")).andReturn().getResponse();
+            assertEquals(403,response.getStatus());
+        }
+        assertEquals(403,mvc.perform(post("/admin/api/login").header("Origin","https://elsewhere.test"))
+            .andReturn().getResponse().getStatus());
+        var guest=new Person();
+        var first=login(guest,"","");
+        assertEquals(401,first.getStatus());
+        var wrong=new Person();
+        wrong.email=owner.email;
+        assertEquals(first.getContentAsString(),login(wrong,"","").getContentAsString());
+        for (int i=1;i<8;i++) assertEquals(401,login(guest,"","").getStatus());
+        assertEquals(429,login(guest,"","").getStatus());
+        assertTrue(db.queryForObject("select exists(select from storefront.audit_logs where action='ACCESS_DENIED' and not success)",Boolean.class));
+    }
+
+    @Test void authenticatorExpiryReplayRecoveryAndLogout() throws Exception {
+        Person clerk=create("EMPLOYEE");
+        enroll(clerk,true);
+        assertEquals(401,login(clerk,"invalid","").getStatus());
+        assertEquals(401,login(clerk,totp(clerk,Instant.now().minusSeconds(180)),"").getStatus());
+        String code=clerk.codes.get(0).asText();
+        var cookie=issued(login(clerk,code,""));
+        assertFalse(cookie.getValue().equals(clerk.session.getValue()));
+        assertEquals(401,login(clerk,code,"").getStatus());
+        assertEquals(204,send(clerk,"logout",Map.of()).getStatus());
+        assertEquals(401,status(clerk.session));
+        assertEquals(200,status(cookie));
+        db.update("update storefront.admin_sessions set touched_at=now()-interval '21 minutes' where user_id=?",clerk.id);
+        assertEquals(401,status(cookie));
+        var another=issued(login(clerk,clerk.codes.get(1).asText(),""));
+        db.update("""
+            update storefront.admin_sessions set started_at=now()-interval '9 hours',expires_at=now()-interval '1 second'
+            where user_id=?
+            """,clerk.id);
+        assertEquals(401,status(another));
+    }
+
+    @Test void storeRolesReauthenticationAndSessionRevocation() throws Exception {
+        Person staff=create("EMPLOYEE");
+        enroll(staff,true);
+        var scope=Map.of("store",store);
+        assertEquals(200,send(staff,"products",scope).getStatus());
+        assertEquals(403,send(staff,"audit",scope).getStatus());
+        assertEquals(403,send(staff,"users",scope).getStatus());
+        assertEquals(403,change(staff,staff,"ASSIGN","OWNER",""));
+        assertEquals(403,send(owner,"change",Map.of("store",store,"action","DISABLE","target",staff.id,
+            "confirmation",Factors.token())).getStatus());
+        assertEquals(200,status(staff.session));
+        assertEquals(200,change(owner,staff,"ASSIGN","MANAGER",""));
+        assertEquals(401,status(staff.session));
+        staff.session=issued(login(staff,staff.codes.get(0).asText(),""));
+        assertEquals(200,send(staff,"overview",scope).getStatus());
+        assertEquals(0,json(send(staff,"audit",scope)).size());
+        assertEquals(403,change(staff,staff,"ASSIGN","OWNER",""));
+        assertEquals(403,send(staff,"change",Map.of("store",store,"action","CREATE","role","OWNER")).getStatus());
+        assertEquals(200,change(owner,staff,"REVOKE","MANAGER",""));
+        assertEquals(401,status(staff.session));
+        staff.session=issued(login(staff,staff.codes.get(1).asText(),""));
+        assertEquals(200,change(owner,staff,"DISABLE","MANAGER",""));
+        assertEquals(401,status(staff.session));
+        assertEquals(401,login(staff,staff.codes.get(2).asText(),"").getStatus());
+        assertEquals(200,change(owner,staff,"ACTIVATE","MANAGER",""));
+        staff.session=issued(login(staff,staff.codes.get(2).asText(),""));
+        assertEquals(200,change(owner,staff,"REMOVE","MANAGER",""));
+        assertEquals(401,status(staff.session));
+        assertEquals(401,login(staff,staff.codes.get(3).asText(),"").getStatus());
+    }
+
+    @Test void passwordAndMfaChangesInvalidateSessions() throws Exception {
+        Person p=create("EMPLOYEE");
+        enroll(p,true);
+        String update=Factors.token();
+        assertEquals(200,change(p,p,"PASSWORD","EMPLOYEE",update));
+        assertEquals(401,status(p.session));
+        assertEquals(401,login(p,p.codes.get(0).asText(),"").getStatus());
+        p.password=update;
+        p.session=issued(login(p,p.codes.get(0).asText(),""));
+        String temporary=Factors.token();
+        assertEquals(200,change(owner,p,"RESET_PASSWORD","EMPLOYEE",temporary));
+        assertEquals(401,status(p.session));
+        p.password=temporary;
+        assertEquals(401,login(p,p.codes.get(1).asText(),"").getStatus());
+        p.session=issued(login(p,p.codes.get(1).asText(),update));
+        p.password=update;
+        assertEquals(200,change(owner,p,"RESET_MFA","EMPLOYEE",""));
+        assertEquals(401,status(p.session));
+        assertEquals(401,login(p,p.codes.get(2).asText(),"").getStatus());
+        enroll(p,false);
+    }
+
+    @Test void catalogStoreIsolationPaginationAndFilters() throws Exception {
+        var stats=json(send(owner,"overview",Map.of("store",store)));
+        assertEquals(343,stats.required("total").asInt());
+        assertEquals(343,stats.required("active").asInt());
+        assertEquals(53,stats.required("photographed").asInt());
+        assertEquals(290,stats.required("missing").asInt());
+        assertEquals(15,stats.required("categories").asInt());
+        for (String field:List.of("variants","hidden","brands","verified","priced"))
+            assertEquals(0,stats.required(field).asInt());
+        var page=json(send(owner,"products",Map.of("store",store,"page",1)));
+        assertEquals(20,page.get("items").size());
+        assertEquals(343,page.get("total").asInt());
+        var results=json(send(owner,"products",Map.of("store",store,"photo",false,"active",true,"inventory",false)));
+        assertEquals(290,results.get("total").asInt());
+        var beer=json(send(owner,"products",Map.of("store",store,"category","Beer","search","Bud Light")));
+        var product=beer.get("items").get(0).get("id").asText();
+        assertEquals(0,json(send(owner,"products",Map.of("store",store,"brand","missing"))).get("total").asInt());
+        UUID other=syntheticStore();
+        assertEquals(403,send(owner,"detail",Map.of("store",other,"product",product)).getStatus());
+        assertEquals(403,send(owner,"overview",Map.of("store",other)).getStatus());
+        assertEquals(403,send(owner,"change",Map.of("store",store,"action","ASSIGN","role","OWNER",
+            "destination",other,"target",owner.id,"confirmation",owner.password)).getStatus());
+        var p=create("EMPLOYEE");
+        enroll(p,true);
+        grant(p,other);
+        assertEquals(0,json(send(p,"overview",Map.of("store",other))).required("total").asInt());
+        assertEquals(403,send(p,"detail",Map.of("store",other,"product",product)).getStatus());
+        assertEquals(403,change(owner,p,"DISABLE","EMPLOYEE",""));
+    }
+
+    private UUID syntheticStore() {
+        return db.queryForObject("""
+            insert into storefront.stores(store_code,name,street,city,state,postal_code,country,timezone,currency,phone)
+            values(gen_random_uuid()::text,'Synthetic','test','test','NV','00000','US','UTC','USD','test') returning id
+            """,UUID.class);
+    }
+    private void grant(Person user,UUID location) {
+        db.update("insert into storefront.admin_store_roles(user_id,store_id,role) values(?,?,'OWNER')",user.id,location);
+    }
+
+    @Test void lastOwnerSurvivesConcurrentRevocation() throws Exception {
+        assertEquals(409,change(owner,owner,"DISABLE","OWNER",""));
+        assertEquals(409,change(owner,owner,"ASSIGN","MANAGER",""));
+        assertEquals(409,change(owner,owner,"REMOVE","OWNER",""));
+        UUID other=syntheticStore();
+        var ready=new CyclicBarrier(2);
+        try (var pool=Executors.newFixedThreadPool(2)) {
+            var outcomes=new ArrayList<Future<Integer>>();
+            for(int i=0;i<2;i++) {
+                var user=create("EMPLOYEE");
+                enroll(user,true);
+                db.update("update storefront.admin_store_roles set store_id=?,role='OWNER' where user_id=?",other,user.id);
+                outcomes.add(pool.submit(()->{
+                    ready.await(15,TimeUnit.SECONDS);
+                    return send(user,"change",Map.of("store",other,"action","REMOVE","target",user.id,
+                        "confirmation",user.password)).getStatus();
+                }));
+            }
+            var statuses=new ArrayList<Integer>();
+            for (var outcome:outcomes) statuses.add(outcome.get(25,TimeUnit.SECONDS));
+            Collections.sort(statuses);
+            assertEquals(List.of(200,409),statuses);
+        }
+        assertEquals(1,db.queryForObject("""
+            select count(*) from storefront.admin_store_roles where store_id=? and enabled and role='OWNER'
+            """,Integer.class,other));
+    }
+}
