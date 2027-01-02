@@ -9,7 +9,7 @@ public class Attempts {
     private final JdbcTemplate db;
     public Attempts(JdbcTemplate db) { this.db=db; }
 
-    @Transactional(propagation=Propagation.REQUIRES_NEW)
+    @Transactional
     public boolean allow(String identity) {
         db.update("delete from storefront.admin_attempts where since<now()-interval '1 hour'");
         return increment("global")<=120 && increment("identity:"+identity)<=8;

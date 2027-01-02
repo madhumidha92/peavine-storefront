@@ -171,6 +171,19 @@ class AdministrationTest {
         assertTrue(db.queryForObject("select exists(select from storefront.audit_logs where action='ACCESS_DENIED' and not success)",Boolean.class));
     }
 
+    @Test void expiredEnrollmentAndReusedAuthenticatorCodesFail() throws Exception {
+        var p=create("EMPLOYEE");
+        p.seed=json(login(p,"","")).required("key").asText();
+        db.update("update storefront.admin_users set enrollment_started=now()-interval '11 minutes' where email=?",p.email);
+        String next=Factors.token();
+        assertEquals(401,login(p,totp(p,Instant.now()),next).getStatus());
+        p.seed=json(login(p,"","")).required("key").asText();
+        String code=totp(p,Instant.now());
+        issued(login(p,code,next));
+        p.password=next;
+        assertEquals(401,login(p,code,"").getStatus());
+    }
+
     @Test void authenticatorExpiryReplayRecoveryAndLogout() throws Exception {
         Person clerk=create("EMPLOYEE");
         enroll(clerk,true);

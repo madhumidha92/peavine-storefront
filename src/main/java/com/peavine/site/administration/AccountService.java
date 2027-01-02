@@ -57,10 +57,10 @@ public class AccountService {
         var role=access.require(actor,store,Role.OWNER,Role.MANAGER);
         return db.queryForList("""
             select occurred_at,actor_id,action,entity_type,entity_id,previous_value,updated_value,success,correlation_id
-            from storefront.audit_logs where (store_id=? or (store_id is null and actor_id is null and ?))
+            from storefront.audit_logs where store_id=?
             and (? or entity_type in ('PRODUCT','INVENTORY','PICKUP'))
             order by occurred_at desc,id limit 100
-            """,store,role==Role.OWNER,role==Role.OWNER);
+            """,store,role==Role.OWNER);
     }
 
     private static class IncorrectPassword extends AccessDeniedException {
