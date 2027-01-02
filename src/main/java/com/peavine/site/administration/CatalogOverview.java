@@ -11,10 +11,12 @@ import org.springframework.transaction.annotation.Transactional;
 public class CatalogOverview {
     private final NamedParameterJdbcTemplate db;
     private final Access access;
+    private final CatalogEditor editor;
 
-    public CatalogOverview(NamedParameterJdbcTemplate db,Access access) {
+    public CatalogOverview(NamedParameterJdbcTemplate db,Access access,CatalogEditor editor) {
         this.db=db;
         this.access=access;
+        this.editor=editor;
     }
 
     public record Query(UUID store,UUID product,String search,String category,String brand,
@@ -100,8 +102,9 @@ public class CatalogOverview {
         params.addValue(field,value);
     }
 
+    @Transactional(readOnly=true,timeout=5,isolation=org.springframework.transaction.annotation.Isolation.REPEATABLE_READ)
     public Map<String,Object> detail(UUID actor,Query q) {
-        access.require(actor,q.store());
+        var role=access.require(actor,q.store());
         if (q.product()==null) throw new IllegalArgumentException();
         var params=Map.of("store",q.store(),"product",q.product());
         var items=db.queryForList(ROWS+"select * from items where id=:product",params);
@@ -117,6 +120,7 @@ public class CatalogOverview {
             left join lateral storefront.effective_price(l.store_id,v.id,now()) p on true
             where v.product_id=:product order by v.sku,v.id
             """,params);
-        return Map.of("item",items.getFirst(),"packages",packages);
+        return Map.of("item",items.getFirst(),"packages",packages,
+            "editor",editor.state(actor,q.store(),q.product(),role,false));
     }
 }

@@ -66,7 +66,7 @@ public class StaffSecurity {
                 .requestMatchers(HttpMethod.POST,"/admin/api/login").permitAll()
                 .requestMatchers(HttpMethod.GET,"/admin/api/me").authenticated()
                 .requestMatchers(HttpMethod.POST,"/admin/api/logout","/admin/api/change","/admin/api/overview",
-                    "/admin/api/products","/admin/api/detail","/admin/api/users","/admin/api/audit").authenticated()
+                    "/admin/api/edit","/admin/api/products","/admin/api/detail","/admin/api/users","/admin/api/audit").authenticated()
                 .anyRequest().denyAll())
             .exceptionHandling(e->e
                 .authenticationEntryPoint((r,out,x)->{audit.denied(null,null);out.setStatus(401);})

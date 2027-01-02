@@ -26,17 +26,17 @@ public class AccountService {
     private final StaffRepository users;
     private final Sessions sessions;
     private final Passwords passwords;
-    private final Attempts attempts;
+    private final StaffMutation mutation;
     private final Audit audit;
     private final JdbcTemplate db;
 
     public AccountService(Access access,StaffRepository users,Sessions sessions,Passwords passwords,
-                          Attempts attempts,Audit audit,JdbcTemplate db) {
+                          StaffMutation mutation,Audit audit,JdbcTemplate db) {
         this.access=access;
         this.users=users;
         this.sessions=sessions;
         this.passwords=passwords;
-        this.attempts=attempts;
+        this.mutation=mutation;
         this.audit=audit;
         this.db=db;
     }
@@ -63,28 +63,16 @@ public class AccountService {
             """,store,role==Role.OWNER);
     }
 
-    private static class IncorrectPassword extends AccessDeniedException {
-        IncorrectPassword() { super("Reauthentication required"); }
-    }
-
     // Serialize rare staff mutations across all replicas. Recheck authorization after waiting.
-    @Transactional(noRollbackFor=IncorrectPassword.class)
+    @Transactional(noRollbackFor=StaffMutation.IncorrectPassword.class)
     public void change(UUID actor,Change c,HttpServletRequest request) {
         if (c.action()==null) throw new IllegalArgumentException();
-        db.execute("select pg_advisory_xact_lock(79131001)");
-        if (!sessions.current(request,actor)) throw new AccessDeniedException("Expired");
+        mutation.begin(request,actor);
         boolean self=c.action()==Action.PASSWORD;
         if (self) access.require(actor,c.store());
         else access.require(actor,c.store(),Role.OWNER);
 
-        String bucket="reauth:"+actor;
-        if (!attempts.allow(bucket)) throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS);
-        var acting=users.lock(actor).orElseThrow();
-        if (!passwords.matches(acting,c.confirmation())) {
-            audit.write(actor,c.store(),REAUTH_FAILED,actor,false,null,null);
-            throw new IncorrectPassword();
-        }
-        attempts.clear(bucket);
+        mutation.confirm(actor,c.store(),c.confirmation());
         if (c.action()==Action.CREATE) {
             if (c.role()==null || users.findByEmail(StaffUser.normalize(c.email())).isPresent())
                 throw new IllegalArgumentException();

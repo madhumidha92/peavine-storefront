@@ -14,16 +14,21 @@ public class Audit {
     public enum Event {
         BOOTSTRAP, LOGIN, LOGIN_LIMIT, LOGOUT, SESSION_REVOKED, MFA_ENROLL, MFA_RESET,
         RECOVERY_USED, CREATED, ACTIVATED, DISABLED, ROLE_ASSIGNED, ROLE_REVOKED,
-        PASSWORD_CHANGED, PASSWORD_RESET, ACCESS_DENIED, REAUTH_FAILED, CONFIG_CHANGED
+        PASSWORD_CHANGED, PASSWORD_RESET, ACCESS_DENIED, REAUTH_FAILED, CONFIG_CHANGED,
+        PRODUCT_EDITED, LISTING_HIDDEN, LISTING_PUBLISHED
     }
 
     // Only identifiers and server-defined status or role labels cross this boundary.
     public void write(UUID actor, UUID store, Event event, UUID target, boolean ok, String before, String after) {
+        String entity=switch (event) {
+            case PRODUCT_EDITED, LISTING_HIDDEN, LISTING_PUBLISHED -> "PRODUCT";
+            default -> "ADMIN_USER";
+        };
         String correlation = MDC.get("request_id");
         db.update("""
             insert into storefront.audit_logs(actor_id,store_id,action,entity_type,entity_id,
-                correlation_id,success,previous_value,updated_value) values(?,?,?,'ADMIN_USER',?,?,?,?,?)
-            """,actor,store,event.name(),target,correlation==null?UUID.randomUUID().toString():correlation,
+                correlation_id,success,previous_value,updated_value) values(?,?,?,?,?,?,?,?,?)
+            """,actor,store,event.name(),entity,target,correlation==null?UUID.randomUUID().toString():correlation,
             ok,before,after);
     }
 

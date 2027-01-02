@@ -153,7 +153,7 @@ class AdministrationTest {
     @Test void rejectAnonymousMissingCsrfWrongOriginAndRepeatedAttempts() throws Exception {
         assertEquals(401,status(new Cookie("age","yes")));
         assertEquals(401,send(null,"overview",Map.of("store",store)).getStatus());
-        for (String action:List.of("login","change","logout")) {
+        for (String action:List.of("login","change","logout","edit")) {
             var response=mvc.perform(post("/admin/api/"+action).header("Origin",ORIGIN)
                 .cookie(owner.session).contentType("application/json").content("{}")).andReturn().getResponse();
             assertEquals(403,response.getStatus());
@@ -326,4 +326,169 @@ class AdministrationTest {
             select count(*) from storefront.admin_store_roles where store_id=? and enabled and role='OWNER'
             """,Integer.class,other));
     }
+
+    private UUID fixture(UUID location) {
+        grant(owner,location);
+        UUID product=db.queryForObject("""
+            insert into storefront.products(slug,name,style,description)
+            values(gen_random_uuid()::text,'Sample','Test style','Original') returning id
+            """,UUID.class);
+        db.update("""
+            insert into storefront.product_categories(product_id,category_id,is_primary)
+            select ?,id,true from storefront.categories where slug='beer'
+            """,product);
+        db.update("insert into storefront.store_product_listings(store_id,product_id,visible) values(?,?,true)",
+            location,product);
+        return product;
+    }
+
+    private JsonNode editor(Person actor,UUID location,UUID product) throws Exception {
+        return json(send(actor,"detail",Map.of("store",location,"product",product))).required("editor");
+    }
+
+    private Map<String,Object> edit(Person actor,UUID location,UUID product,Boolean visible) throws Exception {
+        var state=editor(actor,location,product);
+        var body=new HashMap<String,Object>();
+        body.put("store",location);
+        body.put("product",product);
+        body.put("confirmation",actor.password);
+        body.put("revision",state.required("revision"));
+        if (visible!=null) body.put("visible",visible);
+        else {
+            body.put("sharedStores",state.required("sharedStores"));
+            body.put("content",Map.of("style","Example","description","New copy",
+                "title","New heading","metaDescription","Example summary"));
+        }
+        return body;
+    }
+
+    @Test void sharedContentRequiresEveryOwnerGrantAndAuditsEachStore() throws Exception {
+        UUID location=syntheticStore(),other=syntheticStore(),product=fixture(location);
+        var before=edit(owner,location,product,null);
+        db.update("insert into storefront.store_product_listings(store_id,product_id) values(?,?)",other,product);
+        assertEquals(0,editor(owner,location,product).required("sharedStores").size());
+        assertEquals(403,send(owner,"edit",before).getStatus());
+        grant(owner,other);
+        assertEquals(409,send(owner,"edit",before).getStatus());
+        var valid=edit(owner,location,product,null);
+        String slug=db.queryForObject("select slug from storefront.products where id=?",String.class,product);
+        assertEquals(200,send(owner,"edit",valid).getStatus());
+        assertEquals(409,send(owner,"edit",valid).getStatus());
+        assertEquals(1,db.queryForObject("""
+            select count(*) from storefront.catalog_entries where id=? and store_id=? and slug=?
+                and description='New copy' and style='Example' and title='New heading'
+                and meta_description='Example summary' and name='Sample'
+            """,Integer.class,product,location,slug));
+        assertEquals(2,db.queryForObject("""
+            select count(distinct store_id) from storefront.audit_logs where entity_id=? and actor_id=?
+                and entity_type='PRODUCT' and success and action='PRODUCT_EDITED'
+                and previous_value='v0' and updated_value like 'v1 STYLE, DESCRIPTION%'
+            """,Integer.class,product,owner.id));
+        assertEquals(1,db.queryForObject("select count(distinct correlation_id) from storefront.audit_logs where entity_id=?",
+            Integer.class,product));
+        String history=json(send(owner,"audit",Map.of("store",other))).toString();
+        assertFalse(history.contains("New copy") || history.contains("New heading"));
+        var clear=edit(owner,location,product,null);
+        clear.put("content",Map.of("style","Example","description","New copy","title","","metaDescription",""));
+        assertEquals(200,send(owner,"edit",clear).getStatus());
+        assertTrue(db.queryForObject("""
+            select title is null and meta_description is null and indexable and version=1
+            from storefront.product_seo where product_id=?
+            """,Boolean.class,product));
+    }
+
+    @Test void listingScopeRolesAndOperationalHistory() throws Exception {
+        UUID location=syntheticStore(),other=syntheticStore(),product=fixture(location);
+        db.update("insert into storefront.store_product_listings(store_id,product_id,visible) values(?,?,true)",other,product);
+        Person manager=create("MANAGER"),clerk=create("EMPLOYEE");
+        enroll(manager,true);
+        enroll(clerk,true);
+        for (var person:List.of(manager,clerk)) {
+            db.update("update storefront.admin_store_roles set store_id=? where user_id=?",location,person.id);
+            assertEquals(403,send(person,"edit",edit(person,location,product,null)).getStatus());
+        }
+        assertEquals(403,send(clerk,"edit",edit(clerk,location,product,false)).getStatus());
+        var hide=edit(manager,location,product,false);
+        hide.put("store",other);
+        assertEquals(403,send(manager,"edit",hide).getStatus());
+        hide.put("store",location);
+        assertEquals(200,send(manager,"edit",hide).getStatus());
+        assertEquals(409,send(manager,"edit",hide).getStatus());
+        assertEquals(other,db.queryForObject("select store_id from storefront.catalog_entries where id=?",UUID.class,product));
+        assertEquals(403,send(manager,"edit",edit(manager,location,product,true)).getStatus());
+        assertEquals(200,send(owner,"edit",edit(owner,location,product,true)).getStatus());
+        var log=json(send(manager,"audit",Map.of("store",location)));
+        assertEquals(2,log.size());
+        assertEquals("LISTING_PUBLISHED",log.get(0).required("action").asText());
+        assertEquals("HIDDEN",log.get(1).required("updated_value").asText());
+        assertEquals(403,send(manager,"audit",Map.of("store",other)).getStatus());
+    }
+
+    @Test void rejectInvalidOrUnconfirmedEditsAndUnsafePublication() throws Exception {
+        UUID location=syntheticStore(),product=fixture(location);
+        var body=edit(owner,location,product,null);
+        assertEquals(401,send(null,"edit",body).getStatus());
+        body.put("confirmation",Factors.token());
+        assertEquals(403,send(owner,"edit",body).getStatus());
+        body.put("confirmation",owner.password);
+        for (String key:List.of("slug","visible","price","active","name")) {
+            body.put(key,true);
+            assertEquals(400,send(owner,"edit",body).getStatus());
+            body.remove(key);
+        }
+        var revision=body.remove("revision");
+        assertEquals(400,send(owner,"edit",body).getStatus());
+        body.put("revision",Map.of("listing",0,"seo",-1));
+        assertEquals(400,send(owner,"edit",body).getStatus());
+        body.put("revision",revision);
+        for (Object value:List.of("<b>markup</b>","bad\nline","a".repeat(1201),42)) {
+            body.put("content",Map.of("style","Test","description",value,"title","","metaDescription",""));
+            assertEquals(400,send(owner,"edit",body).getStatus());
+        }
+        assertEquals(0,editor(owner,location,product).required("revision").required("product").asInt());
+        db.update("update storefront.store_product_listings set visible=false,restricted=true where product_id=?",product);
+        assertEquals(400,send(owner,"edit",edit(owner,location,product,true)).getStatus());
+        db.update("update storefront.store_product_listings set restricted=false where product_id=?",product);
+        // Force an independent duplicate even when running this test alone.
+        db.update("""
+            with duplicate as (insert into storefront.products(slug,name) values(gen_random_uuid()::text,'SAMPLE') returning id)
+            insert into storefront.store_product_listings(store_id,product_id,visible) select ?,id,true from duplicate
+            """,location);
+        assertEquals(400,send(owner,"edit",edit(owner,location,product,true)).getStatus());
+        assertEquals(0,db.queryForObject("select count(*) from storefront.audit_logs where entity_id=?",Integer.class,product));
+    }
+
+    @Test void failedAuditRollsBackContentAndMetadata() throws Exception {
+        UUID location=syntheticStore(),product=fixture(location);
+        var change=edit(owner,location,product,null);
+        // Simulate unavailable audit storage for this subject only.
+        db.execute("alter table storefront.audit_logs add constraint test_audit_failure check (entity_id <> '"
+            +product+"'::uuid) not valid");
+        try {
+            assertEquals(503,send(owner,"edit",change).getStatus());
+            var state=editor(owner,location,product);
+            assertEquals("Original",state.required("content").required("description").asText());
+            assertEquals(0,state.required("revision").required("product").asLong());
+            assertEquals(-1,state.required("revision").required("seo").asLong());
+        } finally {
+            db.execute("alter table storefront.audit_logs drop constraint test_audit_failure");
+        }
+    }
+
+    @Test void simultaneousEditsCommitOnlyOnce() throws Exception {
+        UUID location=syntheticStore(),product=fixture(location);
+        var edit=edit(owner,location,product,null);
+        var ready=new CyclicBarrier(2);
+        try (var pool=Executors.newFixedThreadPool(2)) {
+            Callable<Integer> save=()->{
+                ready.await(15,TimeUnit.SECONDS);
+                return send(owner,"edit",edit).getStatus();
+            };
+            var a=pool.submit(save);
+            var b=pool.submit(save);
+            assertEquals(Set.of(200,409),Set.of(a.get(25,TimeUnit.SECONDS),b.get(25,TimeUnit.SECONDS)));
+        }
+        assertEquals(1,db.queryForObject("select count(*) from storefront.audit_logs where entity_id=?",Integer.class,product));
+    }
+
 }
