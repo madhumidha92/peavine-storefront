@@ -49,9 +49,41 @@ class MigrationTest {
         db.execute(sql.getContentAsString(java.nio.charset.StandardCharsets.UTF_8));
     }
 
+    @Test void upgradePhaseTwoWithoutChangingCatalogOrCreatingAccounts() throws Exception {
+        var db=create("phase_two");
+        var phaseTwo=Flyway.configure().dataSource(url("phase_two"),PG.getUsername(),PG.getPassword())
+            .schemas("storefront").defaultSchema("storefront").baselineOnMigrate(false).group(true)
+            .placeholders(Map.of("legacyUpgrade","false")).target("4").load();
+        assertEquals(4,phaseTwo.migrate().migrationsExecuted);
+        String fingerprint="select md5(string_agg(to_jsonb(e)::text,',' order by slug)) from storefront.catalog_entries e";
+        var before=db.queryForObject(fingerprint,String.class);
+        assertEquals(2,migrate("phase_two",false));
+        assertEquals(0,migrate("phase_two",false));
+        assertEquals(before,db.queryForObject(fingerprint,String.class));
+        assertEquals(0,db.queryForObject("select count(*) from storefront.admin_users",Integer.class));
+    }
+
+    @Test void v6PreservesPendingAndConfirmedAuthenticatorAccounts() throws Exception {
+        var db=create("staff_v5");
+        Flyway.configure().dataSource(url("staff_v5"),PG.getUsername(),PG.getPassword())
+            .schemas("storefront").defaultSchema("storefront").baselineOnMigrate(false).group(true)
+            .placeholders(Map.of("legacyUpgrade","false")).target("5").load().migrate();
+        db.update("""
+            insert into storefront.admin_users(email,display_name,password_hash,sealed_seed,enrolled_at,enrollment_started)
+            values('pending@example.test','Pending','unused',uuid_send(gen_random_uuid()),null,now()),
+                  ('confirmed@example.test','Confirmed','unused',uuid_send(gen_random_uuid()),now(),null)
+            """);
+        String fingerprint="select md5(string_agg((to_jsonb(u)-'email_verified_at')::text,',' order by id)) from storefront.admin_users u";
+        var before=db.queryForObject(fingerprint,String.class);
+        assertEquals(1,migrate("staff_v5",false));
+        assertEquals(before,db.queryForObject(fingerprint,String.class));
+        assertEquals(0,db.queryForObject("select count(email_verified_at) from storefront.admin_users",Integer.class));
+        assertEquals(0,db.queryForObject("select count(*) from storefront.admin_email_challenges",Integer.class));
+    }
+
     @Test void freshMigrationAndDeletionSurviveRerun() throws Exception {
         var db=create("fresh");
-        assertEquals(4,migrate("fresh",false));
+        assertEquals(6,migrate("fresh",false));
         assertEquals(343,db.queryForObject("select count(*) from storefront.products",Integer.class));
         assertEquals(53,db.queryForObject("select count(*) from storefront.product_images",Integer.class));
         assertEquals(0,db.queryForObject("select count(*) from storefront.product_variants",Integer.class));
@@ -100,7 +132,7 @@ class MigrationTest {
         shell("pg_dump","-U",PG.getUsername(),"-Fc","-f","/tmp/legacy.dump","phaseone");
         shell("pg_restore","-U",PG.getUsername(),"--exit-on-error","-d","restored","/tmp/legacy.dump");
         assertThrows(FlywayException.class,() -> migrate("restored",false));
-        assertEquals(4,migrate("restored",true));
+        assertEquals(6,migrate("restored",true));
         assertEquals(0,migrate("restored",false));
         assertEquals(344,db.queryForObject("select count(*) from storefront.products",Integer.class));
         assertEquals(343,db.queryForObject("select count(*) from storefront.catalog_entries",Integer.class));
@@ -124,7 +156,7 @@ class MigrationTest {
             insert into products values('custom', '{"name":"Added","category":"Wine",
               "aliases":["Custom label","Alternative"],"gtin":"000000000012"}',true)
             """);
-        assertEquals(4,migrate("sparse",true));
+        assertEquals(6,migrate("sparse",true));
         assertEquals(0,migrate("sparse",false));
         assertEquals(1,db.queryForObject("select count(*) from storefront.products",Integer.class));
         assertEquals("Custom label Alternative",db.queryForObject(

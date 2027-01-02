@@ -47,6 +47,10 @@ API_URL=http://127.0.0.1:8080 PUBLIC_ORIGIN=http://localhost:3000 npm start
 
 Run the [browser baseline](baseline/README.md) separately. The Java suite substitutes provider methods and the original web check substitutes fetch. The Java tests run migrations and exercise an isolated dump and restore. No live provider is invoked.
 
+## Staff development
+
+Run the private local setup and isolated Playwright fixture described in [administration](ADMINISTRATION.md). Use only the web entry point. The Maven suite tests Spring Security against disposable PostgreSQL 17, including V4 and V5 upgrades to V6, stale grants, role restrictions, session expiry and a concurrent last-owner race. The Next build type-checks the admin subtree. Keep the two age-gate and two homepage reference images unchanged.
+
 ## Current environment contract
 
 | Variables | Consumer and behavior |
@@ -55,6 +59,9 @@ Run the [browser baseline](baseline/README.md) separately. The Java suite substi
 | SPRING_PROFILES_ACTIVE | Spring defaults to local. test reduces logging. production requires database settings and disables the tobacco draft. Set both profile variables explicitly. |
 | AGE_COOKIE_SECRET | Next only. Set a random secret of at least 32 characters in production. For example, generate with openssl rand -hex 32. Never commit it. Blank locally generates an ephemeral key and a restart invalidates local decisions. |
 | AGE_REMEMBER_DAYS | Whole number 1–30. Default 30. Applies only if selected. |
+| ADMIN_MFA_KEY | Spring only. Separate random Base64 key encoding 32 bytes. Required for staff bootstrap, authentication and production. |
+| ADMIN_EMAIL_FROM | Optional staff sender. Requires RESEND_API_KEY. See [staff email verification](STAFF-EMAIL.md). Independent of customer form settings. |
+| ADMIN_IDLE_MINUTES, ADMIN_LIFETIME_MINUTES | Idle and absolute staff session limits. Default 20 and 480 minutes. |
 | DB_PASSWORD | Required by Compose for PostgreSQL and the API. Required for direct JDBC operation. |
 | JDBC_URL | Set by Compose to jdbc:postgresql://db:5432/peavine. Required for standalone Java. DB_USER defaults to peavine. |
 | LEGACY_UPGRADE | Defaults to false. Enable once for a backed-up, validated Phase 1 source using the migration guide. |
@@ -69,12 +76,12 @@ Run the [browser baseline](baseline/README.md) separately. The Java suite substi
 | TWILIO_ACCOUNT_SID, TWILIO_API_KEY_SID, TWILIO_API_KEY_SECRET, TWILIO_MESSAGING_SERVICE_SID | Server-only owner alert configuration. |
 | TOBACCO_REFERENCE | Default false. Never enable on a public system. |
 
-Spring does not load .env on its own. Compose interpolates an explicit list of variables per service. Keep provider keys out of browser bundles. MinIO, R2, NRS, admin auth and feed credentials have no current runtime configuration. Define their contracts with each future feature.
+Spring does not load .env on its own. Compose interpolates an explicit list of variables per service. Keep provider keys out of browser bundles. MinIO, R2, NRS and feed credentials have no current runtime configuration. Define their contracts with each future feature.
 
 
 ## CI-equivalent verification
 
-Run the independent commands above. Maven verifies both installation paths on disposable PostgreSQL containers. See [database plans](DATABASE.md) for the separate 20,000-variant fixture. Production credentials and live providers are unnecessary. Next performs its normal build checks. There are no TypeScript sources yet.
+Run the independent commands above. Maven verifies both installation paths on disposable PostgreSQL containers. See [database plans](DATABASE.md) for the separate 20,000-variant fixture. Production credentials and live providers are unnecessary. Next performs its normal build checks. The admin pages use strict TypeScript.
 
 Use a fresh test volume for the following checks. A modified real catalog will intentionally fail the fixture count. Never run the outage steps against a shared environment.
 

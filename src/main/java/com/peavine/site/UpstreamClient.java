@@ -57,6 +57,17 @@ class UpstreamClient {
                 "text", "Name: " + name + "\nEmail: " + email + "\n\n" + message), 10);
     }
 
+    void sendStaffCode(String sender, String recipient, String code) throws IOException, InterruptedException {
+        if (settings.resendApiKey()==null || settings.resendApiKey().isBlank())
+            throw new IOException("Staff email unavailable");
+        var result=post(EMAIL,settings.resendApiKey(),Map.of(
+            "from",sender,"to",List.of(recipient),"subject","Peavine staff verification",
+            "text","Your Peavine sign-in code is "+code+". It expires in five minutes.\n\n"
+                +"Only enter this code on the Peavine staff sign-in page. Never share it. "
+                +"If you did not request it, contact your store owner immediately."),5);
+        if (result==null || result.path("id").asText("").isBlank()) throw new IOException("Email not accepted");
+    }
+
     String answer(String question) throws IOException, InterruptedException {
         var result = post(CHAT, settings.openaiApiKey(), Map.of("model", settings.openaiModel(), "store", false,
                 "max_output_tokens", 250, "instructions", GUIDE, "input", question), 12);
