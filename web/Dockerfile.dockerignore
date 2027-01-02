@@ -1,5 +1,7 @@
 **
 !web/app/**
+!web/tsconfig.json
+!web/proxy.ts
 !web/package.json
 !web/package-lock.json
 !web/age.mjs
