@@ -107,6 +107,7 @@ export default function Console({section}:{section:string}) {
         <button onClick={logout} aria-label="Sign out"><Icon name="logout"/><span>Sign out</span></button></aside>
         <div className="work"><header><button aria-label="Toggle navigation" onClick={()=>setCollapsed(!collapsed)}><Icon name="menu"/></button>
             <b>{pages[page]}</b><div className="location"><Icon name="store"/>
+            <span aria-hidden className="storeCode">{store.store_code} ▾</span>
             <select aria-label="Store" value={selected} onChange={e=>{
                 setSelected(e.target.value);sessionStorage.setItem('staff-store',e.target.value);setCollapsed(false);
             }}>{user.stores.map(s=><option key={s.id} value={s.id}>{s.store_code} · {s.name}</option>)}</select></div></header>

@@ -48,6 +48,7 @@ nav a[aria-current] svg{color:#efcc8a}
 header{height:78px;background:#fff;border-bottom:1px solid var(--border);padding:0 3.5%;gap:16px}
 header button{padding:8px;border:none}
 .location{margin-left:auto;gap:6px;border:1px solid var(--border);border-radius:9px;padding:0 11px}
+.storeCode{display:none}
 .location select{width:min(27vw,300px);padding:8px 3px;font-size:14px;border:none;text-overflow:ellipsis}
 .work main{max-width:1440px;margin:auto;padding:34px 3.5%}
 .heading,.legend p,.track div{justify-content:space-between}
@@ -107,7 +108,13 @@ dd{margin:0;overflow-wrap:anywhere}.right{float:right}.account{max-width:590px}
  .metrics article>div{font-size:13px;gap:6px}.metrics svg{width:16px}
  .metrics strong{font-size:28px;margin:10px 0 4px}
  article,dialog,.sign{padding:17px}.coverage{gap:12px}.legend,.ring small{font-size:12px}
- .ring strong{font-size:22px}.location select{width:120px;font-size:13px}
+ .ring strong{font-size:22px}.location{position:relative;min-height:42px}
+ .location select{position:absolute;inset:0;width:100%;opacity:0}
+ .location:focus-within{outline:3px solid #cc9741;outline-offset:3px}
+ .location .storeCode{display:block;font-size:13px;white-space:nowrap}
  .legend p{gap:3px}.pager{justify-content:center;gap:6px}.pager button{padding:7px}
  .filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters label:first-child{grid-column:span 2}
 }
+
+@media(min-width:1151px){.filters label:first-child{grid-column:span 2}}
+@media(max-width:360px){header>b{display:none}}
