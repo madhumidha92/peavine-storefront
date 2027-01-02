@@ -134,3 +134,7 @@ dd{margin:0;overflow-wrap:anywhere}.right{float:right}.account{max-width:590px}
 .editor small{margin-bottom:12px}
 .editor label{margin-bottom:14px}
 @media(max-width:600px){.editorActions button{flex:1 1 auto}.editor input,.editor textarea{font-size:16px}}
+.sign [role=status]{overflow-wrap:anywhere}
+.sign form button:not(.primary){display:block;width:100%;margin-bottom:12px}
+.sign form small{margin:0 0 16px}
+.sign input[inputmode=numeric]{font-size:20px;letter-spacing:.25em;font-variant-numeric:tabular-nums}

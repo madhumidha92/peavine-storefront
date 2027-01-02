@@ -47,7 +47,7 @@ export function Accounts({user,store,self=false}:{user:User;store:Store;self?:bo
             {!action && <button className="primary" onClick={()=>manage()}>+ Add account</button>}</div>
         {notice && <p role="status">{notice}</p>}
         {error && <p role="alert">{error}</p>}
-        {self && <p>{user.name} · {store.role} · {store.store_code} · Authenticator enabled</p>}
+        {self && <p>{user.name} · {store.role} · {store.store_code} · {user.emailVerified?'Email verification enabled':'Authenticator enabled'}</p>}
         {action?<article className="account"><h2>{self?'Change password':create?'Create account':target?.display_name}</h2>
             <form method="post" onSubmit={submit}>
             {create && <><label>Display name<input name="name" maxLength={100} required/></label>
@@ -57,7 +57,7 @@ export function Accounts({user,store,self=false}:{user:User;store:Store;self?:bo
                 <option value="REMOVE">Revoke access to this store</option>
                 <option value={target.active?'DISABLE':'ACTIVATE'}>{target.active?'Disable':'Activate'} account</option>
                 <option value="REVOKE">Revoke all sessions</option>
-                {target.id!==user.id && <><option value="RESET_PASSWORD">Reset password</option><option value="RESET_MFA">Reset authenticator</option></>}
+                {target.id!==user.id && <><option value="RESET_PASSWORD">Reset password</option><option value="RESET_MFA">Reset verification</option></>}
             </select></label>}
             {action==='ASSIGN' && <label>Store<select name="destination" defaultValue={store.id}>
                 {user.stores.filter(s=>s.role==='OWNER').map(s=><option key={s.id} value={s.id}>{s.store_code}</option>)}</select></label>}

@@ -1,5 +1,5 @@
 export type Store = {id:string;store_code:string;name:string;role:'OWNER'|'MANAGER'|'EMPLOYEE'};
-export type User = {name:string;id:string;stores:Store[]};
+export type User = {name:string;id:string;emailVerified:boolean;stores:Store[]};
 export type Stats = Record<'total'|'active'|'hidden'|'variants'|'brands'|'categories'|'photographed'|
     'missing'|'verified'|'priced'|'reference'|'review',number> & {departments:string[];labels:string[]};
 
@@ -18,6 +18,10 @@ export async function call<T>(action:string,body?:unknown):Promise<T> {
     if (!res.ok) {
         token=undefined;
         if (res.status===401 && action!=='login') location.replace('/admin/login');
+        if (action==='login' && res.status===429 && res.headers.get('Retry-After')==='60')
+            throw new Error('A code was sent recently. Wait one minute before requesting another.');
+        if (action==='login' && res.status===502)
+            throw new Error('We couldn’t send the email. Ask an owner to check email delivery or use a saved recovery code.');
         if (action==='edit' && res.status===409)
             throw new EditConflict('The product or its listings changed. Review the latest details before saving again.');
         if (action==='edit' && res.status===400)
